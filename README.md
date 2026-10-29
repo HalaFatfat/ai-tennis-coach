@@ -1,47 +1,132 @@
 # AI Tennis Coach
 
-CMPS 364 course project: recognizing tennis strokes from video and giving technique feedback by comparing a player's movement with expert players.
+**CMPS 364 — Advanced Machine Learning**
 
-Team: Aya Abdallah, Maya Masri, Hala Fatfat, Abir Melhem
+**Team:** Aya Abdallah, Maya Masri, Hala Fatfat, Abir Melhem
 
-## How the system works
+## Project Overview
 
-Video → MediaPipe → preprocess_full() → stroke detector → predict(stroke, fps) → give_feedback(stroke, stroke_type, fps) → pose overlay
+AI Tennis Coach is a machine learning project that analyzes tennis videos to recognize different strokes and provide technique feedback. The goal is to go beyond identifying a stroke and help players understand how their movements differ from those of experienced players.
 
-## Who owns what
+The system is designed to detect strokes in continuous videos, classify them, compare the player's body movements with expert references, and generate feedback based on measurable differences.
 
-| Folder | Owner |
-|---|---|
-| data_pipeline/, features/ | Person A |
-| models/ | Person B (random_forest.py: Person A) |
-| analysis/ | Person C |
-| detector/, demo/ | Person D |
+## Dataset
 
-## Setup in Colab
+We use the **THETIS dataset**, which contains 1,980 RGB videos of 12 tennis actions performed by 55 participants (31 beginners and 24 experts).
+
+Body landmarks are extracted using MediaPipe Pose. We also use a small collection of our own annotated tennis recordings to develop continuous stroke detection and evaluate generalization.
+
+## Methodology
+
+The project has four main components:
+
+1. **Data preprocessing:** Extract and normalize body landmarks, compute movement features, and prepare training data.
+2. **Stroke classification:** Train and compare Random Forest, 1D CNN, and ST-GCN models to classify tennis strokes.
+3. **Technique feedback:** Analyze differences between beginners and experts, use Dynamic Time Warping (DTW) to align movements, and generate feedback.
+4. **Stroke detection and integration:** Detect individual strokes in continuous videos and connect classification, feedback, and visualization into one pipeline.
+
+### System Pipeline
+
+```text
+Tennis Video
+     ↓
+MediaPipe Pose
+     ↓
+Landmark Preprocessing
+     ↓
+Stroke Detection
+     ↓
+Stroke Classification
+     ↓
+Expert Comparison (DTW)
+     ↓
+Technique Feedback + Visualization
+```
+
+## Repository Structure
+
+| Directory        | Description                                  |
+| ---------------- | -------------------------------------------- |
+| `data_pipeline/` | Data preparation and preprocessing           |
+| `data/`          | Metadata, annotations, and split definitions |
+| `features/`      | Movement feature extraction                  |
+| `models/`        | Classification models and evaluation         |
+| `analysis/`      | Expert comparisons, DTW, and feedback        |
+| `detector/`      | Continuous stroke detection                  |
+| `demo/`          | Final integrated pipeline                    |
+| `tests/`         | Module tests                                 |
+| `examples/`      | Examples of shared functions                 |
+| `notebooks/`     | Colab notebooks and experiments              |
+| `results/`       | Figures and evaluation results               |
+| `report/`        | Project report and presentation              |
+
+## Getting Started
+
+Install the required Python libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+The project code is stored on GitHub, while large datasets, extracted landmarks, and trained model checkpoints are stored in the shared Google Drive folder `AI-Tennis-Coach-Data`.
+
+### Optional: Running the Project in Google Colab
+
+You can work on the project locally using VS Code or use Google Colab. If you prefer Google Colab, follow these steps to access the code and shared data.
+
+**Step 1 — Connect Google Drive**
 
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
+```
 
-!git clone https://github.com/<username>/ai-tennis-coach.git
+**Step 2 — Clone the GitHub repository**
+
+```python
+!git clone https://github.com/HalaFatfat/ai-tennis-coach.git
 %cd ai-tennis-coach
+```
+
+The repository is private, so you must have access and authenticate with GitHub before cloning it.
+
+**Step 3 — Install the required libraries**
+
+```python
 !pip install -r requirements.txt
 ```
 
-The data lives in the shared Drive folder `AI-Tennis-Coach-Data`. Add a shortcut to it directly in My Drive. If your path is different, set it before importing anything:
+**Step 4 — Connect to the shared dataset**
+
+The datasets, extracted landmarks, and trained models are stored in the shared Drive folder `AI-Tennis-Coach-Data`.
+
+Add a shortcut to this folder directly in My Drive.
+
+The default path in `config.py` is:
+
+```text
+/content/drive/MyDrive/AI-Tennis-Coach-Data
+```
+
+If your folder is located elsewhere, specify its path before importing the project configuration:
 
 ```python
 import os
+
 os.environ["TENNIS_DATA_ROOT"] = "/your/path/AI-Tennis-Coach-Data"
 ```
 
-## Rules
+Replace the example path with the actual location of your shared folder.
 
-1. Real code goes in .py files. Notebooks only import and call it. Clear outputs before committing.
-2. Nobody pushes to main. One branch per task (e.g. A4-preprocess), then a pull request with one approval.
-3. File formats, function signatures and the split files don't change without telling the team.
-4. Run your test in tests/ before opening a pull request.
+## Collaboration Rules
 
-## Coordinate convention
+1. **Code:** All implementation goes in `.py` files. Notebooks should import and run these files rather than contain the main implementation. Clear notebook outputs before committing.
+2. **Branches:** Do not push directly to `main`. Create a separate branch for each task (e.g., `A4-preprocess`) and open a pull request. At least one teammate must review and approve it before merging.
+3. **Shared interfaces:** File formats, function signatures, and dataset splits must not be changed without informing the team.
+4. **Testing:** Run the relevant tests in `tests/` before opening a pull request.
 
-To be filled in by Person A in task A4.
+Tasks, responsibilities, and progress are tracked through GitHub Issues and the project board.
+
+## Coordinate Convention
+
+To be defined and documented by Person A during task A4.

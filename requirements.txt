@@ -1,0 +1,11 @@
+mediapipe
+opencv-python
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+torch
+matplotlib
+tqdm
+pytest

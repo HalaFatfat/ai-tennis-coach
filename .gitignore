@@ -1,0 +1,33 @@
+# Videos
+*.avi
+*.mp4
+*.mov
+
+# Landmark arrays and trained models
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+
+# Local experiment outputs
+runs/
+wandb/

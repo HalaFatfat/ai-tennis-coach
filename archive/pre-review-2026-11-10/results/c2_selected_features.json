@@ -1,0 +1,370 @@
+{
+  "Backhand": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "racket_elbow_at_contact",
+        "expert_median": 159.774,
+        "beginner_median": 115.258,
+        "cliffs_delta": 0.768,
+        "q": 0.0012
+      },
+      {
+        "feature": "racket_shoulder_at_contact",
+        "expert_median": 104.931,
+        "beginner_median": 57.997,
+        "cliffs_delta": 0.714,
+        "q": 0.0019
+      },
+      {
+        "feature": "stance_width_at_contact",
+        "expert_median": 0.269,
+        "beginner_median": 0.624,
+        "cliffs_delta": -0.643,
+        "q": 0.0049
+      },
+      {
+        "feature": "peak_swing_speed",
+        "expert_median": 14.048,
+        "beginner_median": 7.863,
+        "cliffs_delta": 0.571,
+        "q": 0.0128
+      },
+      {
+        "feature": "contact_height",
+        "expert_median": -0.172,
+        "beginner_median": -0.692,
+        "cliffs_delta": 0.524,
+        "q": 0.0219
+      },
+      {
+        "feature": "knee_at_contact",
+        "expert_median": 135.482,
+        "beginner_median": 113.549,
+        "cliffs_delta": 0.494,
+        "q": 0.0286
+      }
+    ]
+  },
+  "Backhand slice": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "racket_shoulder_at_contact",
+        "expert_median": 81.726,
+        "beginner_median": 57.421,
+        "cliffs_delta": 0.871,
+        "q": 0.0001
+      },
+      {
+        "feature": "racket_elbow_rom",
+        "expert_median": 99.771,
+        "beginner_median": 62.585,
+        "cliffs_delta": 0.636,
+        "q": 0.0045
+      },
+      {
+        "feature": "knee_at_contact",
+        "expert_median": 154.931,
+        "beginner_median": 121.334,
+        "cliffs_delta": 0.636,
+        "q": 0.0045
+      },
+      {
+        "feature": "hip_turn",
+        "expert_median": 0.155,
+        "beginner_median": 0.511,
+        "cliffs_delta": -0.529,
+        "q": 0.0217
+      },
+      {
+        "feature": "knee_min",
+        "expert_median": 108.52,
+        "beginner_median": 86.325,
+        "cliffs_delta": 0.513,
+        "q": 0.0224
+      },
+      {
+        "feature": "free_wrist_height_max",
+        "expert_median": 0.053,
+        "beginner_median": -0.158,
+        "cliffs_delta": 0.501,
+        "q": 0.0224
+      },
+      {
+        "feature": "peak_swing_speed",
+        "expert_median": 10.046,
+        "beginner_median": 7.065,
+        "cliffs_delta": 0.473,
+        "q": 0.0293
+      },
+      {
+        "feature": "racket_elbow_at_contact",
+        "expert_median": 153.812,
+        "beginner_median": 133.756,
+        "cliffs_delta": 0.445,
+        "q": 0.0382
+      },
+      {
+        "feature": "racket_elbow_min",
+        "expert_median": 72.083,
+        "beginner_median": 83.786,
+        "cliffs_delta": -0.434,
+        "q": 0.0396
+      }
+    ]
+  },
+  "Backhand volley": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "knee_at_contact",
+        "expert_median": 154.041,
+        "beginner_median": 129.793,
+        "cliffs_delta": 0.54,
+        "q": 0.0362
+      },
+      {
+        "feature": "free_wrist_height_max",
+        "expert_median": 0.013,
+        "beginner_median": -0.239,
+        "cliffs_delta": 0.535,
+        "q": 0.0362
+      }
+    ]
+  },
+  "Backhand with two hands": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "racket_shoulder_at_contact",
+        "expert_median": 97.175,
+        "beginner_median": 76.305,
+        "cliffs_delta": 0.655,
+        "q": 0.0118
+      }
+    ]
+  },
+  "Forehand flat": {
+    "source": "fallback",
+    "features": [
+      {
+        "feature": "racket_elbow_at_contact",
+        "expert_median": 147.014,
+        "beginner_median": 131.714,
+        "cliffs_delta": 0.529,
+        "q": 0.0519
+      },
+      {
+        "feature": "contact_height",
+        "expert_median": -0.007,
+        "beginner_median": -0.326,
+        "cliffs_delta": 0.497,
+        "q": 0.0519
+      },
+      {
+        "feature": "shoulder_turn",
+        "expert_median": 0.127,
+        "beginner_median": 0.371,
+        "cliffs_delta": -0.487,
+        "q": 0.0519
+      }
+    ]
+  },
+  "Forehand open stance": {
+    "source": "fallback",
+    "features": [
+      {
+        "feature": "contact_height",
+        "expert_median": -0.076,
+        "beginner_median": -0.311,
+        "cliffs_delta": 0.465,
+        "q": 0.2144
+      }
+    ]
+  },
+  "Forehand slice": {
+    "source": "fallback",
+    "features": [
+      {
+        "feature": "racket_shoulder_at_contact",
+        "expert_median": 32.159,
+        "beginner_median": 54.405,
+        "cliffs_delta": -0.508,
+        "q": 0.1116
+      },
+      {
+        "feature": "shoulder_turn",
+        "expert_median": 0.264,
+        "beginner_median": 0.492,
+        "cliffs_delta": -0.401,
+        "q": 0.2293
+      },
+      {
+        "feature": "hip_turn",
+        "expert_median": 0.487,
+        "beginner_median": 0.697,
+        "cliffs_delta": -0.38,
+        "q": 0.2293
+      }
+    ]
+  },
+  "Forehand volley": {
+    "source": "fallback",
+    "features": [
+      {
+        "feature": "racket_shoulder_at_contact",
+        "expert_median": 33.764,
+        "beginner_median": 51.224,
+        "cliffs_delta": -0.374,
+        "q": 0.5641
+      }
+    ]
+  },
+  "Service flat": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "hip_turn",
+        "expert_median": 0.084,
+        "beginner_median": 0.327,
+        "cliffs_delta": -0.625,
+        "q": 0.0168
+      },
+      {
+        "feature": "knee_min",
+        "expert_median": 72.358,
+        "beginner_median": 95.586,
+        "cliffs_delta": -0.541,
+        "q": 0.0316
+      },
+      {
+        "feature": "free_wrist_height_max",
+        "expert_median": 1.009,
+        "beginner_median": 0.789,
+        "cliffs_delta": 0.524,
+        "q": 0.0316
+      },
+      {
+        "feature": "shoulder_turn",
+        "expert_median": 0.066,
+        "beginner_median": 0.235,
+        "cliffs_delta": -0.49,
+        "q": 0.0371
+      },
+      {
+        "feature": "stance_width_at_contact",
+        "expert_median": 0.173,
+        "beginner_median": 0.353,
+        "cliffs_delta": -0.473,
+        "q": 0.0371
+      },
+      {
+        "feature": "knee_at_contact",
+        "expert_median": 100.84,
+        "beginner_median": 110.232,
+        "cliffs_delta": -0.468,
+        "q": 0.0371
+      }
+    ]
+  },
+  "Service kick": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "hip_turn",
+        "expert_median": 0.08,
+        "beginner_median": 0.38,
+        "cliffs_delta": -0.709,
+        "q": 0.0032
+      },
+      {
+        "feature": "free_wrist_height_max",
+        "expert_median": 1.004,
+        "beginner_median": 0.632,
+        "cliffs_delta": 0.675,
+        "q": 0.0032
+      },
+      {
+        "feature": "shoulder_turn",
+        "expert_median": 0.08,
+        "beginner_median": 0.217,
+        "cliffs_delta": -0.625,
+        "q": 0.0056
+      }
+    ]
+  },
+  "Service slice": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "hip_turn",
+        "expert_median": 0.093,
+        "beginner_median": 0.415,
+        "cliffs_delta": -0.669,
+        "q": 0.005
+      },
+      {
+        "feature": "shoulder_turn",
+        "expert_median": 0.059,
+        "beginner_median": 0.283,
+        "cliffs_delta": -0.647,
+        "q": 0.005
+      },
+      {
+        "feature": "stance_width_at_contact",
+        "expert_median": 0.12,
+        "beginner_median": 0.362,
+        "cliffs_delta": -0.63,
+        "q": 0.005
+      },
+      {
+        "feature": "forward_swing_time",
+        "expert_median": 0.5,
+        "beginner_median": 0.167,
+        "cliffs_delta": 0.569,
+        "q": 0.01
+      },
+      {
+        "feature": "racket_elbow_at_contact",
+        "expert_median": 131.262,
+        "beginner_median": 154.489,
+        "cliffs_delta": -0.49,
+        "q": 0.0319
+      }
+    ]
+  },
+  "Smash": {
+    "source": "fdr",
+    "features": [
+      {
+        "feature": "free_wrist_height_max",
+        "expert_median": 1.005,
+        "beginner_median": 0.179,
+        "cliffs_delta": 0.845,
+        "q": 0.0001
+      },
+      {
+        "feature": "hip_turn",
+        "expert_median": 0.115,
+        "beginner_median": 0.506,
+        "cliffs_delta": -0.615,
+        "q": 0.0089
+      },
+      {
+        "feature": "stance_width_at_contact",
+        "expert_median": 0.188,
+        "beginner_median": 0.404,
+        "cliffs_delta": -0.545,
+        "q": 0.0202
+      },
+      {
+        "feature": "shoulder_turn",
+        "expert_median": 0.111,
+        "beginner_median": 0.31,
+        "cliffs_delta": -0.524,
+        "q": 0.0216
+      }
+    ]
+  }
+}

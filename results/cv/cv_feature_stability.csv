@@ -1,0 +1,73 @@
+stroke_type,feature,folds_selected
+Backhand,contact_height,5
+Backhand,knee_at_contact,5
+Backhand,peak_swing_speed,5
+Backhand,racket_elbow_at_contact,5
+Backhand,racket_shoulder_at_contact,5
+Backhand,racket_shoulder_max,5
+Backhand,stance_width_at_contact,5
+Backhand,hip_turn,4
+Backhand,trunk_lean_at_contact,4
+Backhand,knee_min,3
+Backhand,free_wrist_height_max,2
+Backhand,racket_elbow_rom,2
+Backhand,shoulder_turn,2
+Backhand slice,free_wrist_height_max,5
+Backhand slice,hip_turn,5
+Backhand slice,knee_at_contact,5
+Backhand slice,knee_min,5
+Backhand slice,peak_swing_speed,5
+Backhand slice,racket_elbow_rom,5
+Backhand slice,racket_shoulder_at_contact,5
+Backhand slice,shoulder_turn,5
+Backhand slice,racket_elbow_at_contact,4
+Backhand slice,racket_elbow_min,3
+Backhand slice,racket_shoulder_max,3
+Backhand slice,forward_swing_time,1
+Backhand volley,free_wrist_height_max,5
+Backhand volley,knee_at_contact,3
+Backhand with two hands,racket_shoulder_at_contact,5
+Backhand with two hands,racket_elbow_at_contact,3
+Backhand with two hands,stance_width_at_contact,2
+Backhand with two hands,contact_height,1
+Backhand with two hands,knee_min,1
+Backhand with two hands,racket_elbow_rom,1
+Backhand with two hands,racket_shoulder_max,1
+Forehand flat,contact_height,3
+Forehand flat,racket_elbow_at_contact,3
+Forehand flat,shoulder_turn,3
+Forehand flat,racket_shoulder_at_contact,2
+Forehand flat,peak_swing_speed,1
+Forehand open stance,contact_height,5
+Forehand open stance,racket_shoulder_at_contact,4
+Forehand open stance,racket_elbow_at_contact,3
+Forehand open stance,peak_swing_speed,1
+Forehand slice,peak_swing_speed,3
+Forehand slice,racket_shoulder_at_contact,3
+Forehand slice,shoulder_turn,2
+Forehand volley,racket_elbow_rom,3
+Service flat,free_wrist_height_max,5
+Service flat,hip_turn,5
+Service flat,shoulder_turn,5
+Service flat,stance_width_at_contact,5
+Service flat,knee_min,4
+Service flat,trunk_lean_at_contact,3
+Service flat,knee_at_contact,1
+Service kick,free_wrist_height_max,5
+Service kick,hip_turn,5
+Service kick,shoulder_turn,5
+Service kick,stance_width_at_contact,4
+Service kick,trunk_lean_at_contact,2
+Service kick,forward_swing_time,1
+Service slice,forward_swing_time,5
+Service slice,hip_turn,5
+Service slice,shoulder_turn,5
+Service slice,stance_width_at_contact,5
+Service slice,racket_elbow_at_contact,4
+Service slice,free_wrist_height_max,1
+Service slice,trunk_lean_at_contact,1
+Smash,free_wrist_height_max,5
+Smash,hip_turn,5
+Smash,shoulder_turn,5
+Smash,stance_width_at_contact,5
+Smash,trunk_lean_at_contact,1

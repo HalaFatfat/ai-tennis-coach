@@ -1,0 +1,185 @@
+{
+  "design": {
+    "folds": 5,
+    "seed": 364,
+    "threshold": 2.0,
+    "unit": "player",
+    "players": 55,
+    "clips": 1903
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "held_out_players": [
+        "p1",
+        "p3",
+        "p4",
+        "p15",
+        "p16",
+        "p18",
+        "p29",
+        "p35",
+        "p39",
+        "p50",
+        "p51",
+        "p53"
+      ],
+      "n_expert": 5,
+      "n_beginner": 7,
+      "n_selected": 46,
+      "strict_strokes": 10
+    },
+    {
+      "fold": 1,
+      "held_out_players": [
+        "p5",
+        "p10",
+        "p12",
+        "p22",
+        "p24",
+        "p27",
+        "p38",
+        "p41",
+        "p44",
+        "p48",
+        "p49"
+      ],
+      "n_expert": 5,
+      "n_beginner": 6,
+      "n_selected": 44,
+      "strict_strokes": 9
+    },
+    {
+      "fold": 2,
+      "held_out_players": [
+        "p6",
+        "p8",
+        "p9",
+        "p19",
+        "p20",
+        "p28",
+        "p32",
+        "p34",
+        "p43",
+        "p45",
+        "p46"
+      ],
+      "n_expert": 5,
+      "n_beginner": 6,
+      "n_selected": 43,
+      "strict_strokes": 9
+    },
+    {
+      "fold": 3,
+      "held_out_players": [
+        "p11",
+        "p13",
+        "p17",
+        "p21",
+        "p26",
+        "p31",
+        "p36",
+        "p40",
+        "p42",
+        "p52",
+        "p55"
+      ],
+      "n_expert": 5,
+      "n_beginner": 6,
+      "n_selected": 41,
+      "strict_strokes": 8
+    },
+    {
+      "fold": 4,
+      "held_out_players": [
+        "p2",
+        "p7",
+        "p14",
+        "p23",
+        "p25",
+        "p30",
+        "p33",
+        "p37",
+        "p47",
+        "p54"
+      ],
+      "n_expert": 4,
+      "n_beginner": 6,
+      "n_selected": 61,
+      "strict_strokes": 10
+    }
+  ],
+  "overall": {
+    "flag_rate_baseline": {
+      "n_expert": 24,
+      "n_beginner": 31,
+      "expert_median": 0.25,
+      "beginner_median": 0.6944444444444444,
+      "expert_mean": 0.29397309690159584,
+      "beginner_mean": 0.6396515142019978,
+      "cliffs_delta_beginner_vs_expert": 0.8373655913978495,
+      "p_one_sided": 6.468776187860599e-08,
+      "delta_ci95": [
+        0.6746975806451613,
+        0.9583333333333334
+      ]
+    },
+    "flag_rate_single": {
+      "n_expert": 24,
+      "n_beginner": 31,
+      "expert_median": 0.2,
+      "beginner_median": 0.6388888888888888,
+      "expert_mean": 0.23273802816145617,
+      "beginner_mean": 0.6088753933167687,
+      "cliffs_delta_beginner_vs_expert": 0.8696236559139785,
+      "p_one_sided": 2.0797472636827917e-08,
+      "delta_ci95": [
+        0.6881048387096774,
+        0.9879032258064516
+      ]
+    },
+    "median_max_z_baseline": {
+      "n_expert": 24,
+      "n_beginner": 31,
+      "expert_median": 1.1146999164568991,
+      "beginner_median": 3.6449209874059134,
+      "expert_mean": 1.3055142687568788,
+      "beginner_mean": 3.4737798769872037,
+      "cliffs_delta_beginner_vs_expert": 0.8252688172043011,
+      "p_one_sided": 9.87666990281208e-08,
+      "delta_ci95": [
+        0.6586021505376344,
+        0.9543010752688172
+      ]
+    },
+    "median_max_z_single": {
+      "n_expert": 24,
+      "n_beginner": 31,
+      "expert_median": 0.9535670946067129,
+      "beginner_median": 3.207788392051962,
+      "expert_mean": 1.1311435714965252,
+      "beginner_mean": 3.069749115622375,
+      "cliffs_delta_beginner_vs_expert": 0.8387096774193549,
+      "p_one_sided": 6.233958975837329e-08,
+      "delta_ci95": [
+        0.6746639784946236,
+        0.9570564516129029
+      ]
+    },
+    "median_dtw_percentile": {
+      "n_expert": 24,
+      "n_beginner": 31,
+      "expert_median": 55.03788296737652,
+      "beginner_median": 90.35087719298245,
+      "expert_mean": 56.466487873228914,
+      "beginner_mean": 88.80202435999524,
+      "cliffs_delta_beginner_vs_expert": 0.8870967741935484,
+      "p_one_sided": 1.1211736696503653e-08,
+      "delta_ci95": [
+        0.7579973118279569,
+        0.9758064516129032
+      ]
+    }
+  },
+  "main_sentence_feature_agreement_between_variants": 0.8970047293746716
+}

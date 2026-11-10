@@ -1,0 +1,100 @@
+# Tests for give_feedback() – Person C
+# Run from the repo root:  python -m pytest tests/test_feedback.py -q
+# Needs: cleaned/ data, results/c1_player_features.csv, results/c2_selected_features.json
+# and references/ (python -m analysis.player_features / stats_tests / references).
+
+import glob
+
+import numpy as np
+import pytest
+
+from analysis.common import JOINT_IDS, mirror
+from analysis.feedback import STROKES, give_feedback
+
+CLIP = sorted(glob.glob("cleaned/flat_service/p15_*.npz"))  # p15 is a validation player
+
+
+@pytest.fixture(scope="module")
+def stroke():
+    if not CLIP:
+        pytest.skip("cleaned/ data not available")
+    with np.load(CLIP[0]) as d:
+        assert list(d["joint_ids"]) == JOINT_IDS
+        return d["landmarks"], float(d["fps"])
+
+
+def test_output_fields(stroke):
+    seq, fps = stroke
+    out = give_feedback(seq, "Service flat", fps)
+    assert out["status"] in {"ok", "no_major_difference"}
+    assert isinstance(out["sentence"], str) and out["sentence"]
+    assert 0 <= out["frame"] < len(seq)
+    assert out["player_pose"].shape == (23, 3)
+    assert out["reference_pose"].shape == (23, 3)
+    assert 0 <= out["expert_distance_percentile"] <= 100
+    for item in out["feedback"]:
+        assert abs(item["z"]) >= 2.0
+
+
+def test_low_confidence_gives_no_feedback(stroke):
+    seq, fps = stroke
+    out = give_feedback(seq, "Service flat", fps, confidence=0.2)
+    assert out["status"] == "uncertain_stroke"
+    assert out["feedback"] == []
+
+
+def test_mirrored_input_gives_same_feedback(stroke):
+    """A left-handed version of the same swing must get the same advice."""
+    seq, fps = stroke
+    a = give_feedback(seq, "Service flat", fps)
+    b = give_feedback(mirror(seq), "Service flat", fps, needs_mirror=not a["mirrored"])
+    assert [x["feature"] for x in a["feedback"]] == [x["feature"] for x in b["feedback"]]
+    assert a["sentence"] == b["sentence"]
+
+
+def test_works_for_all_strokes(stroke):
+    seq, fps = stroke
+    for s in STROKES:  # wrong label on purpose: must not crash
+        assert give_feedback(seq, s, fps)["sentence"]
+
+
+@pytest.mark.parametrize("bad", [np.zeros((10, 33, 3)), np.zeros((3, 23, 3)),
+                                 np.full((20, 23, 3), np.nan)])
+def test_rejects_bad_input(bad):
+    with pytest.raises(ValueError):
+        give_feedback(bad, "Smash", 18)
+
+
+def test_rejects_unknown_stroke(stroke):
+    seq, fps = stroke
+    with pytest.raises(ValueError):
+        give_feedback(seq, "Tweener", fps)
+
+
+def test_thetis_rate_is_not_resampled(stroke):
+    """THETIS clips (<= 24 fps) are measured at their own rate, as before."""
+    seq, fps = stroke
+    out = give_feedback(seq, "Service flat", fps)
+    assert out["input_fps"] == fps and out["analysis_fps"] == fps
+
+
+def test_high_fps_input_is_resampled_and_mapped_back(stroke):
+    """A 60-fps version of the same swing gets the same advice, and every
+    returned frame index refers to the 60-fps input."""
+    from analysis.dtw_align import resample_fps
+    seq, fps = stroke
+    a = give_feedback(seq, "Service flat", fps)
+    hi = resample_fps(seq, fps, 60.0)
+    b = give_feedback(hi, "Service flat", 60.0, needs_mirror=a["mirrored"])
+    assert b["input_fps"] == 60.0 and b["analysis_fps"] == 18.0
+    assert b["status"] == a["status"]
+    # Same main advice. Resampling 18 -> 60 -> 18 fps is not lossless, so a
+    # borderline secondary flag (|z| near 2.0) may appear or vanish; on the
+    # 284 validation clips the main feature matched in 97% of cases.
+    assert b["feedback"][0]["feature"] == a["feedback"][0]["feature"]
+    assert b["feedback"][0]["direction"] == a["feedback"][0]["direction"]
+    assert abs(b["feedback"][0]["player_value"] - a["feedback"][0]["player_value"]) < 0.1 * max(
+        1.0, abs(a["feedback"][0]["player_value"]))  # the value in the sentence moves only slightly
+    assert 0 <= b["frame"] < len(hi) and 0 <= b["contact_frame"] < len(hi)
+    assert abs(b["contact_frame"] - a["contact_frame"] * 60.0 / fps) <= 4
+    assert np.allclose(b["player_pose"].shape, (23, 3))

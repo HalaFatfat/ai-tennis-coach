@@ -130,3 +130,51 @@ Tasks, responsibilities, and progress are tracked through GitHub Issues and the 
 ## Coordinate Convention
 
 To be defined and documented by Person A during task A4.
+
+## Part C — Expert Analysis & Feedback (how to run)
+
+Run from the repo root (cleaned data in `config.CLEANED`, or in `./cleaned/` locally):
+
+```bash
+python -m analysis.player_features   # C1 → data/racket_arm.csv, results/c1_*.csv
+python -m analysis.stats_tests       # C2 → results/c2_stats.csv, results/c2_selected_features.json
+python -m analysis.references        # C3 → references/<stroke>.npz (DBA expert references, ~6 s)
+python -m analysis.check_feedback    # C6 → results/c6_*_val.csv/json (use --split test only once, at the end)
+python -m pytest tests/test_feedback.py -q
+python -m examples.example_feedback
+```
+
+**Main function (C5):** `analysis.feedback.give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None, image_size=(640, 480))`
+- `stroke`: cleaned A3 landmarks of one stroke, `(T, 23, 3)`, full length (not the 64-frame version).
+- `image_size`: `(width, height)` of the source video — required for our own phone videos.
+- `confidence`: classifier confidence; below 0.5 no technique feedback is given.
+- `needs_mirror`: decide once per player with `analysis.common.detect_racket_side_multi(...)`.
+- Returns `status`, `sentence`, `feedback` (flagged differences), `frame`, `reference_frame`,
+  `player_pose` / `reference_pose` (23, 3) for the overlay, `dtw_distance`, `expert_distance_percentile`.
+
+**Design notes**
+- Racket arm: THETIS RGB appears mirrored (46/55 players' racket arm is MediaPipe "left");
+  `canonicalize()` puts the racket arm on fixed slots. Per-clip detection 82% correct, 3-stroke vote 96%.
+- Units: A2 stores normalized image coordinates (x/width, y/height). `square_units()` converts to
+  equal x/y/z units, hip-centred, torso length = 1.
+- Joint angles are 3D (MediaPipe z): in 2D, limbs pointing at the camera made ~30% of elbow angles < 20°.
+- Swing window: 1.0 s (1.5 s for serves/smash) before and 0.6 s after peak racket speed.
+  Contact = peak-speed frame; for serves/smash the highest racket-wrist point before it.
+- C2 uses training players only, one median per player per stroke; Mann–Whitney U, Cliff's delta,
+  Benjamini–Hochberg within each stroke (15 tests per family); selected if q < 0.05 and |delta| ≥ 0.33
+  (else top-3 uncorrected, marked fallback).
+- C3/C4: swings resampled to 18 fps; DTW on 2D positions of 12 key joints with a 30% Sakoe-Chiba band;
+  references by DTW Barycenter Averaging over training experts.
+- C5 flags a feature if robust z ≥ 2.0 vs training experts AND it deviates towards the beginner median;
+  z = (value − expert median) / max(1.4826 × MAD, IQR / 1.349), from training experts' per-player medians.
+- C5 resamples inputs above 24 fps to 18 fps before measuring (THETIS clips, 8–19 fps, are untouched);
+  returned frame indices always refer to the input.
+- References skip the 12 THETIS clips below 15 fps.
+- Since the cross-validation, `give_feedback()` defaults to `spread="single"` (expert spread from single strokes);
+  `spread="player"` reproduces the original method and the original C6 results exactly.
+- Forehand slice, forehand volley and forehand open stance return `status="insufficient_evidence"` (no technique
+  feedback) because in CV their player-level separation was below Cliff's delta 0.33. Override with
+  `allow_low_evidence=True` for research only.
+- `python -m analysis.cross_validate` → `results/cv/` (5-fold leave-players-out CV, both spreads, ~40 s).
+- `check_feedback` defaults to the original method; `--spread single` writes `*_single` files; it never overwrites
+  existing results without `--overwrite`.

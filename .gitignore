@@ -29,5 +29,6 @@ Thumbs.db
 .env.*
 
 # Local experiment outputs
+cache/
 runs/
 wandb/

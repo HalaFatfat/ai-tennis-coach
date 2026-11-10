@@ -30,9 +30,11 @@ from torch import nn
 
 from models.cnn1d import build_cnn1d
 from models.dataset import CLASS_NAMES, NUM_CLASSES, REPO_ROOT, get_dataloaders
+from models.stgcn import build_stgcn
 
 MODEL_REGISTRY = {
     "cnn1d": build_cnn1d,
+    "stgcn": build_stgcn,
 }
 
 # B2-B4 only ever touch these splits. Test is reserved for B5.

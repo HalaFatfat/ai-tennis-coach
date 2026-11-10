@@ -387,14 +387,38 @@ class TennisStrokeDataset(Dataset):
         return torch.tensor(x, dtype=torch.float32), torch.tensor(self.labels[i], dtype=torch.int64)
 
 
-def build_datasets(use_z=True, handedness="none", mirror_aug_p=0.0, seed=42, **kwargs):
-    """Return (train, val, test) datasets; mirror_aug_p goes to train only.
-    Asserts that no participant or video appears in more than one split."""
-    train = TennisStrokeDataset("train", use_z, handedness, mirror_aug_p, aug_seed=seed, **kwargs)
-    val = TennisStrokeDataset("val", use_z, handedness, **kwargs)
-    test = TennisStrokeDataset("test", use_z, handedness, **kwargs)
-    assert_disjoint([train, val, test])
-    return train, val, test
+def _validate_splits(splits):
+    splits = tuple(splits)
+    if not splits:
+        raise ValueError("splits must not be empty")
+    unknown = [s for s in splits if s not in SPLITS]
+    if unknown:
+        raise ValueError(f"Unknown split(s) {unknown}; choose from {SPLITS}")
+    if len(set(splits)) != len(splits):
+        raise ValueError(f"Duplicate split in {splits}")
+    return splits
+
+
+def build_datasets(use_z=True, handedness="none", mirror_aug_p=0.0, seed=42,
+                   splits=SPLITS, **kwargs):
+    """Return a tuple of datasets, one per requested split, in the order given.
+
+    Splits that are not requested are never created. mirror_aug_p goes to
+    train only. Asserts that no participant or video appears in more than
+    one of the built splits.
+    """
+    splits = _validate_splits(splits)
+    if mirror_aug_p > 0 and "train" not in splits:
+        raise ValueError("mirror_aug_p > 0 requires the train split")
+    datasets = []
+    for split in splits:
+        if split == "train":
+            datasets.append(TennisStrokeDataset("train", use_z, handedness, mirror_aug_p,
+                                                aug_seed=seed, **kwargs))
+        else:
+            datasets.append(TennisStrokeDataset(split, use_z, handedness, **kwargs))
+    assert_disjoint(datasets)
+    return tuple(datasets)
 
 
 def _seed_worker(worker_id):
@@ -404,20 +428,26 @@ def _seed_worker(worker_id):
     np.random.seed(seed % 2**32)
 
 
-def get_dataloaders(batch_size=32, seed=42, num_workers=0, **dataset_kwargs):
-    """Return (train_loader, val_loader, test_loader).
+def get_dataloaders(batch_size=32, seed=42, num_workers=0, splits=SPLITS, **dataset_kwargs):
+    """Return a tuple of DataLoaders, one per requested split, in the order given.
 
+    Default splits=("train", "val", "test") -> (train_loader, val_loader, test_loader).
+    Splits that are not requested get no Dataset and no DataLoader.
     Train is shuffled with a seeded generator; val/test keep a fixed order.
     dataset_kwargs: use_z, handedness, mirror_aug_p, cache_file, rebuild_cache.
     """
-    train, val, test = build_datasets(seed=seed, **dataset_kwargs)
+    splits = _validate_splits(splits)
+    datasets = build_datasets(seed=seed, splits=splits, **dataset_kwargs)
     common = dict(batch_size=batch_size, num_workers=num_workers,
                   worker_init_fn=_seed_worker if num_workers > 0 else None)
-    train_loader = DataLoader(train, shuffle=True,
-                              generator=torch.Generator().manual_seed(seed), **common)
-    val_loader = DataLoader(val, shuffle=False, **common)
-    test_loader = DataLoader(test, shuffle=False, **common)
-    return train_loader, val_loader, test_loader
+    loaders = []
+    for split, ds in zip(splits, datasets):
+        if split == "train":
+            loaders.append(DataLoader(ds, shuffle=True,
+                                      generator=torch.Generator().manual_seed(seed), **common))
+        else:
+            loaders.append(DataLoader(ds, shuffle=False, **common))
+    return tuple(loaders)
 
 
 # ----------------------------------------------------------------------------

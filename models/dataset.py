@@ -164,6 +164,53 @@ def preprocess_clip(seq, use_z=True, handedness="none", num_frames=NUM_FRAMES):
 
 
 # ----------------------------------------------------------------------------
+# Train-only augmentations (B4)
+# ----------------------------------------------------------------------------
+
+SCALE_RANGE = 0.10          # scale factor in [0.9, 1.1]
+ROTATION_DEG = 10.0         # rotation in the x-y plane in [-10, 10] degrees
+TIME_JITTER_MAX = 0.10      # crop up to 10% of the clip in total (start + end)
+
+
+def resample_window(seq, start_frac=0.0, end_frac=0.0, num_frames=NUM_FRAMES):
+    """Resample the window [start_frac, 1 - end_frac] of a full clip to num_frames.
+
+    Same steps as prepare_stroke() (linear interpolation over normalised frame
+    index), so start_frac = end_frac = 0 reproduces prepare_stroke() exactly.
+    One window for all joints and coordinates keeps the body synchronised.
+    """
+    points = np.asarray(seq, dtype=np.float32)
+    if points.ndim != 3 or len(points) < 2:
+        raise ValueError(f"Expected (T>=2, J, C), got {points.shape}")
+    if not (0 <= start_frac and 0 <= end_frac and start_frac + end_frac < 1):
+        raise ValueError("invalid crop window")
+    original_time = np.linspace(0, 1, len(points))
+    target_time = np.linspace(start_frac, 1 - end_frac, num_frames)
+    flattened = points.reshape(len(points), -1)
+    resampled = np.empty((num_frames, flattened.shape[1]), dtype=np.float32)
+    for feature in range(flattened.shape[1]):
+        resampled[:, feature] = np.interp(target_time, original_time, flattened[:, feature])
+    return resampled.reshape(num_frames, *points.shape[1:])
+
+
+def scale_rotate(x, scale=1.0, angle_deg=0.0):
+    """Scale all coordinates by `scale`, then rotate x-y about the origin (hip centre).
+
+    One scale and one angle for the whole clip: every joint and frame gets the
+    same rigid transform (plus uniform scale), so the skeleton is not distorted.
+    z (if present) is scaled but not rotated.
+    """
+    out = np.asarray(x, dtype=np.float32) * np.float32(scale)
+    if angle_deg != 0.0:
+        a = np.deg2rad(angle_deg)
+        c, s = np.float32(np.cos(a)), np.float32(np.sin(a))
+        xs, ys = out[..., 0].copy(), out[..., 1].copy()
+        out[..., 0] = c * xs - s * ys
+        out[..., 1] = s * xs + c * ys
+    return out
+
+
+# ----------------------------------------------------------------------------
 # Cache
 # ----------------------------------------------------------------------------
 
@@ -329,20 +376,32 @@ class TennisStrokeDataset(Dataset):
                   the canonicalisation for the augmented samples.
     aug_seed:     seed for the augmentation RNG (re-seeded per worker by
                   get_dataloaders()).
+    scale_aug, rotate_aug, time_jitter_aug (train role only, off by default):
+                  per-clip random scale (±10%), x-y rotation (±10°) and
+                  temporal crop (up to 10% in total, split randomly between
+                  start and end, resampled back to 64 frames). Applied after
+                  mirror augmentation, in the order jitter -> scale -> rotate.
+    participants: optional explicit list of participant IDs (e.g. a CV fold).
+                  `split` is then the role ("train" or "val"), which decides
+                  whether augmentation is allowed. Test players are refused
+                  for the train and val roles.
 
     No normalisation statistics are computed: the cleaned data is already
     hip-centred and torso-scaled. If statistics are added later, compute
-    them on the train split only.
+    them on this run's / fold's training participants only.
     """
 
     def __init__(self, split, use_z=True, handedness="none", mirror_aug_p=0.0,
-                 aug_seed=0, cache_file=CACHE_FILE, rebuild_cache=False):
+                 aug_seed=0, cache_file=CACHE_FILE, rebuild_cache=False, *,
+                 scale_aug=False, rotate_aug=False, time_jitter_aug=False, participants=None):
         if split not in SPLITS:
             raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
         if not 0.0 <= mirror_aug_p <= 1.0:
             raise ValueError("mirror_aug_p must be in [0, 1]")
         if mirror_aug_p > 0 and split != "train":
             raise ValueError("mirror_aug_p only applies to the train split")
+        if (scale_aug or rotate_aug or time_jitter_aug) and split != "train":
+            raise ValueError("geometric augmentation only applies to the train split")
         if mirror_aug_p > 0 and handedness == "per_clip":
             warnings.warn("mirror_aug_p > 0 with handedness='per_clip' un-canonicalises "
                           "the augmented samples.", stacklevel=2)
@@ -351,6 +410,9 @@ class TennisStrokeDataset(Dataset):
         self.use_z = use_z
         self.handedness = handedness
         self.mirror_aug_p = float(mirror_aug_p)
+        self.scale_aug = bool(scale_aug)
+        self.rotate_aug = bool(rotate_aug)
+        self.time_jitter_aug = bool(time_jitter_aug)
         self._rng = torch.Generator().manual_seed(int(aug_seed))
 
         cache = load_cache(cache_file, rebuild=rebuild_cache)
@@ -358,14 +420,30 @@ class TennisStrokeDataset(Dataset):
         missing = sorted({p for p in cache["participant_ids"] if p not in owner})
         if missing:
             raise ValueError(f"Participants not in splits.json: {missing}")
-        idx = [i for i, p in enumerate(cache["participant_ids"]) if owner[p] == split]
+        if participants is None:
+            idx = [i for i, p in enumerate(cache["participant_ids"]) if owner[p] == split]
+        else:
+            wanted = set(participants)
+            if not wanted:
+                raise ValueError("participants must not be empty")
+            unknown = sorted(wanted - set(owner))
+            if unknown:
+                raise ValueError(f"Unknown participants: {unknown}")
+            if split != "test":
+                test_players = sorted(p for p in wanted if owner[p] == "test")
+                assert not test_players, f"Test players in {split} role: {test_players}"
+            idx = [i for i, p in enumerate(cache["participant_ids"]) if p in wanted]
 
-        xs, mirrored = [], []
+        xs, mirrored, full = [], [], []
         for i in idx:
             x, m = preprocess_clip(cache["sequences"][i], use_z=use_z, handedness=handedness)
             xs.append(x)
             mirrored.append(m)
+            if self.time_jitter_aug:
+                seq = np.asarray(cache["sequences"][i], dtype=np.float32)
+                full.append(mirror(seq) if m else seq)
 
+        self.full_sequences = full   # canonicalised full clips (only kept for time jitter)
         self.x = np.stack(xs)  # (N, 64, 23, C) float32
         self.labels = np.array([CLASS_TO_IDX[cache["stroke_names"][i]] for i in idx], dtype=np.int64)
         self.participant_ids = [cache["participant_ids"][i] for i in idx]
@@ -380,10 +458,29 @@ class TennisStrokeDataset(Dataset):
     def __len__(self):
         return len(self.labels)
 
+    def _uniform(self, low, high):
+        return low + (high - low) * torch.rand((), generator=self._rng, dtype=torch.float64).item()
+
     def __getitem__(self, i):
         x = self.x[i]
-        if self.mirror_aug_p > 0 and torch.rand((), generator=self._rng).item() < self.mirror_aug_p:
+        do_mirror = (self.mirror_aug_p > 0
+                     and torch.rand((), generator=self._rng).item() < self.mirror_aug_p)
+        if self.time_jitter_aug:
+            # Mirror the full clip (mirror commutes exactly with resampling), then crop.
+            seq = self.full_sequences[i]
+            if do_mirror:
+                seq = mirror(seq)
+            total = self._uniform(0.0, TIME_JITTER_MAX)
+            share = self._uniform(0.0, 1.0)
+            x = resample_window(seq, total * share, total * (1.0 - share))
+            if not self.use_z:
+                x = x[..., :2]
+        elif do_mirror:
             x = mirror(x)
+        if self.scale_aug or self.rotate_aug:
+            scale = 1.0 + self._uniform(-SCALE_RANGE, SCALE_RANGE) if self.scale_aug else 1.0
+            angle = self._uniform(-ROTATION_DEG, ROTATION_DEG) if self.rotate_aug else 0.0
+            x = scale_rotate(x, scale, angle)
         return torch.tensor(x, dtype=torch.float32), torch.tensor(self.labels[i], dtype=torch.int64)
 
 
@@ -400,25 +497,50 @@ def _validate_splits(splits):
 
 
 def build_datasets(use_z=True, handedness="none", mirror_aug_p=0.0, seed=42,
-                   splits=SPLITS, **kwargs):
+                   splits=SPLITS, scale_aug=False, rotate_aug=False, time_jitter_aug=False,
+                   **kwargs):
     """Return a tuple of datasets, one per requested split, in the order given.
 
-    Splits that are not requested are never created. mirror_aug_p goes to
-    train only. Asserts that no participant or video appears in more than
+    Splits that are not requested are never created. Augmentation options go
+    to train only. Asserts that no participant or video appears in more than
     one of the built splits.
     """
     splits = _validate_splits(splits)
-    if mirror_aug_p > 0 and "train" not in splits:
-        raise ValueError("mirror_aug_p > 0 requires the train split")
+    aug = dict(scale_aug=scale_aug, rotate_aug=rotate_aug, time_jitter_aug=time_jitter_aug)
+    if (mirror_aug_p > 0 or any(aug.values())) and "train" not in splits:
+        raise ValueError("augmentation requires the train split")
     datasets = []
     for split in splits:
         if split == "train":
             datasets.append(TennisStrokeDataset("train", use_z, handedness, mirror_aug_p,
-                                                aug_seed=seed, **kwargs))
+                                                aug_seed=seed, **aug, **kwargs))
         else:
             datasets.append(TennisStrokeDataset(split, use_z, handedness, **kwargs))
     assert_disjoint(datasets)
     return tuple(datasets)
+
+
+def build_participant_datasets(train_ids, val_ids, use_z=True, handedness="none",
+                               mirror_aug_p=0.0, seed=42, scale_aug=False, rotate_aug=False,
+                               time_jitter_aug=False, **kwargs):
+    """(train, val) datasets from explicit participant lists (e.g. CV folds).
+
+    Same preprocessing and no-overlap check as build_datasets(). Augmentation
+    applies to the train participants only. Asserts that none of the test
+    players from splits.json is in either list.
+    """
+    owner = load_splits()
+    train_ids, val_ids = list(train_ids), list(val_ids)
+    test_players = sorted(p for p in set(train_ids) | set(val_ids) if owner.get(p) == "test")
+    assert not test_players, f"Test players must never be used here: {test_players}"
+    overlap = sorted(set(train_ids) & set(val_ids))
+    assert not overlap, f"Participants in both train and val: {overlap}"
+    train = TennisStrokeDataset("train", use_z, handedness, mirror_aug_p, aug_seed=seed,
+                                scale_aug=scale_aug, rotate_aug=rotate_aug,
+                                time_jitter_aug=time_jitter_aug, participants=train_ids, **kwargs)
+    val = TennisStrokeDataset("val", use_z, handedness, participants=val_ids, **kwargs)
+    assert_disjoint([train, val])
+    return train, val
 
 
 def _seed_worker(worker_id):
@@ -434,15 +556,28 @@ def get_dataloaders(batch_size=32, seed=42, num_workers=0, splits=SPLITS, **data
     Default splits=("train", "val", "test") -> (train_loader, val_loader, test_loader).
     Splits that are not requested get no Dataset and no DataLoader.
     Train is shuffled with a seeded generator; val/test keep a fixed order.
-    dataset_kwargs: use_z, handedness, mirror_aug_p, cache_file, rebuild_cache.
+    dataset_kwargs: use_z, handedness, mirror_aug_p, scale_aug, rotate_aug,
+    time_jitter_aug, cache_file, rebuild_cache.
     """
     splits = _validate_splits(splits)
     datasets = build_datasets(seed=seed, splits=splits, **dataset_kwargs)
+    return _make_loaders(datasets, batch_size, seed, num_workers)
+
+
+def get_dataloaders_for_participants(train_ids, val_ids, batch_size=32, seed=42, num_workers=0,
+                                     **dataset_kwargs):
+    """(train_loader, val_loader) from explicit participant lists (CV folds).
+    Refuses test players; augmentation applies to train_ids only."""
+    datasets = build_participant_datasets(train_ids, val_ids, seed=seed, **dataset_kwargs)
+    return _make_loaders(datasets, batch_size, seed, num_workers)
+
+
+def _make_loaders(datasets, batch_size, seed, num_workers):
     common = dict(batch_size=batch_size, num_workers=num_workers,
                   worker_init_fn=_seed_worker if num_workers > 0 else None)
     loaders = []
-    for split, ds in zip(splits, datasets):
-        if split == "train":
+    for ds in datasets:
+        if ds.split == "train":
             loaders.append(DataLoader(ds, shuffle=True,
                                       generator=torch.Generator().manual_seed(seed), **common))
         else:

@@ -29,7 +29,8 @@ from sklearn.metrics import accuracy_score, f1_score
 from torch import nn
 
 from models.cnn1d import build_cnn1d
-from models.dataset import CLASS_NAMES, NUM_CLASSES, REPO_ROOT, get_dataloaders
+from models.dataset import (CLASS_NAMES, NUM_CLASSES, REPO_ROOT, SPLITS_JSON, get_dataloaders,
+                            get_dataloaders_for_participants)
 from models.stgcn import build_stgcn
 
 MODEL_REGISTRY = {
@@ -105,11 +106,12 @@ def disable_dropout(model):
 
 
 @torch.no_grad()
-def evaluate(model, loader, device):
-    """Return val loss (plain CE, no smoothing), accuracy, macro-F1."""
+def evaluate(model, loader, device, return_outputs=False):
+    """Return val loss (plain CE, no smoothing), accuracy, macro-F1.
+    With return_outputs=True also return (probabilities, labels) as numpy arrays."""
     model.eval()
     ce = nn.CrossEntropyLoss(reduction="sum")
-    total, n, preds, labels = 0.0, 0, [], []
+    total, n, preds, labels, probs = 0.0, 0, [], [], []
     for x, y in loader:
         x, y = x.to(device), y.to(device)
         logits = model(x)
@@ -117,14 +119,29 @@ def evaluate(model, loader, device):
         n += len(y)
         preds.append(logits.argmax(1).cpu())
         labels.append(y.cpu())
+        if return_outputs:
+            probs.append(torch.softmax(logits, dim=1).cpu())
     preds = torch.cat(preds).numpy()
     labels = torch.cat(labels).numpy()
-    return {
+    metrics = {
         "val_loss": total / n,
         "val_accuracy": float(accuracy_score(labels, preds)),
         "val_macro_f1": float(f1_score(labels, preds, labels=list(range(NUM_CLASSES)),
                                        average="macro", zero_division=0)),
     }
+    if return_outputs:
+        return metrics, (torch.cat(probs).numpy(), labels)
+    return metrics
+
+
+def load_participants_file(path):
+    """JSON {"train": [...], "val": [...], optional "name"}. Refuses test players."""
+    spec = json.loads(Path(path).read_text())
+    train_ids, val_ids = list(spec["train"]), list(spec["val"])
+    test_ids = set(json.loads(SPLITS_JSON.read_text())["test"])
+    bad = sorted((set(train_ids) | set(val_ids)) & test_ids)
+    assert not bad, f"Test players must never be used in training/validation: {bad}"
+    return {"name": spec.get("name", Path(path).stem), "train": train_ids, "val": val_ids}
 
 
 def build_model(model_name, model_config):
@@ -151,13 +168,27 @@ def load_checkpoint(path, device="cpu"):
 def train(args):
     seed_everything(args.seed)
     device = pick_device(args.device)
+    no_aug = bool(args.overfit_batch)
+    geometric = args.geometric_aug and not no_aug
     data_cfg = {"use_z": args.use_z, "handedness": args.handedness,
-                "mirror_aug_p": 0.0 if args.overfit_batch else args.mirror_aug_p}
+                "mirror_aug_p": 0.0 if no_aug else args.mirror_aug_p,
+                "scale_aug": geometric or (args.scale_aug and not no_aug),
+                "rotate_aug": geometric or (args.rotate_aug and not no_aug),
+                "time_jitter_aug": geometric or (args.time_jitter_aug and not no_aug)}
     model_cfg = {**json.loads(args.model_args), "in_coords": 3 if args.use_z else 2}
 
-    train_loader, val_loader = get_dataloaders(
-        batch_size=args.batch_size, seed=args.seed, splits=TRAINING_SPLITS, **data_cfg)
+    participants = load_participants_file(args.participants_file) if args.participants_file else None
+    if participants is None:
+        train_loader, val_loader = get_dataloaders(
+            batch_size=args.batch_size, seed=args.seed, splits=TRAINING_SPLITS, **data_cfg)
+    else:
+        train_loader, val_loader = get_dataloaders_for_participants(
+            participants["train"], participants["val"], batch_size=args.batch_size,
+            seed=args.seed, **data_cfg)
     assert {train_loader.dataset.split, val_loader.dataset.split} == set(TRAINING_SPLITS)
+    test_ids = set(json.loads(SPLITS_JSON.read_text())["test"])
+    used = set(train_loader.dataset.participant_ids) | set(val_loader.dataset.participant_ids)
+    assert not used & test_ids, f"Test players found in training/validation data: {sorted(used & test_ids)}"
 
     model = build_model(args.model, model_cfg).to(device)
     # Builders may attach their fully resolved settings as model.config
@@ -166,17 +197,30 @@ def train(args):
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     label_smoothing = 0.0 if args.overfit_batch else args.label_smoothing
     criterion = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
+    # Cosine length is always max_epochs (not the stopping epoch), so a later
+    # fixed-epoch run follows exactly the same learning-rate curve.
+    scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.max_epochs)
+                 if args.lr_schedule == "cosine" else None)
+    schedule_cfg = ({"type": "cosine", "T_max": args.max_epochs, "eta_min": 0.0, "step": "per_epoch"}
+                    if scheduler else {"type": "none"})
 
+    data_info = {**data_cfg, "num_frames": 64, "num_joints": 23}
+    if participants is None:
+        data_info["splits_used"] = list(TRAINING_SPLITS)
+    else:
+        data_info["participants"] = {"name": participants["name"],
+                                     "train": sorted(participants["train"]),
+                                     "val": sorted(participants["val"])}
     config = {
         "format_version": CHECKPOINT_FORMAT,
         "model": args.model,
         "model_config": model_cfg,
         "num_parameters": n_params,
-        "data": {**data_cfg, "num_frames": 64, "num_joints": 23,
-                 "splits_used": list(TRAINING_SPLITS)},
+        "data": data_info,
         "training": {"optimizer": "AdamW", "lr": args.lr, "weight_decay": args.weight_decay,
                      "batch_size": args.batch_size, "max_epochs": args.max_epochs,
                      "patience": args.patience, "label_smoothing": label_smoothing,
+                     "lr_schedule": schedule_cfg,
                      "selection": "max val_macro_f1; tie: min val_loss; tie: earlier epoch",
                      "overfit_batch": args.overfit_batch},
         "seed": args.seed,
@@ -194,9 +238,10 @@ def train(args):
     if args.overfit_batch:
         return overfit(model, train_loader, optimizer, criterion, device, args, config, out_dir)
 
-    history, best, best_state, since_best = [], None, None, 0
+    history, best, best_state, best_outputs, since_best = [], None, None, None, 0
     for epoch in range(1, args.max_epochs + 1):
         t0 = time.time()
+        lr_epoch = optimizer.param_groups[0]["lr"]
         model.train()
         total, n = 0.0, 0
         for x, y in train_loader:
@@ -207,14 +252,20 @@ def train(args):
             optimizer.step()
             total += loss.item() * len(y)
             n += len(y)
-        row = {"epoch": epoch, "train_loss": total / n, **evaluate(model, val_loader, device),
+        if scheduler is not None:
+            scheduler.step()
+        metrics, outputs = evaluate(model, val_loader, device, return_outputs=True)
+        row = {"epoch": epoch, "train_loss": total / n, **metrics,
                "seconds": round(time.time() - t0, 2)}
-        if not math.isfinite(row["train_loss"]):
-            raise FloatingPointError(f"Non-finite train loss at epoch {epoch}")
+        if scheduler is not None:
+            row["lr"] = lr_epoch
+        if not (math.isfinite(row["train_loss"]) and math.isfinite(row["val_loss"])):
+            raise FloatingPointError(f"Non-finite loss at epoch {epoch}: {row}")
         improved = is_better(row, best)
         if improved:
             best = dict(row)
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            best_outputs = outputs
             since_best = 0
         else:
             since_best += 1
@@ -233,11 +284,16 @@ def train(args):
     config["stopped_early"] = len(history) < args.max_epochs
     assert_plain(config)
     torch.save({"config": config, "state_dict": best_state}, out_dir / "best.pt")
+    probs, labels = best_outputs
+    np.savez(out_dir / "val_outputs.npz", probs=probs.astype(np.float32), labels=labels,
+             video_paths=np.array(val_loader.dataset.video_paths),
+             participant_ids=np.array(val_loader.dataset.participant_ids))
     (out_dir / "config.json").write_text(json.dumps(config, indent=2))
+    # history.json is written last: its presence marks a finished run
     (out_dir / "history.json").write_text(json.dumps({"best": best_info, "history": history}, indent=2))
     print(f"best epoch {best_info['epoch']}: val_acc {best_info['val_accuracy']:.4f} "
           f"val_f1 {best_info['val_macro_f1']:.4f} val_loss {best_info['val_loss']:.4f}")
-    print(f"saved {out_dir}/best.pt, config.json, history.json")
+    print(f"saved {out_dir}/best.pt, val_outputs.npz, config.json, history.json")
     return config
 
 
@@ -302,9 +358,15 @@ def verify(run_dir, device="auto"):
     model, ckpt = load_checkpoint(run_dir / "best.pt", device)
     cfg = ckpt["config"]
     assert_plain(cfg)
-    (val_loader,) = get_dataloaders(batch_size=cfg["training"]["batch_size"], seed=cfg["seed"],
-                                    splits=("val",), use_z=cfg["data"]["use_z"],
-                                    handedness=cfg["data"]["handedness"])
+    parts = cfg["data"].get("participants")
+    if parts is None:
+        (val_loader,) = get_dataloaders(batch_size=cfg["training"]["batch_size"], seed=cfg["seed"],
+                                        splits=("val",), use_z=cfg["data"]["use_z"],
+                                        handedness=cfg["data"]["handedness"])
+    else:
+        _, val_loader = get_dataloaders_for_participants(
+            parts["train"], parts["val"], batch_size=cfg["training"]["batch_size"],
+            seed=cfg["seed"], use_z=cfg["data"]["use_z"], handedness=cfg["data"]["handedness"])
     m = evaluate(model, val_loader, device)
     saved = cfg["best"]
     same = m["val_macro_f1"] == saved["val_macro_f1"] and m["val_accuracy"] == saved["val_accuracy"]
@@ -328,6 +390,16 @@ def main():
     t.add_argument("--use-z", action=argparse.BooleanOptionalAction, default=True)
     t.add_argument("--handedness", choices=["none", "per_clip"], default="none")
     t.add_argument("--mirror-aug-p", type=float, default=0.0)
+    t.add_argument("--scale-aug", action="store_true", help="train-only random scale ±10%%")
+    t.add_argument("--rotate-aug", action="store_true", help="train-only x-y rotation ±10 deg")
+    t.add_argument("--time-jitter-aug", action="store_true",
+                   help="train-only temporal crop up to 10%% in total, resampled to 64")
+    t.add_argument("--geometric-aug", action="store_true",
+                   help="shortcut: scale + rotate + time jitter")
+    t.add_argument("--lr-schedule", choices=["none", "cosine"], default="none",
+                   help="cosine length is always --max-epochs")
+    t.add_argument("--participants-file",
+                   help="JSON with explicit 'train' and 'val' participant lists (CV folds)")
     t.add_argument("--label-smoothing", type=float, default=0.0)
     t.add_argument("--lr", type=float, default=1e-3)
     t.add_argument("--weight-decay", type=float, default=1e-2)

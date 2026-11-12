@@ -40,8 +40,9 @@ from torch import nn
 
 import models.dataset as dataset_module
 from models.cnn1d import build_cnn1d
-from models.dataset import (CLASS_NAMES, NUM_CLASSES, REPO_ROOT, SPLITS_JSON, TennisStrokeDataset,
-                            _make_loaders, get_dataloaders, get_dataloaders_for_participants)
+from models.dataset import (CLASS_NAMES, DEFAULT_STREAMS, NUM_CLASSES, REPO_ROOT, SPLITS_JSON,
+                            TennisStrokeDataset, _make_loaders, get_dataloaders,
+                            get_dataloaders_for_participants, validate_streams)
 from models.stgcn import build_stgcn
 
 MODEL_REGISTRY = {
@@ -155,6 +156,13 @@ def load_participants_file(path):
     return {"name": spec.get("name", Path(path).stem), "train": train_ids, "val": val_ids}
 
 
+def stream_settings(args):
+    """({} or {"streams": [...]}, number of streams). The key is only recorded when
+    the streams differ from the default, so default runs keep their exact config."""
+    streams = validate_streams(args.streams)
+    return ({} if streams == DEFAULT_STREAMS else {"streams": list(streams)}), len(streams)
+
+
 def build_model(model_name, model_config):
     if model_name not in MODEL_REGISTRY:
         raise ValueError(f"Unknown model {model_name!r}; registry: {sorted(MODEL_REGISTRY)}")
@@ -190,7 +198,9 @@ def train(args):
                 "scale_aug": geometric or (args.scale_aug and not no_aug),
                 "rotate_aug": geometric or (args.rotate_aug and not no_aug),
                 "time_jitter_aug": geometric or (args.time_jitter_aug and not no_aug)}
-    model_cfg = {**json.loads(args.model_args), "in_coords": 3 if args.use_z else 2}
+    stream_cfg, n_streams = stream_settings(args)
+    data_cfg.update(stream_cfg)
+    model_cfg = {**json.loads(args.model_args), "in_coords": (3 if args.use_z else 2) * n_streams}
 
     participants = load_participants_file(args.participants_file) if args.participants_file else None
     if participants is None:
@@ -391,7 +401,9 @@ def train_fixed(args):
                 "scale_aug": geometric or args.scale_aug,
                 "rotate_aug": geometric or args.rotate_aug,
                 "time_jitter_aug": geometric or args.time_jitter_aug}
-    model_cfg = {**json.loads(args.model_args), "in_coords": 3 if args.use_z else 2}
+    stream_cfg, n_streams = stream_settings(args)
+    data_cfg.update(stream_cfg)
+    model_cfg = {**json.loads(args.model_args), "in_coords": (3 if args.use_z else 2) * n_streams}
 
     with DataCreationRecorder() as recorder:
         # Same construction as build_participant_datasets() / _make_loaders() for the
@@ -399,7 +411,8 @@ def train_fixed(args):
         train_ds = dataset_module.TennisStrokeDataset(
             "train", args.use_z, args.handedness, args.mirror_aug_p, aug_seed=args.seed,
             scale_aug=data_cfg["scale_aug"], rotate_aug=data_cfg["rotate_aug"],
-            time_jitter_aug=data_cfg["time_jitter_aug"], participants=participants["train"])
+            time_jitter_aug=data_cfg["time_jitter_aug"], participants=participants["train"],
+            **stream_cfg)
         (train_loader,) = _make_loaders([train_ds], args.batch_size, args.seed, 0)
         recorder.assert_only_train(participants["train"])
         test_ids = set(json.loads(SPLITS_JSON.read_text())["test"])
@@ -551,11 +564,13 @@ def verify(run_dir, device="auto"):
     if parts is None:
         (val_loader,) = get_dataloaders(batch_size=cfg["training"]["batch_size"], seed=cfg["seed"],
                                         splits=("val",), use_z=cfg["data"]["use_z"],
-                                        handedness=cfg["data"]["handedness"])
+                                        handedness=cfg["data"]["handedness"],
+                                        streams=cfg["data"].get("streams", DEFAULT_STREAMS))
     else:
         _, val_loader = get_dataloaders_for_participants(
             parts["train"], parts["val"], batch_size=cfg["training"]["batch_size"],
-            seed=cfg["seed"], use_z=cfg["data"]["use_z"], handedness=cfg["data"]["handedness"])
+            seed=cfg["seed"], use_z=cfg["data"]["use_z"], handedness=cfg["data"]["handedness"],
+            streams=cfg["data"].get("streams", DEFAULT_STREAMS))
     m = evaluate(model, val_loader, device)
     saved = cfg["best"]
     same = m["val_macro_f1"] == saved["val_macro_f1"] and m["val_accuracy"] == saved["val_accuracy"]
@@ -585,6 +600,10 @@ def main():
                    help="train-only temporal crop up to 10%% in total, resampled to 64")
     t.add_argument("--geometric-aug", action="store_true",
                    help="shortcut: scale + rotate + time jitter")
+    t.add_argument("--streams", nargs="+", default=list(DEFAULT_STREAMS),
+                   choices=["joint", "bone", "motion"],
+                   help="input streams stacked on the channel axis, in the order joint bone motion "
+                        "(default: joint only = unchanged behaviour)")
     t.add_argument("--lr-schedule", choices=["none", "cosine"], default="none",
                    help="cosine length is always --max-epochs")
     t.add_argument("--participants-file",

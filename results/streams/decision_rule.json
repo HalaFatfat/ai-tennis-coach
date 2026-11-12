@@ -1,0 +1,34 @@
+{
+  "experiment": "bone and motion input streams on the B4 final models (cnn1d #51, stgcn #42)",
+  "fixed_before_any_run": true,
+  "protocol": "B4 stage 3 5-fold CV by player (results/b4/folds.json), seeds 42/43/44, early stopping on the held-out fold, every hyperparameter from results/b4/final_configs.json; test players never used",
+  "score": "mean over the 5 folds of the fold's 3-seed mean macro-F1 (12 fixed labels, zero_division=0); spread = sample std (ddof=1) over the 5 fold scores",
+  "candidates": [
+    "J",
+    "JB",
+    "JM",
+    "JBM",
+    "late_JB",
+    "late_JBM"
+  ],
+  "report_only": {
+    "B": "bone-only model; reported, cannot be adopted",
+    "M": "motion-only model; reported, cannot be adopted"
+  },
+  "late_fusion": "per fold and seed, mean of the softmax probabilities of the component models, matched by video path",
+  "rule": [
+    "Per model, among the candidates take the one with the best CV mean (best).",
+    "A candidate is within noise if its CV mean >= best mean - sample std of best's 5 fold scores.",
+    "Among the candidates within noise, pick the simplest, in this order: J; then single early fusion (JB or JM); then J+B+M early (JBM); then late fusion, with late_JB simpler than late_JBM.",
+    "Ties within the same step (JB vs JM) go to the higher CV mean.",
+    "A variant is adopted only if it is the one picked; otherwise J stays."
+  ],
+  "simplicity_order": {
+    "J": 0,
+    "JB": 1,
+    "JM": 1,
+    "JBM": 2,
+    "late_JB": 3,
+    "late_JBM": 4
+  }
+}

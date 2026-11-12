@@ -211,6 +211,82 @@ def scale_rotate(x, scale=1.0, angle_deg=0.0):
 
 
 # ----------------------------------------------------------------------------
+# Input streams (joint / bone / motion)
+# ----------------------------------------------------------------------------
+
+STREAMS = ("joint", "bone", "motion")   # canonical channel order
+DEFAULT_STREAMS = ("joint",)
+
+# Bone parent by MediaPipe ID: the neighbour in the saved 28-edge ST-GCN skeleton
+# with the smaller hop distance to the hips (same d as the spatial partitions;
+# every joint below has exactly one such neighbour). Special cases, chosen to
+# stay left/right symmetric: nose -> midpoint of shoulders 11/12; each hip ->
+# midpoint of hips 23/24. models.streams_cv check re-derives this table from the
+# saved edges and asserts it matches.
+BONE_PARENT_IDS = {
+    11: 23, 12: 24, 13: 11, 14: 12, 15: 13, 16: 14,
+    17: 15, 18: 16, 19: 15, 20: 16, 21: 15, 22: 16,
+    25: 23, 26: 24, 27: 25, 28: 26, 29: 27, 30: 28, 31: 27, 32: 28,
+}
+BONE_MIDPOINT_PARENTS = {0: (11, 12), 23: (23, 24), 24: (23, 24)}
+_ID_TO_IDX = {jid: i for i, jid in enumerate(JOINT_IDS)}   # nose -> 0, ID k >= 11 -> k - 10
+_BONE_CHILD_IDX = np.array([_ID_TO_IDX[j] for j in BONE_PARENT_IDS])
+_BONE_PARENT_IDX = np.array([_ID_TO_IDX[p] for p in BONE_PARENT_IDS.values()])
+assert sorted(list(BONE_PARENT_IDS) + list(BONE_MIDPOINT_PARENTS)) == JOINT_IDS
+
+
+def bone_stream(x):
+    """Each joint minus its parent (see BONE_PARENT_IDS). x: (..., 23, C) -> same shape."""
+    x = np.asarray(x, dtype=np.float32)
+    if x.shape[-2] != NUM_JOINTS:
+        raise ValueError(f"Expected {NUM_JOINTS} joints on axis -2, got shape {x.shape}")
+    out = np.empty_like(x)
+    out[..., _BONE_CHILD_IDX, :] = x[..., _BONE_CHILD_IDX, :] - x[..., _BONE_PARENT_IDX, :]
+    for jid, (a, b) in BONE_MIDPOINT_PARENTS.items():
+        mid = np.float32(0.5) * (x[..., _ID_TO_IDX[a], :] + x[..., _ID_TO_IDX[b], :])
+        out[..., _ID_TO_IDX[jid], :] = x[..., _ID_TO_IDX[jid], :] - mid
+    return out
+
+
+def motion_stream(x):
+    """x[t+1] - x[t] along the time axis (-3); the last frame is zero."""
+    x = np.asarray(x, dtype=np.float32)
+    if x.ndim < 3 or x.shape[-2] != NUM_JOINTS:
+        raise ValueError(f"Expected (..., T, {NUM_JOINTS}, C), got shape {x.shape}")
+    out = np.zeros_like(x)
+    out[..., :-1, :, :] = x[..., 1:, :, :] - x[..., :-1, :, :]
+    return out
+
+
+def validate_streams(streams):
+    """Non-empty, known, no duplicates, canonical order (joint, bone, motion). Returns a tuple."""
+    streams = tuple(streams)
+    if not streams:
+        raise ValueError("streams must not be empty")
+    unknown = [s for s in streams if s not in STREAMS]
+    if unknown:
+        raise ValueError(f"Unknown stream(s) {unknown}; choose from {STREAMS}")
+    if len(set(streams)) != len(streams):
+        raise ValueError(f"Duplicate stream in {streams}")
+    if list(streams) != [s for s in STREAMS if s in streams]:
+        raise ValueError(f"streams must be in the order {STREAMS}, got {streams}")
+    return streams
+
+
+def apply_streams(x, streams=DEFAULT_STREAMS):
+    """(T, 23, C) model input -> (T, 23, C * len(streams)), streams stacked on the channel axis.
+
+    Computed from the final input (after preprocessing and augmentation), so
+    the bone/motion streams always match the joints the model sees.
+    """
+    streams = validate_streams(streams)
+    if streams == DEFAULT_STREAMS:
+        return x
+    fn = {"joint": lambda a: np.asarray(a, dtype=np.float32), "bone": bone_stream, "motion": motion_stream}
+    return np.ascontiguousarray(np.concatenate([fn[s](x) for s in streams], axis=-1), dtype=np.float32)
+
+
+# ----------------------------------------------------------------------------
 # Cache
 # ----------------------------------------------------------------------------
 
@@ -385,6 +461,10 @@ class TennisStrokeDataset(Dataset):
                   `split` is then the role ("train" or "val"), which decides
                   whether augmentation is allowed. Test players are refused
                   for the train and val roles.
+    streams:      input streams, subset of ("joint", "bone", "motion") in that
+                  order (default ("joint",) = unchanged behaviour). Computed per
+                  sample in __getitem__ AFTER augmentation and stacked on the
+                  channel axis, so C becomes C * len(streams).
 
     No normalisation statistics are computed: the cleaned data is already
     hip-centred and torso-scaled. If statistics are added later, compute
@@ -393,7 +473,9 @@ class TennisStrokeDataset(Dataset):
 
     def __init__(self, split, use_z=True, handedness="none", mirror_aug_p=0.0,
                  aug_seed=0, cache_file=CACHE_FILE, rebuild_cache=False, *,
-                 scale_aug=False, rotate_aug=False, time_jitter_aug=False, participants=None):
+                 scale_aug=False, rotate_aug=False, time_jitter_aug=False, participants=None,
+                 streams=DEFAULT_STREAMS):
+        self.streams = validate_streams(streams)
         if split not in SPLITS:
             raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
         if not 0.0 <= mirror_aug_p <= 1.0:
@@ -453,7 +535,7 @@ class TennisStrokeDataset(Dataset):
 
     @property
     def num_channels(self):
-        return self.x.shape[-1]
+        return self.x.shape[-1] * len(self.streams)
 
     def __len__(self):
         return len(self.labels)
@@ -481,6 +563,8 @@ class TennisStrokeDataset(Dataset):
             scale = 1.0 + self._uniform(-SCALE_RANGE, SCALE_RANGE) if self.scale_aug else 1.0
             angle = self._uniform(-ROTATION_DEG, ROTATION_DEG) if self.rotate_aug else 0.0
             x = scale_rotate(x, scale, angle)
+        if self.streams != DEFAULT_STREAMS:
+            x = apply_streams(x, self.streams)   # after augmentation
         return torch.tensor(x, dtype=torch.float32), torch.tensor(self.labels[i], dtype=torch.int64)
 
 
@@ -557,7 +641,7 @@ def get_dataloaders(batch_size=32, seed=42, num_workers=0, splits=SPLITS, **data
     Splits that are not requested get no Dataset and no DataLoader.
     Train is shuffled with a seeded generator; val/test keep a fixed order.
     dataset_kwargs: use_z, handedness, mirror_aug_p, scale_aug, rotate_aug,
-    time_jitter_aug, cache_file, rebuild_cache.
+    time_jitter_aug, streams, cache_file, rebuild_cache.
     """
     splits = _validate_splits(splits)
     datasets = build_datasets(seed=seed, splits=splits, **dataset_kwargs)

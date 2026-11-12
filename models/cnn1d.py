@@ -70,7 +70,7 @@ class CNN1D(nn.Module):
                  pool_every=0, num_joints=NUM_JOINTS, num_frames=NUM_FRAMES,
                  num_classes=NUM_CLASSES):
         super().__init__()
-        if in_coords not in (2, 3):
+        if in_coords < 1:
             raise ValueError("in_coords must be 2 or 3")
         if kernel_size % 2 != 1:
             raise ValueError("kernel_size must be odd (keeps sequence length)")

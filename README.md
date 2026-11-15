@@ -68,6 +68,15 @@ Install the required Python libraries:
 pip install -r requirements.txt
 ```
 
+### Setup
+
+For Part B, create the pinned conda environment from `environment.yml`:
+
+```bash
+conda env create -f environment.yml
+conda activate tennis
+```
+
 The project code is stored on GitHub, while large datasets, extracted landmarks, and trained model checkpoints are stored in the shared Google Drive folder `AI-Tennis-Coach-Data`.
 
 ### Optional: Running the Project in Google Colab

@@ -4,6 +4,7 @@
 # and references/ (python -m analysis.player_features / stats_tests / references).
 
 import glob
+import warnings
 
 import numpy as np
 import pytest
@@ -85,7 +86,7 @@ def test_high_fps_input_is_resampled_and_mapped_back(stroke):
     seq, fps = stroke
     a = give_feedback(seq, "Service flat", fps)
     hi = resample_fps(seq, fps, 60.0)
-    b = give_feedback(hi, "Service flat", 60.0, needs_mirror=a["mirrored"])
+    b = give_feedback(hi, "Service flat", 60.0, needs_mirror=a["mirrored"], image_size=(640, 480))
     assert b["input_fps"] == 60.0 and b["analysis_fps"] == 18.0
     assert b["status"] == a["status"]
     # Same main advice. Resampling 18 -> 60 -> 18 fps is not lossless, so a
@@ -133,3 +134,42 @@ def test_low_evidence_override_for_research(stroke):
     seq, fps = stroke
     out = give_feedback(seq, "Forehand slice", fps, allow_low_evidence=True)
     assert out["status"] in {"ok", "no_major_difference"} and out["evidence"] == "low"
+
+
+# --- evidence level, estimated contact, image_size warning -------------------
+
+def test_items_carry_evidence_level(stroke):
+    import analysis.feedback as fb
+    seq, fps = stroke
+    old = fb.Z_THRESHOLD
+    fb.Z_THRESHOLD = 0.0  # make every beginner-direction feature an item
+    try:
+        main = give_feedback(seq, "Service flat", fps)        # C2: passed FDR
+        expl = give_feedback(seq, "Forehand flat", fps)       # C2: fallback only
+    finally:
+        fb.Z_THRESHOLD = old
+    assert main["feedback"] and all(x["evidence"] == "main" for x in main["feedback"])
+    assert not main["sentence"].startswith(fb.EXPLORATORY_PREFIX)
+    if expl["feedback"]:
+        assert all(x["evidence"] == "exploratory" for x in expl["feedback"])
+        assert expl["sentence"].startswith(fb.EXPLORATORY_PREFIX)
+
+
+def test_phase_refers_to_estimated_contact(stroke):
+    seq, fps = stroke
+    out = give_feedback(seq, "Service flat", fps)
+    for item in out["feedback"]:
+        assert item["phase"].endswith("the estimated contact")
+        assert " at contact" not in item["sentence"]
+
+
+def test_warns_when_image_size_missing_for_phone_rate(stroke):
+    from analysis.dtw_align import resample_fps
+    seq, fps = stroke
+    hi = resample_fps(seq, fps, 60.0)
+    with pytest.warns(UserWarning, match="image_size"):
+        give_feedback(hi, "Service flat", 60.0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        give_feedback(hi, "Service flat", 60.0, image_size=(1920, 1080))
+        give_feedback(seq, "Service flat", fps)  # THETIS rate: no warning

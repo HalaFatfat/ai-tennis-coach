@@ -21,7 +21,7 @@ print(out["status"])
 print(out["sentence"])
 for item in out["feedback"]:
     print(f"  - {item['feature']}: you {item['player_value']:.2f}, experts "
-          f"{item['expert_median']:.2f} (z = {item['z']:+.1f}, {item['phase']})")
+          f"{item['expert_median']:.2f} (z = {item['z']:+.1f}, {item['phase']}, {item['evidence']} evidence)")
 
 # 3. For the overlay (D6): poses at the moment the feedback refers to
 print("overlay frame in input:", out["frame"], "| reference frame:", out["reference_frame"])

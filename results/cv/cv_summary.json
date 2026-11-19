@@ -4,182 +4,175 @@
     "seed": 364,
     "threshold": 2.0,
     "unit": "player",
-    "players": 55,
-    "clips": 1903
+    "test_players_included": false,
+    "players": 47,
+    "clips": 1631
   },
   "folds": [
     {
       "fold": 0,
       "held_out_players": [
-        "p1",
-        "p3",
         "p4",
+        "p7",
+        "p10",
         "p15",
-        "p16",
-        "p18",
-        "p29",
-        "p35",
-        "p39",
-        "p50",
-        "p51",
+        "p22",
+        "p30",
+        "p33",
+        "p34",
+        "p37",
+        "p52",
         "p53"
       ],
       "n_expert": 5,
-      "n_beginner": 7,
-      "n_selected": 46,
-      "strict_strokes": 10
+      "n_beginner": 6,
+      "n_selected": 49,
+      "strict_strokes": 8
     },
     {
       "fold": 1,
       "held_out_players": [
-        "p5",
-        "p10",
-        "p12",
-        "p22",
-        "p24",
-        "p27",
-        "p38",
-        "p41",
-        "p44",
+        "p2",
+        "p16",
+        "p26",
+        "p28",
+        "p31",
+        "p43",
+        "p47",
         "p48",
         "p49"
       ],
-      "n_expert": 5,
-      "n_beginner": 6,
-      "n_selected": 44,
+      "n_expert": 4,
+      "n_beginner": 5,
+      "n_selected": 30,
       "strict_strokes": 9
     },
     {
       "fold": 2,
       "held_out_players": [
-        "p6",
-        "p8",
-        "p9",
-        "p19",
-        "p20",
-        "p28",
-        "p32",
-        "p34",
-        "p43",
-        "p45",
-        "p46"
+        "p1",
+        "p3",
+        "p13",
+        "p17",
+        "p18",
+        "p36",
+        "p38",
+        "p39",
+        "p40"
       ],
-      "n_expert": 5,
-      "n_beginner": 6,
-      "n_selected": 43,
-      "strict_strokes": 9
+      "n_expert": 4,
+      "n_beginner": 5,
+      "n_selected": 37,
+      "strict_strokes": 8
     },
     {
       "fold": 3,
       "held_out_players": [
-        "p11",
-        "p13",
-        "p17",
-        "p21",
-        "p26",
-        "p31",
-        "p36",
-        "p40",
-        "p42",
-        "p52",
+        "p9",
+        "p12",
+        "p14",
+        "p24",
+        "p27",
+        "p32",
+        "p35",
+        "p54",
         "p55"
       ],
-      "n_expert": 5,
-      "n_beginner": 6,
-      "n_selected": 41,
-      "strict_strokes": 8
+      "n_expert": 4,
+      "n_beginner": 5,
+      "n_selected": 49,
+      "strict_strokes": 10
     },
     {
       "fold": 4,
       "held_out_players": [
-        "p2",
-        "p7",
-        "p14",
+        "p5",
+        "p6",
+        "p20",
         "p23",
         "p25",
-        "p30",
-        "p33",
-        "p37",
-        "p47",
-        "p54"
+        "p42",
+        "p44",
+        "p45",
+        "p51"
       ],
       "n_expert": 4,
-      "n_beginner": 6,
-      "n_selected": 61,
-      "strict_strokes": 10
+      "n_beginner": 5,
+      "n_selected": 51,
+      "strict_strokes": 11
     }
   ],
   "overall": {
     "flag_rate_baseline": {
-      "n_expert": 24,
-      "n_beginner": 31,
-      "expert_median": 0.25,
-      "beginner_median": 0.6944444444444444,
-      "expert_mean": 0.29397309690159584,
-      "beginner_mean": 0.6396515142019978,
-      "cliffs_delta_beginner_vs_expert": 0.8373655913978495,
-      "p_one_sided": 6.468776187860599e-08,
+      "n_expert": 21,
+      "n_beginner": 26,
+      "expert_median": 0.2571428571428571,
+      "beginner_median": 0.7279411764705883,
+      "expert_mean": 0.3183825254239627,
+      "beginner_mean": 0.7031556537354048,
+      "cliffs_delta_beginner_vs_expert": 0.8589743589743589,
+      "p_one_sided": 2.70464420080172e-07,
       "delta_ci95": [
-        0.6746975806451613,
-        0.9583333333333334
+        0.6923076923076923,
+        0.978021978021978
       ]
     },
     "flag_rate_single": {
-      "n_expert": 24,
-      "n_beginner": 31,
+      "n_expert": 21,
+      "n_beginner": 26,
       "expert_median": 0.2,
-      "beginner_median": 0.6388888888888888,
-      "expert_mean": 0.23273802816145617,
-      "beginner_mean": 0.6088753933167687,
-      "cliffs_delta_beginner_vs_expert": 0.8696236559139785,
-      "p_one_sided": 2.0797472636827917e-08,
+      "beginner_median": 0.6944444444444444,
+      "expert_mean": 0.2585366713735302,
+      "beginner_mean": 0.6665485830785604,
+      "cliffs_delta_beginner_vs_expert": 0.8809523809523809,
+      "p_one_sided": 1.3858140668700355e-07,
       "delta_ci95": [
-        0.6881048387096774,
-        0.9879032258064516
+        0.7362637362637363,
+        0.9853479853479854
       ]
     },
     "median_max_z_baseline": {
-      "n_expert": 24,
-      "n_beginner": 31,
-      "expert_median": 1.1146999164568991,
-      "beginner_median": 3.6449209874059134,
-      "expert_mean": 1.3055142687568788,
-      "beginner_mean": 3.4737798769872037,
-      "cliffs_delta_beginner_vs_expert": 0.8252688172043011,
-      "p_one_sided": 9.87666990281208e-08,
+      "n_expert": 21,
+      "n_beginner": 26,
+      "expert_median": 1.0764640767942417,
+      "beginner_median": 3.6474684728083373,
+      "expert_mean": 1.4109987799034815,
+      "beginner_mean": 3.9384859845594224,
+      "cliffs_delta_beginner_vs_expert": 0.8443223443223443,
+      "p_one_sided": 4.290047438803373e-07,
       "delta_ci95": [
-        0.6586021505376344,
-        0.9543010752688172
+        0.6666666666666666,
+        0.9743589743589743
       ]
     },
     "median_max_z_single": {
-      "n_expert": 24,
-      "n_beginner": 31,
-      "expert_median": 0.9535670946067129,
-      "beginner_median": 3.207788392051962,
-      "expert_mean": 1.1311435714965252,
-      "beginner_mean": 3.069749115622375,
-      "cliffs_delta_beginner_vs_expert": 0.8387096774193549,
-      "p_one_sided": 6.233958975837329e-08,
+      "n_expert": 21,
+      "n_beginner": 26,
+      "expert_median": 1.0249099569834086,
+      "beginner_median": 3.6292566469913647,
+      "expert_mean": 1.2470677655726448,
+      "beginner_mean": 3.491857902572657,
+      "cliffs_delta_beginner_vs_expert": 0.8681318681318682,
+      "p_one_sided": 2.0893361995102655e-07,
       "delta_ci95": [
-        0.6746639784946236,
-        0.9570564516129029
+        0.6959706959706959,
+        0.9816849816849816
       ]
     },
     "median_dtw_percentile": {
-      "n_expert": 24,
-      "n_beginner": 31,
-      "expert_median": 55.03788296737652,
-      "beginner_median": 90.35087719298245,
-      "expert_mean": 56.466487873228914,
-      "beginner_mean": 88.80202435999524,
-      "cliffs_delta_beginner_vs_expert": 0.8870967741935484,
-      "p_one_sided": 1.1211736696503653e-08,
+      "n_expert": 21,
+      "n_beginner": 26,
+      "expert_median": 54.90196078431373,
+      "beginner_median": 90.625,
+      "expert_mean": 55.802133575336654,
+      "beginner_mean": 88.61057777767373,
+      "cliffs_delta_beginner_vs_expert": 0.8553113553113553,
+      "p_one_sided": 3.0747729031593356e-07,
       "delta_ci95": [
-        0.7579973118279569,
-        0.9758064516129032
+        0.6885989010989011,
+        0.978021978021978
       ]
     }
   },
-  "main_sentence_feature_agreement_between_variants": 0.8970047293746716
+  "main_sentence_feature_agreement_between_variants": 0.8951563458001226
 }

@@ -1,0 +1,86 @@
+{
+  "clips": 201,
+  "players": {
+    "expert": 3,
+    "beginner": 5
+  },
+  "flag_rate": {
+    "expert": 0.24352191018857683,
+    "beginner": 0.7401667961667961
+  },
+  "median_max_abs_z": {
+    "expert": 1.0534312759522175,
+    "beginner": 4.650877004883739
+  },
+  "median_dtw_percentile": {
+    "expert": 50.98039215686274,
+    "beginner": 88.23529411764706
+  },
+  "p_max_abs_z_beginner_gt_expert": 0.017857142857142856,
+  "p_dtw_beginner_gt_expert": 0.017857142857142856,
+  "auto_racket_arm_accuracy": 0.7810945273631841,
+  "withheld_clips": 71,
+  "threshold_sweep": {
+    "0.5": {
+      "expert_flag_rate": 0.7702702702702703,
+      "beginner_flag_rate": 0.9212598425196851,
+      "gap": 0.15098957224941478
+    },
+    "0.75": {
+      "expert_flag_rate": 0.7027027027027027,
+      "beginner_flag_rate": 0.905511811023622,
+      "gap": 0.20280910832091925
+    },
+    "1.0": {
+      "expert_flag_rate": 0.5540540540540541,
+      "beginner_flag_rate": 0.905511811023622,
+      "gap": 0.35145775696956794
+    },
+    "1.25": {
+      "expert_flag_rate": 0.47297297297297297,
+      "beginner_flag_rate": 0.8582677165354331,
+      "gap": 0.38529474356246013
+    },
+    "1.5": {
+      "expert_flag_rate": 0.35135135135135137,
+      "beginner_flag_rate": 0.8267716535433071,
+      "gap": 0.4754203021919557
+    },
+    "2.0": {
+      "expert_flag_rate": 0.22972972972972974,
+      "beginner_flag_rate": 0.7401574803149606,
+      "gap": 0.5104277505852309
+    }
+  },
+  "by_stroke_flag_rate": {
+    "beginner": {
+      "Backhand": 0.77,
+      "Backhand slice": 1.0,
+      "Backhand volley": 0.42,
+      "Backhand with two hands": 0.13,
+      "Forehand flat": 0.67,
+      "Service flat": 0.8,
+      "Service kick": 0.87,
+      "Service slice": 1.0,
+      "Smash": 1.0
+    },
+    "expert": {
+      "Backhand": 0.0,
+      "Backhand slice": 0.57,
+      "Backhand volley": 0.78,
+      "Backhand with two hands": 0.0,
+      "Forehand flat": 0.22,
+      "Service flat": 0.22,
+      "Service kick": 0.11,
+      "Service slice": 0.0,
+      "Smash": 0.11
+    }
+  },
+  "spread": "single",
+  "deployed": true,
+  "low_evidence_strokes": [
+    "Forehand slice",
+    "Forehand volley",
+    "Forehand open stance"
+  ]
+}

@@ -11,7 +11,12 @@
 #
 # Run from the repo root:
 #   python -m analysis.check_feedback              # validation players (use while developing)
-#   python -m analysis.check_feedback --split test # ONLY once, for the final report
+#   python -m analysis.check_feedback --split test # original method (already run)
+#   python -m analysis.check_feedback --split test --deployed
+#       the FINAL version the demo runs (single spread, low-evidence strokes
+#       withheld), chosen by CV on the 47 non-test players; run ONCE.
+#       Summaries cover strokes that get technique feedback; withheld clips are
+#       counted separately. Writes *_final files.
 # Outputs: results/c6_feedback_<split>.csv, results/c6_summary_<split>.json
 #
 # --spread player (default) = the original method that C6 evaluated; files keep
@@ -34,14 +39,14 @@ from analysis.player_features import FEATURES  # noqa: F401  (documents dependen
 THRESHOLDS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
 
 
-def run(split, spread="player"):
+def run(split, spread="player", deployed=False):
     index = load_index()
     arms = pd.read_csv("data/racket_arm.csv").set_index("participant_id")["needs_mirror"].to_dict()
     rows = []
     for _, r in index[index["split"] == split].iterrows():
         with np.load(r["path"]) as d:  # raw cleaned file, exactly what teammates would pass
             seq, fps = d["landmarks"], float(d["fps"])
-        kw = {"spread": spread, "allow_low_evidence": True}
+        kw = {"spread": spread, "allow_low_evidence": not deployed}
         out = fb.give_feedback(seq, r["stroke_type"], fps, needs_mirror=arms[r["participant_id"]], **kw)
         auto = fb.give_feedback(seq, r["stroke_type"], fps, **kw)  # racket arm detected per clip
         rows.append({
@@ -71,7 +76,10 @@ def _max_z_any(seq, stroke_type, fps, needs_mirror, spread="player"):
     return max([abs(x["z"]) for x in out["feedback"]], default=0.0)
 
 
-def summarize(df):
+def summarize(df, deployed=False):
+    withheld = int((df["status"] == "insufficient_evidence").sum())
+    if deployed:
+        df = df[df["status"] != "insufficient_evidence"]
     players = df.groupby(["participant_id", "skill_level"]).agg(
         flagged=("status", lambda s: (s == "ok").mean()),
         max_abs_z=("max_abs_z_all", "median"),
@@ -87,6 +95,7 @@ def summarize(df):
         "p_max_abs_z_beginner_gt_expert": float(mannwhitneyu(b["max_abs_z"], e["max_abs_z"], alternative="greater").pvalue),
         "p_dtw_beginner_gt_expert": float(mannwhitneyu(b["dtw_percentile"], e["dtw_percentile"], alternative="greater").pvalue),
         "auto_racket_arm_accuracy": float(df["auto_mirror_correct"].mean()),
+        "withheld_clips": withheld,
         "threshold_sweep": {},
     }
     for t in THRESHOLDS:
@@ -106,17 +115,25 @@ def main():
     parser.add_argument("--split", default="val", choices=["val", "test"])
     parser.add_argument("--spread", default="player", choices=list(fb.SPREADS))
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--deployed", action="store_true",
+                        help="final demo version: --spread single, low-evidence strokes withheld")
     args = parser.parse_args()
-    split, suffix = args.split, ("" if args.spread == "player" else f"_{args.spread}")
+    if args.deployed:
+        args.spread = "single"
+    split = args.split
+    suffix = "_final" if args.deployed else ("" if args.spread == "player" else f"_{args.spread}")
     csv_path = Path(f"results/c6_feedback_{split}{suffix}.csv")
     json_path = Path(f"results/c6_summary_{split}{suffix}.json")
     if not args.overwrite and (csv_path.exists() or json_path.exists()):
         raise SystemExit(f"{csv_path} / {json_path} already exist; use --overwrite to replace them.")
 
-    df = run(split, args.spread)
+    df = run(split, args.spread, args.deployed)
     df.drop(columns=["max_abs_z_all"]).to_csv(csv_path, index=False)
-    s = summarize(df)
+    s = summarize(df, args.deployed)
     s["spread"] = args.spread
+    s["deployed"] = bool(args.deployed)
+    if args.deployed:
+        s["low_evidence_strokes"] = list(fb.LOW_EVIDENCE_STROKES)
     with open(json_path, "w") as f:
         json.dump(s, f, indent=2)
 
@@ -126,7 +143,7 @@ def main():
           f"{s['median_max_abs_z']['beginner']:.2f} (p={s['p_max_abs_z_beginner_gt_expert']:.3f})")
     print(f"Median DTW percentile: expert {s['median_dtw_percentile']['expert']:.0f}, beginner "
           f"{s['median_dtw_percentile']['beginner']:.0f} (p={s['p_dtw_beginner_gt_expert']:.3f})")
-    print(f"Racket arm detected from a single clip: {s['auto_racket_arm_accuracy']:.0%} correct")
+    print(f"Racket arm: single-clip guess agrees with the per-player vote in {s['auto_racket_arm_accuracy']:.0%} of clips (consistency, not true handedness)")
     print("Threshold sweep (clip flag rate expert / beginner):")
     for t, v in s["threshold_sweep"].items():
         print(f"  z>={t:<5} {v['expert_flag_rate']:.0%} / {v['beginner_flag_rate']:.0%}  gap {v['gap']:+.0%}")

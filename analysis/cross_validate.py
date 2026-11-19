@@ -1,8 +1,12 @@
-# Part C – 5-fold leave-players-out cross-validation (additional experiment)
+# Part C – 5-fold leave-players-out cross-validation
 #
-# Purpose: evaluate the feedback on ALL 55 players as unseen players instead of
-# only the 8 test players. This script does not change the main implementation
-# or any earlier result; it writes only to results/cv/.
+# Purpose: evaluate the feedback on many unseen players instead of only 8, and
+# make the design choices (spread, low-evidence strokes) on that evidence.
+# By default the 8 TEST players are excluded (47 players: train + val), so the
+# CV choices never see them and the test split can check the final version
+# once (python -m analysis.check_feedback --split test --deployed).
+# --include-test reproduces the earlier 55-player run (do not use it to choose
+# anything). This script writes only to results/cv/ (or $CV_OUT).
 #
 # For each fold (players stratified by skill, fixed seed):
 #   - fold-train players = the other 4 folds (≈44 players)
@@ -27,6 +31,7 @@
 # Run from the repo root:  python -m analysis.cross_validate
 # Outputs (new files only): results/cv/*.csv, results/cv/cv_summary.json
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -100,6 +105,7 @@ def evaluate_fold(held, models, arms):
     # swap the cached model functions for this fold (script-local, not saved)
     fb._expert_stats = lambda: stats
     fb._selected = lambda: selected
+    fb._sources = lambda: {k: v["source"] for k, v in models[1].items()}
     fb._reference = lambda s: refs[s]
     fb.Z_THRESHOLD, fb.MAX_ITEMS = 0.0, 99  # return every beginner-direction z
 
@@ -158,11 +164,20 @@ def compare(players, col, rng=None, n_boot=2000):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--include-test", action="store_true",
+                        help="also use the 8 test players (earlier 55-player run; not for choosing)")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     index = load_index()
+    if not args.include_test:
+        index = index[index["split"] != "test"].copy()
     arms = pd.read_csv("data/racket_arm.csv").set_index("participant_id")["needs_mirror"].to_dict()
     player_rows = pd.read_csv("results/c1_player_features.csv")     # per-clip features are label-free
     stroke_rows = pd.read_csv("results/c1_stroke_features.csv")     # and computed clip by clip
+    kept = set(index["participant_id"])
+    player_rows = player_rows[player_rows["participant_id"].isin(kept)]
+    stroke_rows = stroke_rows[stroke_rows["participant_id"].isin(kept)]
 
     people = index.drop_duplicates("participant_id")[["participant_id", "skill_level"]]
     fold_of = make_folds(people)
@@ -236,6 +251,7 @@ def main():
     agree = (clips["main_baseline"] == clips["main_single"]).mean()
     summary = {
         "design": {"folds": N_FOLDS, "seed": SEED, "threshold": THRESHOLD, "unit": "player",
+                   "test_players_included": bool(args.include_test),
                    "players": int(len(players)), "clips": int(len(clips))},
         "folds": fold_info, "overall": overall,
         "main_sentence_feature_agreement_between_variants": float(agree),

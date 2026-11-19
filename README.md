@@ -139,28 +139,35 @@ Run from the repo root (cleaned data in `config.CLEANED`, or in `./cleaned/` loc
 python -m analysis.player_features   # C1 → data/racket_arm.csv, results/c1_*.csv
 python -m analysis.stats_tests       # C2 → results/c2_stats.csv, results/c2_selected_features.json
 python -m analysis.references        # C3 → references/<stroke>.npz (DBA expert references, ~6 s)
-python -m analysis.check_feedback    # C6 → results/c6_*_val.csv/json (use --split test only once, at the end)
+python -m analysis.check_feedback    # C6 → results/c6_*_val.csv/json
+python -m analysis.cross_validate    # CV on the 47 non-test players → results/cv/
+python -m analysis.check_feedback --split test --deployed   # final version, ONCE → results/c6_*_test_final.*
 python -m pytest tests/test_feedback.py -q
 python -m examples.example_feedback
 ```
 
-**Main function (C5):** `analysis.feedback.give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None, image_size=(640, 480))`
+**Main function (C5):** `analysis.feedback.give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None, image_size=None)`
 - `stroke`: cleaned A3 landmarks of one stroke, `(T, 23, 3)`, full length (not the 64-frame version).
-- `image_size`: `(width, height)` of the source video — required for our own phone videos.
+- `image_size`: `(width, height)` of the source video — required for our own phone videos. If omitted,
+  640×480 (THETIS) is assumed and a warning is raised when fps > 24.
 - `confidence`: classifier confidence; below 0.5 no technique feedback is given.
 - `needs_mirror`: decide once per player with `analysis.common.detect_racket_side_multi(...)`.
 - Returns `status`, `sentence`, `feedback` (flagged differences), `frame`, `reference_frame`,
   `player_pose` / `reference_pose` (23, 3) for the overlay, `dtw_distance`, `expert_distance_percentile`.
+- Each feedback item has `evidence`: `"main"` (stroke passed C2's FDR test) or `"exploratory"` (fallback
+  features, currently forehand flat); exploratory sentences start with "Possibly worth checking …".
+- `phase` / sentences say before / around / after the *estimated* contact (contact is estimated, not observed).
 
 **Design notes**
 - Racket arm: THETIS RGB appears mirrored (46/55 players' racket arm is MediaPipe "left");
-  `canonicalize()` puts the racket arm on fixed slots. Per-clip detection 82% correct, 3-stroke vote 96%.
+  `canonicalize()` puts the racket arm on fixed slots. A single-clip guess agrees with the per-player vote
+  in 82% of clips, a 3-stroke vote in 96% (same fastest-wrist rule: consistency, not true handedness).
 - Units: A2 stores normalized image coordinates (x/width, y/height). `square_units()` converts to
   equal x/y/z units, hip-centred, torso length = 1.
 - Joint angles are 3D (MediaPipe z): in 2D, limbs pointing at the camera made ~30% of elbow angles < 20°.
 - Swing window: 1.0 s (1.5 s for serves/smash) before and 0.6 s after peak racket speed.
   Contact = peak-speed frame; for serves/smash the highest racket-wrist point before it.
-- C2 uses training players only, one median per player per stroke; Mann–Whitney U, Cliff's delta,
+- C2 uses training players only, one median per player per stroke; two-sided Mann–Whitney U, Cliff's delta,
   Benjamini–Hochberg within each stroke (15 tests per family); selected if q < 0.05 and |delta| ≥ 0.33
   (else top-3 uncorrected, marked fallback).
 - C3/C4: swings resampled to 18 fps; DTW on 2D positions of 12 key joints with a 30% Sakoe-Chiba band;
@@ -175,6 +182,10 @@ python -m examples.example_feedback
 - Forehand slice, forehand volley and forehand open stance return `status="insufficient_evidence"` (no technique
   feedback) because in CV their player-level separation was below Cliff's delta 0.33. Override with
   `allow_low_evidence=True` for research only.
-- `python -m analysis.cross_validate` → `results/cv/` (5-fold leave-players-out CV, both spreads, ~40 s).
-- `check_feedback` defaults to the original method; `--spread single` writes `*_single` files; it never overwrites
+- `python -m analysis.cross_validate` → `results/cv/` (5-fold leave-players-out CV on the 47 non-test players,
+  both spreads, ~40 s; one-sided Mann–Whitney at player level). The spread and the low-evidence strokes were
+  chosen on these results; test players were then used once (`--deployed`). `--include-test` reproduces the
+  earlier 55-player run (not for choosing anything).
+- `check_feedback` defaults to the original method; `--spread single` writes `*_single` files; `--deployed` runs the
+  final version (single spread, low-evidence strokes withheld) and writes `*_final` files; it never overwrites
   existing results without `--overwrite`.

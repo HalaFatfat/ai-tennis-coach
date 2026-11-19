@@ -148,9 +148,11 @@ python -m examples.example_feedback
 
 **Main function (C5):** `analysis.feedback.give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None, image_size=None)`
 - `stroke`: cleaned A3 landmarks of one stroke, `(T, 23, 3)`, full length (not the 64-frame version).
-- `image_size`: `(width, height)` of the source video — required for our own phone videos. If omitted,
-  640×480 (THETIS) is assumed and a warning is raised when fps > 24.
-- `confidence`: classifier confidence; below 0.5 no technique feedback is given.
+- `image_size`: leave it out for strokes from Part A's pipeline — A8 converts new videos to THETIS
+  proportions (see the Part B report), so 640×480 is then correct. Pass `(width, height)` only for landmarks
+  that skipped that conversion. A reminder warning is raised when it is omitted and fps > 24.
+- `confidence`: pass `predict(...)["probability"]` from Part B (`models/predict.py`).
+- `confidence`: classifier probability of the predicted stroke; below 0.5 no technique feedback is given.
 - `needs_mirror`: decide once per player with `analysis.common.detect_racket_side_multi(...)`.
 - Returns `status`, `sentence`, `feedback` (flagged differences), `frame`, `reference_frame`,
   `player_pose` / `reference_pose` (23, 3) for the overlay, `dtw_distance`, `expert_distance_percentile`.

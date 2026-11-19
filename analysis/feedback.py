@@ -14,8 +14,12 @@
 #   needs_mirror optional: True/False if the player's racket arm is known,
 #                None = detect it from this stroke.
 #   image_size   (width, height) of the source video; THETIS = (640, 480).
-#                Phone videos MUST pass their real size. If omitted, 640x480 is
-#                assumed, with a warning when fps > MAX_NATIVE_FPS (not THETIS-like).
+#                Leave it out for strokes from Part A's pipeline: A8 converts new
+#                videos to THETIS proportions (x * (W/H) / (640/480), agreed in the
+#                Part B report), so 640x480 is then correct. Pass the real size ONLY
+#                for landmarks that skipped that conversion, or they would be
+#                corrected twice / not at all. If omitted for a video above
+#                MAX_NATIVE_FPS, a reminder warning is raised.
 #
 # Output: dict (see give_feedback docstring). Main fields:
 #   status     "ok" | "no_major_difference" | "uncertain_stroke"
@@ -291,8 +295,9 @@ def give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None,
     if image_size is None:
         if fps > MAX_NATIVE_FPS:  # not THETIS-like: probably a phone video
             warnings.warn(
-                f"image_size not given for a {fps:.0f} fps video; assuming THETIS 640x480. "
-                "Pass image_size=(width, height) or joint angles will be distorted.",
+                f"image_size not given for a {fps:.0f} fps video; assuming THETIS proportions "
+                "(correct if Part A's A8 converted the landmarks). If they were NOT converted, "
+                "pass image_size=(width, height) or joint angles will be distorted.",
                 stacklevel=2)
         image_size = THETIS_IMAGE_SIZE
     seq = square_units(seq, image_size)

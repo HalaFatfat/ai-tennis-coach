@@ -12,9 +12,12 @@ path = sorted(glob.glob("cleaned/backhand_slice/p15_*.npz"))[0]
 with np.load(path) as d:
     stroke, fps = d["landmarks"], float(d["fps"])
 
-# 2. Call it. For our own phone videos also pass image_size=(width, height),
-#    the classifier's confidence, and needs_mirror decided once per player
-#    with analysis.common.detect_racket_side_multi([(stroke, fps), ...]).
+# 2. Call it. Pass confidence=predict(...)["probability"] from Part B, and
+#    needs_mirror decided once per player with
+#    analysis.common.detect_racket_side_multi([(stroke, fps), ...]).
+#    Strokes from Part A's pipeline are already in THETIS proportions (A8), so
+#    image_size is left out; pass the real (width, height) only for landmarks
+#    that skipped that conversion.
 out = give_feedback(stroke, "Backhand slice", fps, confidence=0.9)
 
 print(out["status"])

@@ -118,6 +118,41 @@ os.environ["TENNIS_DATA_ROOT"] = "/your/path/AI-Tennis-Coach-Data"
 
 Replace the example path with the actual location of your shared folder.
 
+## A8: External Videos (Generalization Set)
+
+The A8 scripts process our own tennis recordings in two environments:
+
+- **`tennis`** (main project environment): everything except cropping, including `process_own_videos.py`.
+- **`tennis-crop`** (Python 3.12 + `ultralytics`): only for `auto_crop_videos.py`. Do not install `ultralytics` in the main environment; it adds a second OpenCV package and breaks it.
+
+**Setup (local machine)**
+
+1. Point both environments at the local data folder (once):
+
+   ```bash
+   conda env config vars set -n tennis TENNIS_DATA_ROOT=/your/path/AI-Tennis-Coach-Data
+   conda env config vars set -n tennis-crop TENNIS_DATA_ROOT=/your/path/AI-Tennis-Coach-Data
+   ```
+
+2. Copy the MediaPipe model from the shared Drive to `TENNIS_DATA_ROOT/models/pose_landmarker_lite.task`. Landmark extraction (A2 and A8) fails without it.
+3. Put the clips (`.mp4`) in `TENNIS_DATA_ROOT/own_videos/raw/`.
+
+**Run (from the repository root)**
+
+```bash
+conda run -n tennis-crop python -m data_pipeline.auto_crop_videos
+conda run -n tennis python -m data_pipeline.process_own_videos
+```
+
+The first crop run downloads the YOLO weights (`yolo11n.pt`) into the current folder; the file is gitignored. To turn off Ultralytics usage reporting: `conda run -n tennis-crop yolo settings sync=False`.
+
+**Notes**
+
+- Cropping writes each clip at its true average frame rate, measured from the frame timestamps, because some phone videos report a wrong FPS. Clips whose FPS was corrected are printed as `FPS CORRECTED`.
+- Every clip above 19 FPS is resampled to 18 FPS, so all clips fall within the THETIS range (8-19 FPS).
+- Landmarks are cleaned with the unchanged A3 rule (same as THETIS).
+- Outputs in `own_videos/`: `cropped/`, `resampled/`, `landmarks/`, `cleaned/` (accepted clips), `processing_report.csv`, `labels.csv` and `rename_log.csv`.
+
 ## Collaboration Rules
 
 1. **Code:** All implementation goes in `.py` files. Notebooks should import and run these files rather than contain the main implementation. Clear notebook outputs before committing.

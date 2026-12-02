@@ -1,0 +1,76 @@
+set,true_family,pred_family,count
+"CV CNN J (3-seed ensemble per fold, pooled)",forehand,forehand,367
+"CV CNN J (3-seed ensemble per fold, pooled)",forehand,backhand,12
+"CV CNN J (3-seed ensemble per fold, pooled)",forehand,serve,1
+"CV CNN J (3-seed ensemble per fold, pooled)",forehand,volley,40
+"CV CNN J (3-seed ensemble per fold, pooled)",forehand,smash,0
+"CV CNN J (3-seed ensemble per fold, pooled)",backhand,forehand,16
+"CV CNN J (3-seed ensemble per fold, pooled)",backhand,backhand,343
+"CV CNN J (3-seed ensemble per fold, pooled)",backhand,serve,1
+"CV CNN J (3-seed ensemble per fold, pooled)",backhand,volley,37
+"CV CNN J (3-seed ensemble per fold, pooled)",backhand,smash,0
+"CV CNN J (3-seed ensemble per fold, pooled)",serve,forehand,0
+"CV CNN J (3-seed ensemble per fold, pooled)",serve,backhand,4
+"CV CNN J (3-seed ensemble per fold, pooled)",serve,serve,357
+"CV CNN J (3-seed ensemble per fold, pooled)",serve,volley,0
+"CV CNN J (3-seed ensemble per fold, pooled)",serve,smash,39
+"CV CNN J (3-seed ensemble per fold, pooled)",volley,forehand,37
+"CV CNN J (3-seed ensemble per fold, pooled)",volley,backhand,24
+"CV CNN J (3-seed ensemble per fold, pooled)",volley,serve,0
+"CV CNN J (3-seed ensemble per fold, pooled)",volley,volley,214
+"CV CNN J (3-seed ensemble per fold, pooled)",volley,smash,0
+"CV CNN J (3-seed ensemble per fold, pooled)",smash,forehand,3
+"CV CNN J (3-seed ensemble per fold, pooled)",smash,backhand,1
+"CV CNN J (3-seed ensemble per fold, pooled)",smash,serve,31
+"CV CNN J (3-seed ensemble per fold, pooled)",smash,volley,0
+"CV CNN J (3-seed ensemble per fold, pooled)",smash,smash,104
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",forehand,forehand,377
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",forehand,backhand,13
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",forehand,serve,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",forehand,volley,30
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",forehand,smash,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",backhand,forehand,20
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",backhand,backhand,338
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",backhand,serve,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",backhand,volley,39
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",backhand,smash,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",serve,forehand,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",serve,backhand,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",serve,serve,363
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",serve,volley,3
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",serve,smash,34
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",volley,forehand,35
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",volley,backhand,19
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",volley,serve,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",volley,volley,219
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",volley,smash,2
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",smash,forehand,1
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",smash,backhand,2
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",smash,serve,25
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",smash,volley,0
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",smash,smash,111
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",forehand,forehand,57
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",forehand,backhand,3
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",forehand,serve,4
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",forehand,volley,7
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",forehand,smash,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",backhand,forehand,3
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",backhand,backhand,48
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",backhand,serve,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",backhand,volley,10
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",backhand,smash,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",serve,forehand,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",serve,backhand,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",serve,serve,66
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",serve,volley,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",serve,smash,5
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",volley,forehand,2
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",volley,backhand,7
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",volley,serve,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",volley,volley,36
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",volley,smash,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",smash,forehand,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",smash,backhand,1
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",smash,serve,7
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",smash,volley,0
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",smash,smash,16

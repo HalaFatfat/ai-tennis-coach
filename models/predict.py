@@ -6,6 +6,7 @@ Classify one cleaned tennis stroke (or several) with a trained model.
     result = predict(stroke, fps)              # 5-seed CNN ensemble (default)
     result = predict(stroke, fps, model="stgcn")
     result = predict(stroke, fps, model="rf")
+    result = predict(stroke, fps, model="streams")   # frozen final stream ensemble
     result["stroke"], result["probability"], result["top3"]
 
 Input
@@ -17,7 +18,7 @@ Any length T >= MIN_FRAMES (8) is accepted.
 
 Where fps is used
 -----------------
-* model="cnn" / "stgcn": the clip is resampled to 64 frames
+* model="cnn" / "stgcn" / "streams": the clip is resampled to 64 frames
   (models.dataset.preprocess_clip), so fps is NOT used. It is still
   validated and used for the out-of-range warning below.
 * model="rf": fps is passed to features.features.extract_features and sets
@@ -39,6 +40,11 @@ Models and checkpoints
           classifier selected in B5. Softmax outputs are averaged.
 * "stgcn": 5-seed ensemble of the ST-GCN (stgcn, seeds 42-46).
 * "rf":    the Random Forest on the 59 hand-crafted features (Part A).
+* "streams": the frozen final model (runs/final/manifest.json): 1D-CNN #51
+          with joint+bone+motion input streams and ST-GCN #42 with
+          joint+motion streams, 3 seeds each (42-44), trained on all 47
+          train+val players. Softmax outputs are averaged over each
+          architecture's 3 seeds, then 50/50 across the two architectures.
 
 Deep-model checkpoints are looked up in ``checkpoint_dir``, else the
 TENNIS_CHECKPOINTS environment variable, else <repo>/runs/b5. Two layouts
@@ -51,12 +57,24 @@ git_dirty=False and the same data options; the commit is returned in the
 output. The RF is ``rf_path``, else
 $TENNIS_DATA_ROOT/checkpoints/random_forest.joblib.
 
+"streams" reads ``checkpoint_dir``, else the TENNIS_FINAL_CHECKPOINTS
+environment variable, else <repo>/runs/final. That folder holds
+manifest.json, and each of its 6 members as <name>/final.pt or <name>.pt
+(same two layouts). Every checkpoint's SHA-256 must equal the manifest's,
+and its saved config (model, seed, commit, git_dirty=False, model and data
+options, streams, epochs) must match the manifest entry. Each architecture
+gets its own preprocessing: models.dataset.preprocess_clip with its data
+options, then models.dataset.apply_streams with its streams -- the same
+functions the training Dataset uses, with no augmentation.
+
 Models are loaded once per (model, location, device) and cached.
 Runs on CPU by default; device="mps" (or "cuda") is optional. Preprocessing
 reuses models.dataset.preprocess_clip with each checkpoint's saved data
 options; no augmentation is ever applied. mediapipe is not imported.
 """
 
+import hashlib
+import json
 import math
 import os
 import warnings
@@ -67,11 +85,13 @@ import numpy as np
 import pandas as pd
 import torch
 
-from models.dataset import CLASS_NAMES, NUM_JOINTS, REPO_ROOT, preprocess_clip
+from models.dataset import CLASS_NAMES, NUM_JOINTS, REPO_ROOT, apply_streams, preprocess_clip, validate_streams
 from models.train import load_checkpoint
 
-MODELS = {"cnn": "cnn1d", "stgcn": "stgcn", "rf": "random_forest"}
+MODELS = {"cnn": "cnn1d", "stgcn": "stgcn", "rf": "random_forest", "streams": "streams"}
 SEEDS = (42, 43, 44, 45, 46)
+STREAMS_MANIFEST = "manifest.json"
+STREAMS_ARCHS = ("cnn1d", "stgcn")         # 50/50 across these, after averaging each one's seeds
 MIN_FRAMES = 8
 TRAINING_FPS_RANGE = (8.0, 19.0)          # THETIS
 TRAINING_DURATION_RANGE_S = (2.0, 8.0)    # THETIS, approximately
@@ -254,6 +274,74 @@ def _load_ensemble(family, checkpoint_dir, device):
     }
 
 
+def default_streams_dir():
+    """checkpoint_dir default for model="streams": $TENNIS_FINAL_CHECKPOINTS, else <repo>/runs/final."""
+    env = os.environ.get("TENNIS_FINAL_CHECKPOINTS")
+    return Path(env) if env else REPO_ROOT / "runs" / "final"
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _load_streams(checkpoint_dir, device):
+    """The 6-model stream ensemble listed in <checkpoint_dir>/manifest.json, hashes verified."""
+    d = Path(checkpoint_dir)
+    mpath = d / STREAMS_MANIFEST
+    if not mpath.is_file():
+        raise CheckpointError(f"stream ensemble manifest not found: {mpath} "
+                              "(set checkpoint_dir or TENNIS_FINAL_CHECKPOINTS)")
+    manifest = json.loads(mpath.read_text())
+    entries = manifest["models"]
+    if sorted(e["architecture"] for e in entries) != sorted(a for a in STREAMS_ARCHS for _ in range(3)):
+        raise CheckpointError(f"{mpath}: expected 3 cnn1d and 3 stgcn members, got "
+                              f"{[e['name'] for e in entries]}")
+    groups = {a: {"models": [], "names": [], "data": None} for a in STREAMS_ARCHS}
+    paths = []
+    for e in entries:
+        name = e["name"]
+        found = [p for p in (d / name / "final.pt", d / f"{name}.pt") if p.is_file()]
+        if len(found) != 1:
+            raise CheckpointError(f"{name}: expected exactly one of {name}/final.pt or {name}.pt in {d}, "
+                                  f"found {len(found)}")
+        path = found[0]
+        digest = _sha256(path)
+        if digest != e["sha256"]:
+            raise CheckpointError(f"{path}: sha256 {digest} does not match the manifest ({e['sha256']})")
+        model, ckpt = load_checkpoint(path, device)
+        cfg = ckpt["config"]
+        expected = {"model": e["architecture"], "seed": e["seed"], "git_commit": manifest["commit"],
+                    "git_dirty": False, "model_config": e["model_config"], "class_names": list(CLASS_NAMES)}
+        errors = [f"{k} is {cfg.get(k)!r}, expected {v!r}" for k, v in expected.items() if cfg.get(k) != v]
+        data = {k: v for k, v in cfg["data"].items() if k != "participants"}
+        if data != e["data"]:
+            errors.append(f"data options {data} differ from the manifest {e['data']}")
+        if cfg["training"]["fixed_epochs"] != e["fixed_epochs"]:
+            errors.append(f"fixed_epochs is {cfg['training']['fixed_epochs']}, expected {e['fixed_epochs']}")
+        if errors:
+            raise CheckpointError(f"{path}: " + "; ".join(errors))
+        g = groups[e["architecture"]]
+        opts = {"use_z": bool(data["use_z"]), "handedness": data["handedness"],
+                "streams": validate_streams(data["streams"])}
+        if g["data"] is not None and g["data"] != opts:
+            raise CheckpointError(f"{e['architecture']} members have different data options")
+        g["data"] = opts
+        g["models"].append(model)
+        g["names"].append(name)
+        paths.append(str(path))
+    return {
+        "family": "streams",
+        "names": [n for a in STREAMS_ARCHS for n in groups[a]["names"]],
+        "groups": [groups[a] for a in STREAMS_ARCHS],
+        "commit": manifest["commit"],
+        "paths": paths,
+    }
+
+
 def _load_rf(rf_path):
     from models.evaluate import load_rf  # checks the 59 feature columns and the class order
     path = Path(rf_path) if rf_path is not None else default_rf_path()
@@ -273,6 +361,12 @@ def get_model(model="cnn", device="cpu", checkpoint_dir=None, rf_path=None):
             _CACHE[key] = _load_rf(path)
         return _CACHE[key]
     device = _validate_device(device)
+    if model == "streams":
+        d = Path(checkpoint_dir) if checkpoint_dir is not None else default_streams_dir()
+        key = (model, str(d.resolve()), device)
+        if key not in _CACHE:
+            _CACHE[key] = _load_streams(d, device)
+        return _CACHE[key]
     d = Path(checkpoint_dir) if checkpoint_dir is not None else default_checkpoint_dir()
     key = (model, str(d.resolve()), device)
     if key not in _CACHE:
@@ -304,6 +398,32 @@ def _deep_probs(bundle, arrays, device):
                    for i in range(0, len(x_all), BATCH_SIZE)]
             per_member.append(torch.cat(out).numpy().astype(np.float64))
     return np.mean(per_member, axis=0), mirrored
+
+
+def _streams_probs(bundle, arrays, device):
+    """Per architecture: preprocess_clip + apply_streams (as in TennisStrokeDataset, no
+    augmentation), mean softmax over its seeds; then 50/50 across the architectures."""
+    per_arch, mirrored = [], None
+    for g in bundle["groups"]:
+        xs, mir = [], []
+        for a in arrays:
+            x, m = preprocess_clip(a, use_z=g["data"]["use_z"], handedness=g["data"]["handedness"])
+            xs.append(apply_streams(x, g["data"]["streams"]))
+            mir.append(bool(m))
+        if mirrored is None:
+            mirrored = mir
+        elif mir != mirrored:
+            raise RuntimeError("the two architectures disagree on per-clip handedness")
+        x_all = torch.from_numpy(np.stack(xs))
+        per_member = []
+        with torch.inference_mode():
+            for net in g["models"]:
+                net.eval()
+                out = [torch.softmax(net(x_all[i:i + BATCH_SIZE].to(device)), dim=1).cpu()
+                       for i in range(0, len(x_all), BATCH_SIZE)]
+                per_member.append(torch.cat(out).numpy().astype(np.float64))
+        per_arch.append(np.mean(per_member, axis=0))
+    return np.mean(per_arch, axis=0), mirrored
 
 
 def _rf_probs(bundle, arrays, fps):
@@ -349,6 +469,8 @@ def predict_batch(strokes, fps, model="cnn", device="cpu", checkpoint_dir=None, 
     bundle = get_model(model, device, checkpoint_dir, rf_path)
     if model == "rf":
         probs, mirrored = _rf_probs(bundle, arrays, fps), [None] * len(arrays)
+    elif model == "streams":
+        probs, mirrored = _streams_probs(bundle, arrays, device)
     else:
         probs, mirrored = _deep_probs(bundle, arrays, device)
     return [_result(p, model, bundle, m, len(a), f, device)
@@ -367,10 +489,13 @@ def predict(stroke, fps, model="cnn", device="cpu", checkpoint_dir=None, rf_path
         to 64 frames); used by "rf" for its time-based features. THETIS was
         8-19 fps and about 2-8 s per clip; outside that a warning is issued.
     model : "cnn" (default, 5-seed CNN ensemble), "stgcn" (5-seed ST-GCN
-        ensemble) or "rf" (Random Forest).
+        ensemble), "rf" (Random Forest) or "streams" (frozen final model:
+        CNN J+B+M + ST-GCN J+M, 3 seeds each, 50/50).
     device : "cpu" (default), "mps" or "cuda". Not used by "rf".
     checkpoint_dir : folder with the deep-model checkpoints (default
-        $TENNIS_CHECKPOINTS, else <repo>/runs/b5); either layout.
+        $TENNIS_CHECKPOINTS, else <repo>/runs/b5); either layout. For
+        "streams": the folder with manifest.json and its 6 checkpoints
+        (default $TENNIS_FINAL_CHECKPOINTS, else <repo>/runs/final).
     rf_path : RF .joblib (default $TENNIS_DATA_ROOT/checkpoints/random_forest.joblib).
 
     Returns
@@ -380,7 +505,7 @@ def predict(stroke, fps, model="cnn", device="cpu", checkpoint_dir=None, rf_path
         probability   its probability
         probabilities all 12 class probabilities, in CLASS_NAMES order
         top3          [{"stroke", "probability"}, ...], highest first
-        model         "cnn" / "stgcn" / "rf"
+        model         "cnn" / "stgcn" / "rf" / "streams"
         members       checkpoint names used (e.g. cnn1d_seed42 ... _seed46)
         commit        git commit the ensemble was trained at (None for rf)
         mirrored      True if per-clip handedness canonicalisation mirrored

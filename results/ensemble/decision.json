@@ -1,0 +1,10 @@
+{
+  "rule": "Adopt the primary ensemble only if its CV macro-F1 (main score) > CNN JBM's CV macro-F1 + std(ddof=1) of CNN JBM's 5 fold scores. Otherwise CNN JBM stays.",
+  "cnn_jbm_cv_f1": 0.701508505539635,
+  "cnn_jbm_fold_std": 0.012145585260780068,
+  "threshold": 0.713654090800415,
+  "primary_cv_f1": 0.7153281398733407,
+  "margin_vs_threshold": 0.0016740490729256763,
+  "adopted": "ens_CNN-JBM_STGCN-JM",
+  "result": "adopt ens_CNN-JBM_STGCN-JM"
+}

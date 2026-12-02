@@ -1,0 +1,39 @@
+{
+  "date": "20261202_234815",
+  "code_root": "/Users/halafatfat/Desktop/ML/Project/ai-tennis-coach",
+  "code_commit": "d2dfd73e98859a0447365d1485d0b7a3e34f39cf",
+  "untracked_files_in_code_root": [
+    "results/b6/predictions/raw/cnn.csv",
+    "results/b6/predictions/raw/run_info__ai-tennis-coach__20261202_234755.json",
+    "results/b6/sanity/hala-trial/cnn.csv",
+    "results/b6/sanity/hala-trial/run_info__ai-tennis-coach-hala-trial__20261202_234759.json"
+  ],
+  "data_root": "/Users/halafatfat/Desktop/ML/Project/AI-Tennis-Coach-Data",
+  "n_clips": 111,
+  "models": {
+    "stgcn": {
+      "output": "/Users/halafatfat/Desktop/ML/Project/ai-tennis-coach/results/b6/predictions/raw/stgcn.csv",
+      "members": [
+        "stgcn_seed42",
+        "stgcn_seed43",
+        "stgcn_seed44",
+        "stgcn_seed45",
+        "stgcn_seed46"
+      ],
+      "model_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "n_predicted": 111,
+      "n_short_or_out_of_range_warnings": 66,
+      "n_mirrored": 78
+    },
+    "rf": {
+      "output": "/Users/halafatfat/Desktop/ML/Project/ai-tennis-coach/results/b6/predictions/raw/rf.csv",
+      "members": [
+        "random_forest"
+      ],
+      "model_commit": null,
+      "n_predicted": 111,
+      "n_short_or_out_of_range_warnings": 66,
+      "n_mirrored": 0
+    }
+  }
+}

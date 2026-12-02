@@ -1,0 +1,100 @@
+[
+  {
+    "model": "cnn1d",
+    "config_id": 51,
+    "model_args": {
+      "channels": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "kernel_size": 7,
+      "dropout": 0.334,
+      "pool_every": 0
+    },
+    "arch": {
+      "n_blocks": 4,
+      "base_channels": 64,
+      "kernel_size": 7,
+      "dropout": 0.334,
+      "pool_every": 0
+    },
+    "data": {
+      "use_z": false,
+      "handedness": "per_clip",
+      "mirror_aug_p": 0.0,
+      "geometric_aug": false
+    },
+    "train": {
+      "lr": 0.000584,
+      "weight_decay": 0.000137,
+      "batch_size": 32,
+      "label_smoothing": 0.0,
+      "lr_schedule": "none",
+      "patience": 30
+    },
+    "max_epochs": 300,
+    "num_parameters": 224012,
+    "stage2_val_mean_f1": 0.7601402208040132,
+    "stage2_val_std_f1": 0.008725797465336728,
+    "cv_mean_f1": 0.6936800713612321,
+    "cv_std_f1": 0.01683988630762778,
+    "ensemble_cv_mean_f1": 0.7061556651140737,
+    "ensemble_cv_std_f1": 0.022562897742015968,
+    "b5_epochs": 38,
+    "best_epoch_mean": 41.46666666666667,
+    "best_epoch_min": 13,
+    "best_epoch_max": 84
+  },
+  {
+    "model": "stgcn",
+    "config_id": 42,
+    "model_args": {
+      "channels": [
+        64,
+        64,
+        128,
+        128
+      ],
+      "temporal_kernel": 5,
+      "dropout": 0.194,
+      "partition": "spatial",
+      "edge_importance": true
+    },
+    "arch": {
+      "n_blocks": 4,
+      "base_channels": 64,
+      "temporal_kernel": 5,
+      "dropout": 0.194,
+      "partition": "spatial",
+      "edge_importance": true
+    },
+    "data": {
+      "use_z": true,
+      "handedness": "per_clip",
+      "mirror_aug_p": 0.0,
+      "geometric_aug": true
+    },
+    "train": {
+      "lr": 0.00016,
+      "weight_decay": 0.000997,
+      "batch_size": 32,
+      "label_smoothing": 0.1,
+      "lr_schedule": "none",
+      "patience": 30
+    },
+    "max_epochs": 300,
+    "num_parameters": 311458,
+    "stage2_val_mean_f1": 0.760497906558498,
+    "stage2_val_std_f1": 0.011077113959938626,
+    "cv_mean_f1": 0.6804367769312911,
+    "cv_std_f1": 0.007601558117846613,
+    "ensemble_cv_mean_f1": 0.6914116920370076,
+    "ensemble_cv_std_f1": 0.004584620785706833,
+    "b5_epochs": 77,
+    "best_epoch_mean": 89.6,
+    "best_epoch_min": 42,
+    "best_epoch_max": 159
+  }
+]

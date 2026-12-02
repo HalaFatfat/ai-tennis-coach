@@ -1,0 +1,35 @@
+TEST EVALUATION (272 clips, 8 players; macro metrics over the fixed 12 labels, zero_division=0)
+
+model                      acc  macro-F1  macro-P  macro-R     macro-F1 95% CI          acc 95% CI
+cnn1d_seed42            0.6324    0.6203   0.6321   0.6362   [0.5028, 0.7077]   [0.5376, 0.7148]
+cnn1d_seed43            0.6103    0.6115   0.6409   0.6151   [0.5335, 0.6676]   [0.5424, 0.6717]
+cnn1d_seed44            0.6691    0.6679   0.6830   0.6705   [0.5918, 0.7196]   [0.6022, 0.7273]
+cnn1d_seed45            0.5735    0.5721   0.5937   0.5806   [0.4816, 0.6357]   [0.4806, 0.6525]
+cnn1d_seed46            0.6801    0.6825   0.7102   0.6822   [0.6063, 0.7427]   [0.6043, 0.7437]
+cnn1d_ensemble5         0.6691    0.6691   0.6873   0.6713   [0.5888, 0.7319]   [0.5968, 0.7338]
+stgcn_seed42            0.6140    0.5968   0.6066   0.6190   [0.5361, 0.6522]   [0.5632, 0.6692]
+stgcn_seed43            0.6287    0.6216   0.6675   0.6318   [0.5497, 0.6622]   [0.5862, 0.6679]
+stgcn_seed44            0.6213    0.6222   0.6639   0.6276   [0.5586, 0.6758]   [0.5668, 0.6739]
+stgcn_seed45            0.6324    0.6174   0.6287   0.6380   [0.5437, 0.6623]   [0.5898, 0.6667]
+stgcn_seed46            0.6066    0.6095   0.6616   0.6139   [0.5329, 0.6680]   [0.5496, 0.6643]
+stgcn_ensemble5         0.6176    0.6139   0.6433   0.6232   [0.5420, 0.6675]   [0.5709, 0.6643]
+random_forest           0.4191    0.4157   0.4317   0.4230   [0.2367, 0.5624]   [0.2556, 0.5652]
+
+single models, mean ± sample std over seeds:
+  cnn1d    (n=5) acc 0.6331 ± 0.0435  macro-F1 0.6309 ± 0.0447  macro-P 0.6520 ± 0.0454  macro-R 0.6369 ± 0.0413
+  stgcn    (n=5) acc 0.6206 ± 0.0105  macro-F1 0.6135 ± 0.0106  macro-P 0.6457 ± 0.0268  macro-R 0.6261 ± 0.0097
+
+paired differences (player bootstrap: 1000 resamples of 8 players, seed 364, 95% percentile intervals):
+  cnn1d_ensemble5 - random_forest      macro_f1  +0.2534  [+0.0981, +0.4194]  (> 0 in 100.0% of resamples)
+  cnn1d_ensemble5 - random_forest      accuracy  +0.2500  [+0.1011, +0.4113]  (> 0 in 100.0% of resamples)
+  stgcn_ensemble5 - random_forest      macro_f1  +0.1983  [+0.0260, +0.3846]  (> 0 in 99.0% of resamples)
+  stgcn_ensemble5 - random_forest      accuracy  +0.1985  [+0.0515, +0.3599]  (> 0 in 99.7% of resamples)
+  cnn1d_ensemble5 - stgcn_ensemble5    macro_f1  +0.0551  [-0.0096, +0.1187]  (> 0 in 95.7% of resamples)
+  cnn1d_ensemble5 - stgcn_ensemble5    accuracy  +0.0515  [-0.0039, +0.1071]  (> 0 in 95.4% of resamples)
+  NOTE: with only 8 players these intervals are wide and approximate.
+
+breakdowns (descriptive only; pooled macro-F1 over the group's clips):
+  opposite-handed  (3 players, 104 clips): cnn1d_ensemble5 0.6689  stgcn_ensemble5 0.6241  random_forest 0.1234
+  other            (5 players, 168 clips): cnn1d_ensemble5 0.6585  stgcn_ensemble5 0.5816  random_forest 0.5811
+  beginner         (5 players, 171 clips): cnn1d_ensemble5 0.6277  stgcn_ensemble5 0.5982  random_forest 0.4049
+  expert           (3 players, 101 clips): cnn1d_ensemble5 0.7119  stgcn_ensemble5 0.6081  random_forest 0.4266

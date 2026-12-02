@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-12 05:25:42",
+  "code_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+  "written": "before any test evaluation (no test clip has been scored by any B5 model)",
+  "selected_classifier": "cnn1d",
+  "selection_rule": "stage 3 cross-validation macro-F1 (5-fold by player, 47 train+val players)",
+  "selection_evidence": {
+    "single_model_cv_macro_f1": {
+      "cnn1d": 0.6937,
+      "stgcn": 0.6804
+    },
+    "three_seed_ensemble_cv_macro_f1": {
+      "cnn1d": 0.7062,
+      "stgcn": 0.6914
+    }
+  },
+  "final_configs": {
+    "cnn1d": {
+      "config_id": 51,
+      "fixed_epochs": 38,
+      "source": "results/b4/final_configs.json"
+    },
+    "stgcn": {
+      "config_id": 42,
+      "fixed_epochs": 77,
+      "source": "results/b4/final_configs.json"
+    }
+  },
+  "headline_result": {
+    "cnn1d": "5-seed ensemble (cnn1d_ensemble5)",
+    "stgcn": "5-seed ensemble (stgcn_ensemble5)",
+    "ensemble": "average of the members' softmax probabilities, argmax"
+  },
+  "always_reported_alongside": "the 5 individual models per deep model (seeds 42-46), as mean \u00b1 sample std",
+  "independence": "Neither the selected classifier nor the headline choice depends on which scores better on test.",
+  "ensemble_size_note": "B4 validated 3-seed ensembles; 5 seeds is a predeclared extension.",
+  "training": "each final config retrained on all 47 train+val players (1,631 clips), seeds 42, 43, 44, 45, 46, for its fixed epoch count; no validation set",
+  "test_evaluation": {
+    "runs": "exactly once, one pass: RF checkpoint, 5 CNN, 5 ST-GCN, CNN 5-seed ensemble, ST-GCN 5-seed ensemble on the 272 test clips of the 8 test players",
+    "metrics": "accuracy, macro-F1, macro precision, macro recall (fixed 12 labels, zero_division=0), per-class P/R/F1, confusion matrices",
+    "bootstrap": {
+      "unit": "player",
+      "n_players": 8,
+      "n_resamples": 1000,
+      "seed": 364,
+      "interval": "95% percentile",
+      "paired_differences": [
+        "cnn1d_ensemble5 - random_forest",
+        "stgcn_ensemble5 - random_forest",
+        "cnn1d_ensemble5 - stgcn_ensemble5"
+      ],
+      "note": "with only 8 players these intervals are wide and approximate"
+    },
+    "breakdowns_descriptive_only": {
+      "per_player": true,
+      "opposite_handed": [
+        "p8",
+        "p19",
+        "p46"
+      ],
+      "skill": "beginners vs experts (data/metadata.csv)"
+    },
+    "rf_consistency": "test accuracy 0.4191 and macro-F1 0.4157 (4 decimals) and confusion matrix identical to results/rf_confusion_matrix.csv; otherwise stop"
+  },
+  "no_changes_after_test": "Nothing is retrained, retuned or re-selected after seeing test results."
+}

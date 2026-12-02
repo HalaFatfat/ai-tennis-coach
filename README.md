@@ -68,6 +68,15 @@ Install the required Python libraries:
 pip install -r requirements.txt
 ```
 
+### Setup
+
+For Part B, create the pinned conda environment from `environment.yml`:
+
+```bash
+conda env create -f environment.yml
+conda activate tennis
+```
+
 The project code is stored on GitHub, while large datasets, extracted landmarks, and trained model checkpoints are stored in the shared Google Drive folder `AI-Tennis-Coach-Data`.
 
 ### Optional: Running the Project in Google Colab
@@ -117,6 +126,18 @@ os.environ["TENNIS_DATA_ROOT"] = "/your/path/AI-Tennis-Coach-Data"
 ```
 
 Replace the example path with the actual location of your shared folder.
+
+## Stroke Classification: `predict()`
+
+```python
+from models.predict import predict
+
+result = predict(stroke, fps)                  # default: model="streams" (frozen final model)
+result = predict(stroke, fps, model="cnn")     # also "stgcn", "rf"
+result["stroke"], result["probability"], result["top3"]
+```
+
+`stroke` is one cleaned clip of shape (T, 23, 3) (Part A output). The default `"streams"` model is the frozen final ensemble: `runs/final/manifest.json` (tracked) lists its 6 checkpoints with their SHA-256, which predict() checks. The checkpoints are not in git; copies are on the shared Drive in `AI-Tennis-Coach-Data/checkpoints/final/`. Put them in `runs/final/` or set `TENNIS_FINAL_CHECKPOINTS` to a folder holding them and `manifest.json`. `"cnn"` and `"stgcn"` read `runs/b5/` (or `TENNIS_CHECKPOINTS`), `"rf"` reads `TENNIS_DATA_ROOT/checkpoints/random_forest.joblib`. To group the 12 classes into 6 stroke families, use `models.families` (`family_probs`, `predict_family`). Example: `python examples/example_predict.py`.
 
 ## A8: External Videos (Generalization Set)
 

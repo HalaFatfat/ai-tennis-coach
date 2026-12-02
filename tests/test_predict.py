@@ -166,13 +166,25 @@ def test_output_format(model):
         assert isinstance(r["mirrored"], bool) and r["device"] == "cpu"
 
 
+def _same_result(a, b, model):
+    """Deep models: exactly equal. RF: equal except last-bit float differences in the
+    probabilities (the saved RF uses n_jobs=-1, so its tree sums run in varying order)."""
+    if model != "rf":
+        return a == b
+    pa, pb = (np.array(list(r["probabilities"].values())) for r in (a, b))
+    rest = [k for k in a if k not in ("probability", "probabilities", "top3")]
+    return (all(a[k] == b[k] for k in rest) and list(a["probabilities"]) == list(b["probabilities"])
+            and np.allclose(pa, pb, rtol=0, atol=1e-12)
+            and [t["stroke"] for t in a["top3"]] == [t["stroke"] for t in b["top3"]])
+
+
 @pytest.mark.parametrize("model", ALL)
 def test_deterministic(model):
     x = make_stroke(seed=3)
     first = predict(x, FPS, model=model)
-    assert predict(x.copy(), FPS, model=model) == first
+    assert _same_result(predict(x.copy(), FPS, model=model), first, model)
     clear_cache()                                   # also after reloading the models
-    assert predict(x.copy(), FPS, model=model) == first
+    assert _same_result(predict(x.copy(), FPS, model=model), first, model)
 
 
 @pytest.mark.filterwarnings("ignore:.*outside the training data")

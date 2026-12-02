@@ -1,0 +1,7 @@
+,pred_forehand,pred_backhand,pred_serve,pred_forehand_volley,pred_backhand_volley,pred_smash
+true_forehand,6,0,0,0,2,0
+true_backhand,6,2,0,0,0,1
+true_serve,0,0,10,0,0,0
+true_forehand_volley,2,4,0,0,3,0
+true_backhand_volley,5,5,0,0,1,0
+true_smash,5,0,2,0,0,3

@@ -1,0 +1,43 @@
+{
+  "n_participants": 56,
+  "n_resamples": 2000,
+  "seed": 0,
+  "resamples_missing_a_family": 0,
+  "difference": "streams minus cnn, family macro-F1",
+  "observed_difference": 0.10344697166210753,
+  "ci95_low": 0.04571999743242083,
+  "ci95_high": 0.15646222044747868,
+  "verdict": "streams is better",
+  "per_model_macro_f1_ci95_descriptive": {
+    "cnn": {
+      "observed": 0.49470859159475394,
+      "ci_low": 0.3751359744401756,
+      "ci_high": 0.5808782169657187
+    },
+    "stgcn": {
+      "observed": 0.463137652375992,
+      "ci_low": 0.34421682484182486,
+      "ci_high": 0.5520798260855923
+    },
+    "rf": {
+      "observed": 0.33537030243743376,
+      "ci_low": 0.23958562360577512,
+      "ci_high": 0.419858633669193
+    },
+    "streams": {
+      "observed": 0.5981555632568615,
+      "ci_low": 0.46773011965405475,
+      "ci_high": 0.6931538675705764
+    },
+    "streams_cnn_half": {
+      "observed": 0.5968707003590724,
+      "ci_low": 0.4776857028387016,
+      "ci_high": 0.6827743652910598
+    },
+    "streams_stgcn_half": {
+      "observed": 0.4348753344763983,
+      "ci_low": 0.3157727770529148,
+      "ci_high": 0.536328993347999
+    }
+  }
+}

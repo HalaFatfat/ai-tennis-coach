@@ -41,8 +41,9 @@ def convert_fps(video_path, output_path):
         cap.release()
         raise ValueError("Invalid video metadata")
 
-    # Avoid unnecessary resampling of low-FPS videos.
-    if fps <= 24:
+    # Keep videos already within the THETIS range (8-19 FPS);
+    # resample everything faster to 18 FPS.
+    if fps <= 19:
         cap.release()
         return video_path
 

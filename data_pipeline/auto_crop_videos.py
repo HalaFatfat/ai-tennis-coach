@@ -16,6 +16,42 @@ OUTPUT_DIR = ROOT / "cropped"
 
 model = YOLO("yolo11n.pt")
 
+# Relative difference above which the reported FPS is treated as wrong
+FPS_TOLERANCE = 0.01
+
+
+def true_average_fps(reported_fps, frames_read, first_ms, last_ms, name):
+    """Average FPS from the frame timestamps; falls back to the reported FPS."""
+
+    if (
+        frames_read >= 2
+        and first_ms is not None
+        and last_ms is not None
+        and np.isfinite(first_ms)
+        and np.isfinite(last_ms)
+        and last_ms > first_ms
+    ):
+        measured = (frames_read - 1) * 1000.0 / (last_ms - first_ms)
+
+        if 1.0 <= measured <= 240.0:
+            if (
+                reported_fps <= 0
+                or abs(measured - reported_fps) / reported_fps > FPS_TOLERANCE
+            ):
+                print(
+                    f"FPS CORRECTED: {name} "
+                    f"({reported_fps:.2f} -> {measured:.2f})"
+                )
+                return measured
+
+            return reported_fps
+
+    print(
+        f"FPS FALLBACK: {name} "
+        f"(timestamps unusable, using reported {reported_fps:.2f})"
+    )
+    return reported_fps
+
 
 def crop_video(video_path):
     cap = cv2.VideoCapture(str(video_path))
@@ -29,6 +65,8 @@ def crop_video(video_path):
 
     boxes = []
     frame_index = 0
+    first_ms = None
+    last_ms = None
 
     # Detect the player in sampled frames
     while True:
@@ -36,6 +74,14 @@ def crop_video(video_path):
 
         if not success:
             break
+
+        # Timestamp of the frame just read (for the true average FPS)
+        timestamp_ms = cap.get(cv2.CAP_PROP_POS_MSEC)
+
+        if first_ms is None:
+            first_ms = timestamp_ms
+
+        last_ms = timestamp_ms
 
         if frame_index % 3 == 0:
             result = model.predict(
@@ -62,6 +108,10 @@ def crop_video(video_path):
         cap.release()
         print(f"NO PERSON DETECTED: {video_path.name}")
         return
+
+    output_fps = true_average_fps(
+        fps, frame_index, first_ms, last_ms, video_path.name
+    )
 
     boxes = np.array(boxes)
 
@@ -103,7 +153,7 @@ def crop_video(video_path):
     writer = cv2.VideoWriter(
         str(output_path),
         cv2.VideoWriter_fourcc(*"mp4v"),
-        fps,
+        output_fps,
         (right - left, bottom - top)
     )
 

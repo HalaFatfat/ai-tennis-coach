@@ -3,10 +3,10 @@
 Classify one cleaned tennis stroke (or several) with a trained model.
 
     from models.predict import predict
-    result = predict(stroke, fps)              # 5-seed CNN ensemble (default)
+    result = predict(stroke, fps)              # frozen final stream ensemble (default)
+    result = predict(stroke, fps, model="cnn")     # 5-seed CNN ensemble (B5 pick)
     result = predict(stroke, fps, model="stgcn")
     result = predict(stroke, fps, model="rf")
-    result = predict(stroke, fps, model="streams")   # frozen final stream ensemble
     result["stroke"], result["probability"], result["top3"]
 
 Input
@@ -36,17 +36,19 @@ duration falls outside that range.
 
 Models and checkpoints
 ----------------------
-* "cnn"   (default): 5-seed ensemble of the 1D-CNN (cnn1d, seeds 42-46), the
+* "cnn":   5-seed ensemble of the 1D-CNN (cnn1d, seeds 42-46), the
           classifier selected in B5. Softmax outputs are averaged.
 * "stgcn": 5-seed ensemble of the ST-GCN (stgcn, seeds 42-46).
 * "rf":    the Random Forest on the 59 hand-crafted features (Part A).
-* "streams": the frozen final model (runs/final/manifest.json): 1D-CNN #51
+* "streams" (default): the frozen final model (runs/final/manifest.json): 1D-CNN #51
           with joint+bone+motion input streams and ST-GCN #42 with
           joint+motion streams, 3 seeds each (42-44), trained on all 47
           train+val players. Softmax outputs are averaged over each
           architecture's 3 seeds, then 50/50 across the two architectures.
+          Default since B6: on the 111 own generalization clips its family
+          macro-F1 was higher than "cnn" (results/b6/).
 
-Deep-model checkpoints are looked up in ``checkpoint_dir``, else the
+"cnn" / "stgcn" checkpoints are looked up in ``checkpoint_dir``, else the
 TENNIS_CHECKPOINTS environment variable, else <repo>/runs/b5. Two layouts
 are accepted, per checkpoint:
     <dir>/cnn1d_seed42/final.pt     (training output, runs/b5/)
@@ -351,7 +353,7 @@ def _load_rf(rf_path):
     return {"rf": rf, "columns": cols, "path": str(path)}
 
 
-def get_model(model="cnn", device="cpu", checkpoint_dir=None, rf_path=None):
+def get_model(model="streams", device="cpu", checkpoint_dir=None, rf_path=None):
     """Load (once) and return the cached model bundle."""
     model = _validate_model(model)
     if model == "rf":
@@ -456,7 +458,7 @@ def _result(p, model, bundle, mirrored, n_frames, fps, device):
     }
 
 
-def predict_batch(strokes, fps, model="cnn", device="cpu", checkpoint_dir=None, rf_path=None):
+def predict_batch(strokes, fps, model="streams", device="cpu", checkpoint_dir=None, rf_path=None):
     """Classify several cleaned strokes at once. ``fps`` is one number or one per stroke.
 
     Returns a list of result dicts (see predict()). The deep models process
@@ -477,7 +479,7 @@ def predict_batch(strokes, fps, model="cnn", device="cpu", checkpoint_dir=None, 
             for p, m, a, f in zip(probs, mirrored, arrays, fps)]
 
 
-def predict(stroke, fps, model="cnn", device="cpu", checkpoint_dir=None, rf_path=None):
+def predict(stroke, fps, model="streams", device="cpu", checkpoint_dir=None, rf_path=None):
     """Classify one cleaned stroke.
 
     Parameters
@@ -485,17 +487,17 @@ def predict(stroke, fps, model="cnn", device="cpu", checkpoint_dir=None, rf_path
     stroke : float array (T, 23, 3), T >= 8
         Cleaned landmarks (hip-centred, torso-scaled, joints [0] + 11..32).
     fps : float > 0
-        Frame rate of the clip. Ignored by "cnn" and "stgcn" (they resample
+        Frame rate of the clip. Ignored by "streams", "cnn" and "stgcn" (they resample
         to 64 frames); used by "rf" for its time-based features. THETIS was
         8-19 fps and about 2-8 s per clip; outside that a warning is issued.
-    model : "cnn" (default, 5-seed CNN ensemble), "stgcn" (5-seed ST-GCN
-        ensemble), "rf" (Random Forest) or "streams" (frozen final model:
-        CNN J+B+M + ST-GCN J+M, 3 seeds each, 50/50).
+    model : "streams" (default; frozen final model: CNN J+B+M + ST-GCN J+M,
+        3 seeds each, 50/50), "cnn" (5-seed CNN ensemble), "stgcn" (5-seed
+        ST-GCN ensemble) or "rf" (Random Forest).
     device : "cpu" (default), "mps" or "cuda". Not used by "rf".
-    checkpoint_dir : folder with the deep-model checkpoints (default
-        $TENNIS_CHECKPOINTS, else <repo>/runs/b5); either layout. For
-        "streams": the folder with manifest.json and its 6 checkpoints
-        (default $TENNIS_FINAL_CHECKPOINTS, else <repo>/runs/final).
+    checkpoint_dir : for "streams", the folder with manifest.json and its 6
+        checkpoints (default $TENNIS_FINAL_CHECKPOINTS, else <repo>/runs/final);
+        for "cnn" / "stgcn", the folder with their checkpoints (default
+        $TENNIS_CHECKPOINTS, else <repo>/runs/b5); either layout.
     rf_path : RF .joblib (default $TENNIS_DATA_ROOT/checkpoints/random_forest.joblib).
 
     Returns
@@ -506,7 +508,7 @@ def predict(stroke, fps, model="cnn", device="cpu", checkpoint_dir=None, rf_path
         probabilities all 12 class probabilities, in CLASS_NAMES order
         top3          [{"stroke", "probability"}, ...], highest first
         model         "cnn" / "stgcn" / "rf" / "streams"
-        members       checkpoint names used (e.g. cnn1d_seed42 ... _seed46)
+        members       checkpoint names used (e.g. cnn1d_JBM_seed42 ... stgcn_JM_seed44)
         commit        git commit the ensemble was trained at (None for rf)
         mirrored      True if per-clip handedness canonicalisation mirrored
                       the clip (faster wrist = joint 16); None for rf

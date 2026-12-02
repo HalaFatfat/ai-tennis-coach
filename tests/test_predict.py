@@ -1,12 +1,16 @@
-# Tests for predict() with all three models – Person B
+# Tests for predict() with all four models – Person B
 """Run with:  python -m pytest tests/test_predict.py -v
 
 Validation tests need no checkpoints. Tests that load models skip (with a
-reason) when the checkpoints are not found: the deep models in
-$TENNIS_CHECKPOINTS or runs/b5/, the RF in $TENNIS_DATA_ROOT/checkpoints/.
+reason) when the checkpoints are not found: "cnn" / "stgcn" in
+$TENNIS_CHECKPOINTS or runs/b5/, "streams" (the default) in
+$TENNIS_FINAL_CHECKPOINTS or runs/final/ (with manifest.json), the RF in
+$TENNIS_DATA_ROOT/checkpoints/.
 Inputs are synthetic smooth pose sequences, so no data folder is needed.
 These tests check behaviour only; they compute no performance metrics.
 """
+import hashlib
+import json
 import shutil
 import sys
 import warnings
@@ -19,9 +23,9 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from models.dataset import CLASS_NAMES, mirror  # noqa: E402
-from models.predict import (MIN_FRAMES, SEEDS, CheckpointError, clear_cache,  # noqa: E402
-                            default_checkpoint_dir, default_rf_path, find_checkpoints,
-                            predict, predict_batch)
+from models.predict import (MIN_FRAMES, SEEDS, STREAMS_MANIFEST, CheckpointError,  # noqa: E402
+                            clear_cache, default_checkpoint_dir, default_rf_path,
+                            default_streams_dir, find_checkpoints, predict, predict_batch)
 
 FPS = 15.0
 
@@ -45,9 +49,30 @@ def _has_deep():
         return False
 
 
+def _streams_manifest():
+    return json.loads((default_streams_dir() / STREAMS_MANIFEST).read_text())
+
+
+def _streams_files(d=None):
+    """{member name: checkpoint path} of the stream ensemble in d (either layout), or None if incomplete."""
+    d = Path(d) if d is not None else default_streams_dir()
+    if not (d / STREAMS_MANIFEST).is_file():
+        return None
+    files = {}
+    for e in json.loads((d / STREAMS_MANIFEST).read_text())["models"]:
+        found = [p for p in (d / e["name"] / "final.pt", d / f"{e['name']}.pt") if p.is_file()]
+        if len(found) != 1:
+            return None
+        files[e["name"]] = found[0]
+    return files
+
+
 needs_deep = pytest.mark.skipif(not _has_deep(), reason=f"deep checkpoints not found in {default_checkpoint_dir()}")
+needs_streams = pytest.mark.skipif(_streams_files() is None,
+                                   reason=f"stream ensemble (manifest + 6 checkpoints) not found in {default_streams_dir()}")
 needs_rf = pytest.mark.skipif(not default_rf_path().is_file(), reason=f"RF not found at {default_rf_path()}")
-DEEP = [pytest.param("cnn", marks=needs_deep), pytest.param("stgcn", marks=needs_deep)]
+DEEP = [pytest.param("cnn", marks=needs_deep), pytest.param("stgcn", marks=needs_deep),
+        pytest.param("streams", marks=needs_streams)]
 ALL = DEEP + [pytest.param("rf", marks=needs_rf)]
 
 
@@ -105,9 +130,10 @@ def test_batch_input_errors():
         predict_batch([make_stroke(), make_stroke()[:3]], FPS)
 
 
-def test_missing_checkpoint_folder(tmp_path):
+@pytest.mark.parametrize("model", ["cnn", "stgcn", "streams"])
+def test_missing_checkpoint_folder(tmp_path, model):
     with pytest.raises(CheckpointError, match="not found"):
-        predict(make_stroke(), FPS, checkpoint_dir=tmp_path / "nowhere")
+        predict(make_stroke(), FPS, model=model, checkpoint_dir=tmp_path / "nowhere")
 
 
 # ----------------------------------------------------------------- output format and behaviour
@@ -128,6 +154,11 @@ def test_output_format(model):
     assert r["model"] == model and r["num_frames"] == 48 and r["fps"] == FPS
     if model == "rf":
         assert r["members"] == ["random_forest"] and r["commit"] is None and r["mirrored"] is None
+    elif model == "streams":
+        manifest = _streams_manifest()
+        assert r["members"] == [e["name"] for e in manifest["models"]]
+        assert r["commit"] == manifest["commit"]
+        assert isinstance(r["mirrored"], bool) and r["device"] == "cpu"
     else:
         family = {"cnn": "cnn1d", "stgcn": "stgcn"}[model]
         assert r["members"] == [f"{family}_seed{s}" for s in SEEDS]
@@ -178,18 +209,18 @@ def test_rf_uses_fps():
     assert a != b
 
 
-@needs_deep
-def test_deep_models_ignore_fps():
+@pytest.mark.parametrize("model", DEEP)
+def test_deep_models_ignore_fps(model):
     x = make_stroke(seed=6)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        assert predict(x, 10.0)["probabilities"] == predict(x, 19.0)["probabilities"]
+        assert predict(x, 10.0, model=model)["probabilities"] == predict(x, 19.0, model=model)["probabilities"]
 
 
-@needs_deep
-def test_mirrored_flag_flips():
+@pytest.mark.parametrize("model", DEEP)
+def test_mirrored_flag_flips(model):
     x = make_stroke(seed=8)
-    a, b = predict(x, FPS), predict(mirror(x), FPS)
+    a, b = predict(x, FPS, model=model), predict(mirror(x), FPS, model=model)
     assert a["mirrored"] != b["mirrored"]
 
 
@@ -226,8 +257,8 @@ def _copy_flat(dst, family="cnn1d", seeds=SEEDS, rename=None):
 def test_both_layouts_identical(tmp_path):
     flat = _copy_flat(tmp_path / "shared")
     xs = [make_stroke(seed=i) for i in range(3)]
-    assert predict_batch(xs, FPS, checkpoint_dir=default_checkpoint_dir()) == \
-        predict_batch(xs, FPS, checkpoint_dir=flat)
+    assert predict_batch(xs, FPS, model="cnn", checkpoint_dir=default_checkpoint_dir()) == \
+        predict_batch(xs, FPS, model="cnn", checkpoint_dir=flat)
 
 
 @needs_deep
@@ -235,14 +266,14 @@ def test_env_var_checkpoint_dir(tmp_path, monkeypatch):
     flat = _copy_flat(tmp_path / "shared")
     monkeypatch.setenv("TENNIS_CHECKPOINTS", str(flat))
     assert default_checkpoint_dir() == flat
-    assert predict(make_stroke(), FPS)["members"][0] == "cnn1d_seed42"
+    assert predict(make_stroke(), FPS, model="cnn")["members"][0] == "cnn1d_seed42"
 
 
 @needs_deep
 def test_missing_checkpoint(tmp_path):
     flat = _copy_flat(tmp_path / "shared", seeds=SEEDS[:4])
     with pytest.raises(CheckpointError, match="missing: cnn1d_seed46"):
-        predict(make_stroke(), FPS, checkpoint_dir=flat)
+        predict(make_stroke(), FPS, model="cnn", checkpoint_dir=flat)
 
 
 @needs_deep
@@ -251,14 +282,14 @@ def test_duplicate_checkpoint(tmp_path):
     (flat / "cnn1d_seed43").mkdir()
     shutil.copyfile(flat / "cnn1d_seed43.pt", flat / "cnn1d_seed43" / "final.pt")
     with pytest.raises(CheckpointError, match="both layouts: cnn1d_seed43"):
-        predict(make_stroke(), FPS, checkpoint_dir=flat)
+        predict(make_stroke(), FPS, model="cnn", checkpoint_dir=flat)
 
 
 @needs_deep
 def test_mismatched_seed(tmp_path):
     flat = _copy_flat(tmp_path / "shared", rename={42: 43, 43: 42})   # files swapped
     with pytest.raises(CheckpointError, match="seed is 43, expected 42"):
-        predict(make_stroke(), FPS, checkpoint_dir=flat)
+        predict(make_stroke(), FPS, model="cnn", checkpoint_dir=flat)
 
 
 @needs_deep
@@ -268,7 +299,7 @@ def test_mismatched_model(tmp_path):
     for s in SEEDS:                                  # ST-GCN weights under CNN names
         shutil.copyfile(default_checkpoint_dir() / f"stgcn_seed{s}" / "final.pt", flat / f"cnn1d_seed{s}.pt")
     with pytest.raises(CheckpointError, match="model is 'stgcn', expected 'cnn1d'"):
-        predict(make_stroke(), FPS, checkpoint_dir=flat)
+        predict(make_stroke(), FPS, model="cnn", checkpoint_dir=flat)
 
 
 @needs_deep
@@ -280,12 +311,12 @@ def test_commit_mismatch_and_dirty(tmp_path):
     ckpt["config"]["git_commit"] = "0" * 40
     torch.save(ckpt, p)
     with pytest.raises(CheckpointError, match="different commits"):
-        predict(make_stroke(), FPS, checkpoint_dir=flat)
+        predict(make_stroke(), FPS, model="cnn", checkpoint_dir=flat)
     clear_cache()
     ckpt["config"]["git_dirty"] = True
     torch.save(ckpt, p)
     with pytest.raises(CheckpointError, match="git_dirty is True"):
-        predict(make_stroke(), FPS, checkpoint_dir=flat)
+        predict(make_stroke(), FPS, model="cnn", checkpoint_dir=flat)
 
 
 @needs_deep
@@ -297,4 +328,94 @@ def test_data_option_mismatch(tmp_path):
     ckpt["config"]["data"]["handedness"] = "none"
     torch.save(ckpt, p)
     with pytest.raises(CheckpointError, match="different data options"):
-        predict(make_stroke(), FPS, checkpoint_dir=flat)
+        predict(make_stroke(), FPS, model="cnn", checkpoint_dir=flat)
+
+
+# ----------------------------------------------------------------- default model and "streams" checks
+
+@needs_streams
+def test_default_model_is_streams():
+    xs = [make_stroke(seed=i) for i in range(3)]
+    r = predict(xs[0], FPS)
+    assert r["model"] == "streams"
+    assert r == predict(xs[0], FPS, model="streams")
+    assert predict_batch(xs, FPS) == predict_batch(xs, FPS, model="streams")
+
+
+def _copy_streams_flat(dst):
+    dst.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(default_streams_dir() / STREAMS_MANIFEST, dst / STREAMS_MANIFEST)
+    for name, path in _streams_files().items():
+        shutil.copyfile(path, dst / f"{name}.pt")
+    return dst
+
+
+def _sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+@needs_streams
+def test_streams_both_layouts_identical(tmp_path):
+    flat = _copy_streams_flat(tmp_path / "final")
+    xs = [make_stroke(seed=i) for i in range(3)]
+    assert predict_batch(xs, FPS, model="streams", checkpoint_dir=default_streams_dir()) == \
+        predict_batch(xs, FPS, model="streams", checkpoint_dir=flat)
+
+
+@needs_streams
+def test_streams_env_var_checkpoint_dir(tmp_path, monkeypatch):
+    flat = _copy_streams_flat(tmp_path / "final")
+    monkeypatch.setenv("TENNIS_FINAL_CHECKPOINTS", str(flat))
+    assert default_streams_dir() == flat
+    assert predict(make_stroke(), FPS)["members"][0] == "cnn1d_JBM_seed42"
+
+
+@needs_streams
+def test_streams_manifest_hashes_match_local_checkpoints():
+    manifest = _streams_manifest()
+    files = _streams_files()
+    assert [e["name"] for e in manifest["models"]] == list(files)
+    assert all(_sha256(files[e["name"]]) == e["sha256"] for e in manifest["models"])
+
+
+@needs_streams
+def test_streams_missing_manifest(tmp_path):
+    flat = _copy_streams_flat(tmp_path / "final")
+    (flat / STREAMS_MANIFEST).unlink()
+    with pytest.raises(CheckpointError, match="manifest not found"):
+        predict(make_stroke(), FPS, model="streams", checkpoint_dir=flat)
+
+
+@needs_streams
+def test_streams_missing_member(tmp_path):
+    flat = _copy_streams_flat(tmp_path / "final")
+    (flat / "stgcn_JM_seed43.pt").unlink()
+    with pytest.raises(CheckpointError, match="stgcn_JM_seed43: expected exactly one of"):
+        predict(make_stroke(), FPS, model="streams", checkpoint_dir=flat)
+
+
+@needs_streams
+def test_streams_hash_mismatch(tmp_path):
+    flat = _copy_streams_flat(tmp_path / "final")
+    with open(flat / "cnn1d_JBM_seed43.pt", "ab") as f:      # one extra byte
+        f.write(b"\0")
+    with pytest.raises(CheckpointError, match="does not match the manifest"):
+        predict(make_stroke(), FPS, model="streams", checkpoint_dir=flat)
+
+
+@needs_streams
+def test_streams_config_mismatch(tmp_path):
+    # hash updated in the copied manifest, so the saved-config check is what fails
+    import torch
+    flat = _copy_streams_flat(tmp_path / "final")
+    p = flat / "stgcn_JM_seed44.pt"
+    ckpt = torch.load(p)
+    ckpt["config"]["git_dirty"] = True
+    torch.save(ckpt, p)
+    manifest = json.loads((flat / STREAMS_MANIFEST).read_text())
+    for e in manifest["models"]:
+        if e["name"] == "stgcn_JM_seed44":
+            e["sha256"] = _sha256(p)
+    (flat / STREAMS_MANIFEST).write_text(json.dumps(manifest))
+    with pytest.raises(CheckpointError, match="git_dirty is True, expected False"):
+        predict(make_stroke(), FPS, model="streams", checkpoint_dir=flat)

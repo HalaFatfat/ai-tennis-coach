@@ -46,7 +46,9 @@ def run(split, spread="player", deployed=False):
     for _, r in index[index["split"] == split].iterrows():
         with np.load(r["path"]) as d:  # raw cleaned file, exactly what teammates would pass
             seq, fps = d["landmarks"], float(d["fps"])
-        kw = {"spread": spread, "allow_low_evidence": not deployed}
+        # min_window_coverage=0: the saved C6 results predate the short-clip rule
+        # (see fb.WINDOW_FEATURES); 0 keeps them reproducible.
+        kw = {"spread": spread, "allow_low_evidence": not deployed, "min_window_coverage": 0.0}
         out = fb.give_feedback(seq, r["stroke_type"], fps, needs_mirror=arms[r["participant_id"]], **kw)
         auto = fb.give_feedback(seq, r["stroke_type"], fps, **kw)  # racket arm detected per clip
         rows.append({
@@ -70,7 +72,7 @@ def _max_z_any(seq, stroke_type, fps, needs_mirror, spread="player"):
     fb.Z_THRESHOLD = 0.0
     try:
         out = fb.give_feedback(seq, stroke_type, fps, needs_mirror=needs_mirror,
-                               spread=spread, allow_low_evidence=True)
+                               spread=spread, allow_low_evidence=True, min_window_coverage=0.0)
     finally:
         fb.Z_THRESHOLD = old
     return max([abs(x["z"]) for x in out["feedback"]], default=0.0)

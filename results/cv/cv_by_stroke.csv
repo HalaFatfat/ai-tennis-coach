@@ -1,0 +1,13 @@
+stroke_type,baseline_expert_rate,baseline_beginner_rate,baseline_delta,single_expert_rate,single_beginner_rate,single_delta
+Backhand,0.45,0.867,0.502,0.417,0.867,0.552
+Backhand slice,0.54,0.933,0.531,0.492,0.907,0.543
+Backhand volley,0.143,0.609,0.571,0.095,0.558,0.557
+Backhand with two hands,0.217,0.62,0.552,0.167,0.527,0.524
+Forehand flat,0.238,0.679,0.516,0.238,0.718,0.59
+Forehand open stance,0.238,0.474,0.289,0.175,0.359,0.178
+Forehand slice,0.317,0.397,0.095,0.254,0.269,0.055
+Forehand volley,0.143,0.179,0.005,0.079,0.167,0.097
+Service flat,0.484,0.88,0.55,0.302,0.867,0.703
+Service kick,0.429,0.927,0.621,0.357,0.913,0.703
+Service slice,0.286,0.94,0.76,0.254,0.92,0.775
+Smash,0.365,0.936,0.729,0.302,0.936,0.782

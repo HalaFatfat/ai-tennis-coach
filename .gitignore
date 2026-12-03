@@ -32,3 +32,6 @@ Thumbs.db
 cache/
 runs/
 wandb/
+
+# Local copy of the A8 data from Drive (Part C's check_feedback_own)
+own_videos/

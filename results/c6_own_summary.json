@@ -1,0 +1,200 @@
+{
+  "clips": 111,
+  "withheld_clips": 34,
+  "z_threshold": 2.0,
+  "min_window_coverage": 0.9,
+  "main": {
+    "player_flag_rate": {
+      "beginner": 0.401,
+      "expert": 0.545
+    },
+    "players": {
+      "expert": 22,
+      "beginner": 17
+    },
+    "clip_flag_rate": {
+      "beginner": 0.429,
+      "expert": 0.571
+    },
+    "clips": {
+      "beginner": 42,
+      "expert": 35
+    }
+  },
+  "without_short_clip_rule": {
+    "player_flag_rate": {
+      "beginner": 0.622,
+      "expert": 0.591
+    },
+    "players": {
+      "expert": 22,
+      "beginner": 17
+    },
+    "clip_flag_rate": {
+      "beginner": 0.667,
+      "expert": 0.6
+    },
+    "clips": {
+      "beginner": 42,
+      "expert": 35
+    }
+  },
+  "median_max_abs_z": {
+    "expert": 2.623294252668433,
+    "beginner": 2.1566092587767454
+  },
+  "p_max_abs_z_beginner_gt_expert": 0.7386080521418177,
+  "median_dtw_percentile": {
+    "expert": 98.4640522875817,
+    "beginner": 98.0392156862745
+  },
+  "p_dtw_beginner_gt_expert": 0.706427042894678,
+  "full_window_clips": 47,
+  "clips_with_skipped_features": 41,
+  "short_clips": 66,
+  "by_length": {
+    "long": {
+      "player_flag_rate": {
+        "beginner": 0.41,
+        "expert": 0.667
+      },
+      "players": {
+        "beginner": 7,
+        "expert": 6
+      },
+      "clip_flag_rate": {
+        "beginner": 0.455,
+        "expert": 0.7
+      },
+      "clips": {
+        "beginner": 22,
+        "expert": 10
+      }
+    },
+    "short": {
+      "player_flag_rate": {
+        "beginner": 0.423,
+        "expert": 0.529
+      },
+      "players": {
+        "expert": 17,
+        "beginner": 13
+      },
+      "clip_flag_rate": {
+        "beginner": 0.4,
+        "expert": 0.52
+      },
+      "clips": {
+        "beginner": 20,
+        "expert": 25
+      }
+    }
+  },
+  "by_family_clip_flag_rate": {
+    "beginner": {
+      "backhand": 0.44,
+      "backhand_volley": 0.36,
+      "forehand": 1.0,
+      "serve": 0.4,
+      "smash": 0.4
+    },
+    "expert": {
+      "backhand": 0.62,
+      "backhand_volley": 0.6,
+      "forehand": NaN,
+      "serve": 0.5,
+      "smash": 0.56
+    }
+  },
+  "main_feature_counts": {
+    "beginner": {
+      "contact_height": 1,
+      "free_wrist_height_max": 2,
+      "knee_at_contact": 4,
+      "peak_swing_speed": 1,
+      "racket_elbow_at_contact": 0,
+      "racket_shoulder_at_contact": 2,
+      "shoulder_turn": 4,
+      "stance_width_at_contact": 4
+    },
+    "expert": {
+      "contact_height": 0,
+      "free_wrist_height_max": 2,
+      "knee_at_contact": 7,
+      "peak_swing_speed": 0,
+      "racket_elbow_at_contact": 1,
+      "racket_shoulder_at_contact": 2,
+      "shoulder_turn": 2,
+      "stance_width_at_contact": 6
+    }
+  },
+  "stroke_used_counts": {
+    "backhand -> Backhand": 4,
+    "backhand -> Backhand slice": 3,
+    "backhand -> Backhand with two hands": 10,
+    "backhand_volley -> Backhand volley": 21,
+    "forehand -> Forehand flat": 2,
+    "forehand -> Forehand open stance": 13,
+    "forehand -> Forehand slice": 2,
+    "forehand_volley -> Forehand volley": 19,
+    "serve -> Service flat": 4,
+    "serve -> Service kick": 12,
+    "serve -> Service slice": 2,
+    "smash -> Smash": 19
+  },
+  "demo": {
+    "family_correct": 0.6126126126126126,
+    "status_counts": {
+      "uncertain_stroke": 35,
+      "no_major_difference": 27,
+      "insufficient_evidence": 25,
+      "ok": 24
+    },
+    "passed_confidence": 76,
+    "family_correct_when_passed": 0.75,
+    "feedback_on_wrong_family_clips": 7
+  },
+  "demo12": {
+    "family_correct": 0.5675675675675675,
+    "status_counts": {
+      "uncertain_stroke": 64,
+      "insufficient_evidence": 19,
+      "no_major_difference": 15,
+      "ok": 13
+    },
+    "passed_confidence": 47,
+    "family_correct_when_passed": 0.7659574468085106
+  },
+  "threshold_sweep": {
+    "0.5": {
+      "expert_flag_rate": 0.7714285714285715,
+      "beginner_flag_rate": 0.7857142857142857,
+      "gap": 0.014285714285714235
+    },
+    "0.75": {
+      "expert_flag_rate": 0.7142857142857143,
+      "beginner_flag_rate": 0.7857142857142857,
+      "gap": 0.0714285714285714
+    },
+    "1.0": {
+      "expert_flag_rate": 0.6571428571428571,
+      "beginner_flag_rate": 0.7142857142857143,
+      "gap": 0.05714285714285716
+    },
+    "1.25": {
+      "expert_flag_rate": 0.6285714285714286,
+      "beginner_flag_rate": 0.6190476190476191,
+      "gap": -0.00952380952380949
+    },
+    "1.5": {
+      "expert_flag_rate": 0.5714285714285714,
+      "beginner_flag_rate": 0.5476190476190477,
+      "gap": -0.023809523809523725
+    },
+    "2.0": {
+      "expert_flag_rate": 0.5714285714285714,
+      "beginner_flag_rate": 0.42857142857142855,
+      "gap": -0.14285714285714285
+    }
+  }
+}

@@ -13,9 +13,11 @@
 #           probability from Part B's final model (results/b6/predictions/
 #           streams.csv, frozen B6 run). Volleys and smash have one class, so
 #           only forehand/backhand/serve depend on B's prediction.
-#   demo  – exactly what the demo does: B's top-1 class over all 12 classes and
-#           its probability as `confidence`. The reference may be the wrong
-#           stroke when B is wrong; demo_family_correct records that.
+#   demo  – what the demo does: feedback_from_prediction() on B's probabilities
+#           (confidence checked per family, reference = best class of the
+#           predicted family). The reference may be the wrong stroke when B is
+#           wrong; demo_family_correct records that. demo12_* is the older
+#           variant (B's top-1 class and its 12-class probability).
 # Racket arm: one vote per player over that player's clips
 # (detect_racket_side_multi), as recommended for the demo.
 #
@@ -42,19 +44,9 @@ from scipy.stats import mannwhitneyu
 import analysis.feedback as fb
 from analysis.check_feedback import THRESHOLDS
 from analysis.common import JOINT_IDS, detect_racket_side_multi, square_units
+from analysis.feedback import FAMILY_CLASSES, FAMILY_OF_CLASS, STROKES, feedback_from_prediction
 from config import OWN_VIDEOS
 
-# Copy of models.families.FAMILY_CLASSES (importing it would pull in torch).
-# tests/test_feedback_own.py checks the two stay identical.
-FAMILY_CLASSES = {
-    "forehand": ("Forehand flat", "Forehand open stance", "Forehand slice"),
-    "backhand": ("Backhand", "Backhand slice", "Backhand with two hands"),
-    "serve": ("Service flat", "Service kick", "Service slice"),
-    "forehand_volley": ("Forehand volley",),
-    "backhand_volley": ("Backhand volley",),
-    "smash": ("Smash",),
-}
-FAMILY_OF_CLASS = {c: fam for fam, classes in FAMILY_CLASSES.items() for c in classes}
 PREDICTIONS = Path("results/b6/predictions/streams.csv")
 SHORT_S = 2.0  # THETIS clips are 2-8 s; A8 reports most own clips are shorter
 OUT_CSV = Path("results/c6_own_feedback.csv")
@@ -127,8 +119,10 @@ def run(own_dir, predictions=PREDICTIONS):
         stroke = stroke_in_family(p, r["stroke"])
         out = fb.give_feedback(seq, stroke, fps, needs_mirror=arm)
         no_rule = fb.give_feedback(seq, stroke, fps, needs_mirror=arm, min_window_coverage=0.0)
-        demo = fb.give_feedback(seq, p["pred_class"], fps, confidence=float(p["pred_class_prob"]),
-                                needs_mirror=arm)
+        pred = {"probabilities": {c: float(p[prob_col(c)]) for c in STROKES}}
+        demo = feedback_from_prediction(seq, fps, pred, needs_mirror=arm)
+        demo12 = fb.give_feedback(seq, p["pred_class"], fps, confidence=float(p["pred_class_prob"]),
+                                  needs_mirror=arm)
         rows.append({
             "clip": r["file_name"], "participant_id": r["participant_id"], "skill_level": r["level"],
             "family": r["stroke"], "stroke_used": stroke,
@@ -145,9 +139,13 @@ def run(own_dir, predictions=PREDICTIONS):
             "mirrored": out["mirrored"],
             "status_without_short_clip_rule": no_rule["status"],
             "main_feature_without_short_clip_rule": no_rule["feedback"][0]["feature"] if no_rule["feedback"] else "",
-            "demo_stroke": p["pred_class"], "demo_confidence": float(p["pred_class_prob"]),
-            "demo_family_correct": FAMILY_OF_CLASS[p["pred_class"]] == r["stroke"],
+            "demo_family": demo["family"], "demo_stroke": demo["stroke_type"],
+            "demo_confidence": demo["family_confidence"],
+            "demo_family_correct": demo["family"] == r["stroke"],
             "demo_status": demo["status"], "demo_sentence": demo["sentence"],
+            "demo12_stroke": p["pred_class"], "demo12_confidence": float(p["pred_class_prob"]),
+            "demo12_family_correct": FAMILY_OF_CLASS[p["pred_class"]] == r["stroke"],
+            "demo12_status": demo12["status"],
             "max_abs_z_all": max_z_any(seq, stroke, fps, arm),
         })
     return pd.DataFrame(rows)
@@ -193,12 +191,18 @@ def summarize(df):
             df[df["status"] == "ok"].groupby(["skill_level", "main_feature"]).size()
             .unstack(0).fillna(0).astype(int).to_dict()),
         "stroke_used_counts": df.groupby(["family", "stroke_used"]).size().rename(lambda x: x).to_dict(),
-        "demo": {
-            # family of B's top-1 class (what give_feedback receives in the demo); B6's
-            # 61% family accuracy uses summed family probabilities instead
-            "top1_family_correct": float(df["demo_family_correct"].mean()),
+        "demo": {  # family-level confidence (feedback_from_prediction)
+            "family_correct": float(df["demo_family_correct"].mean()),
             "status_counts": df["demo_status"].value_counts().to_dict(),
+            "passed_confidence": int((df["demo_status"] != "uncertain_stroke").sum()),
+            "family_correct_when_passed": float(df.loc[df["demo_status"] != "uncertain_stroke", "demo_family_correct"].mean()),
             "feedback_on_wrong_family_clips": int(((df["demo_status"] == "ok") & ~df["demo_family_correct"]).sum()),
+        },
+        "demo12": {  # older variant: B's top-1 class and its 12-class probability
+            "family_correct": float(df["demo12_family_correct"].mean()),
+            "status_counts": df["demo12_status"].value_counts().to_dict(),
+            "passed_confidence": int((df["demo12_status"] != "uncertain_stroke").sum()),
+            "family_correct_when_passed": float(df.loc[df["demo12_status"] != "uncertain_stroke", "demo12_family_correct"].mean()),
         },
         "threshold_sweep": {},
     }
@@ -267,8 +271,11 @@ def main():
           f"beginner {s['median_max_abs_z']['beginner']:.2f} (p={s['p_max_abs_z_beginner_gt_expert']:.3f})")
     print(f"Median DTW percentile: expert {s['median_dtw_percentile']['expert']:.0f}, "
           f"beginner {s['median_dtw_percentile']['beginner']:.0f}")
-    print(f"Demo mode: Part B's top-1 stroke is in the right family on {s['demo']['top1_family_correct']:.0%} of clips; "
-          f"{s['demo']['feedback_on_wrong_family_clips']} clips would get feedback against the wrong family")
+    d, d12 = s["demo"], s["demo12"]
+    print(f"Demo mode (family confidence): {d['passed_confidence']} clips pass the check, right family on "
+          f"{d['family_correct_when_passed']:.0%} of them (12-class check: {d12['passed_confidence']}, "
+          f"{d12['family_correct_when_passed']:.0%}); {d['feedback_on_wrong_family_clips']} clips get feedback "
+          f"against the wrong family")
     print(f"Spot-check list: {OUT_SPOT}")
 
 

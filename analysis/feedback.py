@@ -112,6 +112,18 @@ STROKES = [
     "Service flat", "Service kick", "Service slice", "Smash",
 ]
 
+# Stroke families, copied from models.families.FAMILY_CLASSES (importing that
+# module needs torch). tests/test_feedback_own.py checks the two stay identical.
+FAMILY_CLASSES = {
+    "forehand": ("Forehand flat", "Forehand open stance", "Forehand slice"),
+    "backhand": ("Backhand", "Backhand slice", "Backhand with two hands"),
+    "serve": ("Service flat", "Service kick", "Service slice"),
+    "forehand_volley": ("Forehand volley",),
+    "backhand_volley": ("Backhand volley",),
+    "smash": ("Smash",),
+}
+FAMILY_OF_CLASS = {c: fam for fam, classes in FAMILY_CLASSES.items() for c in classes}
+
 # feature: (sentence if player value is HIGHER, sentence if LOWER)
 # {v} = player value, {e} = expert median (already formatted with unit)
 TEMPLATES = {
@@ -433,3 +445,34 @@ def give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None,
         "expert_distance_percentile": pct, "mirrored": bool(needs_mirror),
         "window_coverage": float(coverage), "skipped_features": skipped,
     }
+
+
+def feedback_from_prediction(stroke, fps, prediction, **kwargs):
+    """give_feedback() for a Part B prediction, with the confidence check done per FAMILY.
+
+    prediction: the dict returned by models.predict.predict(stroke, fps); only its
+    "probabilities" (12 class names -> probability) is used.
+
+    Part B's mistakes are mostly inside a family (e.g. flat vs kick serve), so the
+    model is often sure it is a serve without being sure which serve. Here the
+    family is the one with the highest summed probability (as models.families.
+    predict_family; ties: first in FAMILY_CLASSES order), the reference is the
+    most likely class inside it, and that FAMILY probability is the confidence
+    checked against MIN_CONFIDENCE. Other keyword arguments go to give_feedback().
+
+    Returns give_feedback()'s dict plus "family", "family_confidence" and
+    "class_confidence" (probability of the stroke_type used).
+    """
+    probs = prediction["probabilities"]
+    missing = set(STROKES) - set(probs)
+    if missing:
+        raise ValueError(f"prediction['probabilities'] lacks {sorted(missing)}")
+    fam_p = {fam: float(sum(probs[c] for c in cls)) for fam, cls in FAMILY_CLASSES.items()}
+    family = max(FAMILY_CLASSES, key=lambda f: fam_p[f])
+    stroke_type = max(FAMILY_CLASSES[family], key=lambda c: probs[c])
+    out = give_feedback(stroke, stroke_type, fps, confidence=fam_p[family], **kwargs)
+    if out["status"] == "uncertain_stroke":
+        out["sentence"] = (f"I'm not sure which stroke this was (best guess: {family.replace('_', ' ')}, "
+                           f"{fam_p[family]:.0%}), so no technique feedback is given.")
+    out.update(family=family, family_confidence=fam_p[family], class_confidence=float(probs[stroke_type]))
+    return out

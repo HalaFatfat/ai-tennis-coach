@@ -143,14 +143,27 @@
     "smash -> Smash": 19
   },
   "demo": {
-    "top1_family_correct": 0.5675675675675675,
+    "family_correct": 0.6126126126126126,
+    "status_counts": {
+      "uncertain_stroke": 35,
+      "no_major_difference": 27,
+      "insufficient_evidence": 25,
+      "ok": 24
+    },
+    "passed_confidence": 76,
+    "family_correct_when_passed": 0.75,
+    "feedback_on_wrong_family_clips": 7
+  },
+  "demo12": {
+    "family_correct": 0.5675675675675675,
     "status_counts": {
       "uncertain_stroke": 64,
       "insufficient_evidence": 19,
       "no_major_difference": 15,
       "ok": 13
     },
-    "feedback_on_wrong_family_clips": 4
+    "passed_confidence": 47,
+    "family_correct_when_passed": 0.7659574468085106
   },
   "threshold_sweep": {
     "0.5": {

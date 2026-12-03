@@ -1,0 +1,47 @@
+STREAMS EXPERIMENT – CNN #51 (5-fold CV by player, 47 players, seeds 42/43/44; validation folds only, test set never used)
+* = picked under results/streams/decision_rule.json, ~ = within noise; B and M are report-only
+runs checked: (is_J, commit, dirty) = [(False, 'dac4ca6', False), (True, 'a3dcbed', False)]
+
+variant   CV macro-F1      CV accuracy       ens F1 ens acc   params train min s/model best ep  fold F1
+J         0.6937 ± 0.0168  0.6975 ± 0.0151   0.7062  0.7108  224,012       3.2    12.7    41.5  [0.7008, 0.7191, 0.6752, 0.6871, 0.6863]  
+JB        0.6846 ± 0.0107  0.6875 ± 0.0072   0.7044  0.7076  244,620       4.3    17.1    44.1  [0.6822, 0.7027, 0.674, 0.6818, 0.6823]  
+JM        0.6965 ± 0.0136  0.7020 ± 0.0097   0.7161  0.7208  244,620       3.7    14.9    43.7  [0.7063, 0.7051, 0.6743, 0.704, 0.6927]  
+JBM       0.7015 ± 0.0121  0.7048 ± 0.0068   0.7171  0.7208  265,228       5.2    20.7    54.5  [0.7058, 0.7148, 0.684, 0.6949, 0.7082] *
+B         0.6786 ± 0.0217  0.6850 ± 0.0151   0.6969  0.7052  224,012       3.9    15.4    44.7  [0.6916, 0.684, 0.641, 0.6814, 0.6951]   (report only)
+M         0.7018 ± 0.0206  0.7070 ± 0.0166   0.7080  0.7143  224,012       3.3    13.3    45.0  [0.7008, 0.7239, 0.6684, 0.7106, 0.7052]   (report only)
+late_JB   0.6981 ± 0.0224  0.7050 ± 0.0193   0.7135  0.7198  448,024       7.0    14.1    43.1  [0.7118, 0.7268, 0.6703, 0.6985, 0.6829]  
+late_JBM  0.7211 ± 0.0202  0.7283 ± 0.0171   0.7318  0.7409  672,036      10.4    13.8    43.7  [0.7311, 0.7449, 0.6932, 0.7275, 0.7089] ~
+
+decision: best = late_JBM (0.7211 ± 0.0202); noise threshold 0.7009; within noise ['JBM', 'late_JBM']
+          picked JBM -> adopt JBM
+
+mean per-class F1 change vs J (mean over the 15 fold-seed models; J's own F1 in the first row)
+variant       Service flat     Service kick    Service slice   Backhand slice   Forehand slice  Backhand volley  Forehand volley
+J (F1)              0.4329           0.4978           0.4218           0.7077           0.6581           0.7275           0.6776
+JB                 -0.0230          -0.0397          +0.0310          +0.0167          -0.0101          +0.0068          -0.0024
+JM                 -0.0036          +0.0185          -0.0208          +0.0197          +0.0023          +0.0184          +0.0195
+JBM                -0.0303          +0.0184          +0.0632          +0.0245          -0.0055          +0.0045          +0.0222
+B                  -0.0325          -0.0081          +0.0409          -0.0149          -0.0412          -0.0001          -0.0173
+M                  -0.0313          +0.0325          +0.0227          +0.0366          +0.0619          +0.0062          +0.0058
+late_JB            -0.0208          -0.0014          +0.0108          +0.0192          -0.0026          +0.0294          +0.0113
+late_JBM           -0.0262          +0.0294          +0.0296          +0.0428          +0.0266          +0.0529          +0.0407
+
+per-fold macro-F1, 3-seed average (pick = JBM)
+fold         J       JBM  late_JBM         JBM-J    late_JBM-J
+   0    0.7008    0.7058    0.7311       +0.0050       +0.0304
+   1    0.7191    0.7148    0.7449       -0.0043       +0.0259
+   2    0.6752    0.6840    0.6932       +0.0088       +0.0180
+   3    0.6871    0.6949    0.7275       +0.0078       +0.0405
+   4    0.6863    0.7082    0.7089       +0.0219       +0.0225
+mean    0.6937    0.7015    0.7211       +0.0078       +0.0274
+folds beating J: JBM 4/5 (ties 0); late_JBM 5/5 (ties 0)
+
+per-fold macro-F1, 3-seed ensemble (pick = JBM)
+fold         J       JBM  late_JBM         JBM-J    late_JBM-J
+   0    0.6982    0.7226    0.7501       +0.0244       +0.0519
+   1    0.7367    0.7574    0.7618       +0.0206       +0.0251
+   2    0.6878    0.7015    0.7045       +0.0137       +0.0167
+   3    0.7226    0.7113    0.7429       -0.0113       +0.0203
+   4    0.6854    0.6925    0.6998       +0.0071       +0.0143
+mean    0.7062    0.7171    0.7318       +0.0109       +0.0257
+folds beating J: JBM 4/5 (ties 0); late_JBM 5/5 (ties 0)

@@ -1,0 +1,423 @@
+{
+  "split": "test",
+  "n_clips": 272,
+  "n_players": 8,
+  "class_names": [
+    "Backhand",
+    "Backhand slice",
+    "Backhand volley",
+    "Backhand with two hands",
+    "Forehand flat",
+    "Forehand open stance",
+    "Forehand slice",
+    "Forehand volley",
+    "Service flat",
+    "Service kick",
+    "Service slice",
+    "Smash"
+  ],
+  "metric_definition": "macro metrics over the fixed 12 labels, zero_division=0",
+  "metrics": {
+    "cnn1d_seed42": {
+      "kind": "single",
+      "family": "cnn1d",
+      "n_clips": 272,
+      "accuracy": 0.6323529411764706,
+      "macro_f1": 0.6202989275033799,
+      "macro_precision": 0.6321095637530011,
+      "macro_recall": 0.6362347596043249,
+      "macro_f1_ci_low": 0.5027817169430603,
+      "macro_f1_ci_high": 0.7076883781860585,
+      "accuracy_ci_low": 0.5375939849624061,
+      "accuracy_ci_high": 0.7148015763620872
+    },
+    "cnn1d_seed43": {
+      "kind": "single",
+      "family": "cnn1d",
+      "n_clips": 272,
+      "accuracy": 0.6102941176470589,
+      "macro_f1": 0.6115234582088598,
+      "macro_precision": 0.6409104683561205,
+      "macro_recall": 0.6151469404186797,
+      "macro_f1_ci_low": 0.5335496730877204,
+      "macro_f1_ci_high": 0.6676114602507238,
+      "accuracy_ci_low": 0.5424241570659981,
+      "accuracy_ci_high": 0.6716758413256909
+    },
+    "cnn1d_seed44": {
+      "kind": "single",
+      "family": "cnn1d",
+      "n_clips": 272,
+      "accuracy": 0.6691176470588235,
+      "macro_f1": 0.667946050301495,
+      "macro_precision": 0.6829645784902532,
+      "macro_recall": 0.6705314009661837,
+      "macro_f1_ci_low": 0.5917875353713729,
+      "macro_f1_ci_high": 0.7196071546270988,
+      "accuracy_ci_low": 0.6021733506725956,
+      "accuracy_ci_high": 0.7272727272727273
+    },
+    "cnn1d_seed45": {
+      "kind": "single",
+      "family": "cnn1d",
+      "n_clips": 272,
+      "accuracy": 0.5735294117647058,
+      "macro_f1": 0.5721444215526993,
+      "macro_precision": 0.5937043760360947,
+      "macro_recall": 0.5805756843800322,
+      "macro_f1_ci_low": 0.48159939733809903,
+      "macro_f1_ci_high": 0.6356702551864695,
+      "accuracy_ci_low": 0.48058966988938245,
+      "accuracy_ci_high": 0.652489657210402
+    },
+    "cnn1d_seed46": {
+      "kind": "single",
+      "family": "cnn1d",
+      "n_clips": 272,
+      "accuracy": 0.6801470588235294,
+      "macro_f1": 0.6825295312091858,
+      "macro_precision": 0.7101805910139243,
+      "macro_recall": 0.6821802392454566,
+      "macro_f1_ci_low": 0.6063166060931063,
+      "macro_f1_ci_high": 0.7426581071460374,
+      "accuracy_ci_low": 0.6043240284619594,
+      "accuracy_ci_high": 0.7436867439356514
+    },
+    "cnn1d_ensemble5": {
+      "kind": "ensemble",
+      "family": "cnn1d",
+      "n_clips": 272,
+      "accuracy": 0.6691176470588235,
+      "macro_f1": 0.6690809612180435,
+      "macro_precision": 0.6872760275059125,
+      "macro_recall": 0.6713063607085346,
+      "macro_f1_ci_low": 0.5887578389565148,
+      "macro_f1_ci_high": 0.7318667016163163,
+      "accuracy_ci_low": 0.5968441684284707,
+      "accuracy_ci_high": 0.733831262262917
+    },
+    "stgcn_seed42": {
+      "kind": "single",
+      "family": "stgcn",
+      "n_clips": 272,
+      "accuracy": 0.6139705882352942,
+      "macro_f1": 0.5967526097864017,
+      "macro_precision": 0.6065875262303834,
+      "macro_recall": 0.6190073613986657,
+      "macro_f1_ci_low": 0.5360614539532899,
+      "macro_f1_ci_high": 0.6522226387504397,
+      "accuracy_ci_low": 0.5631768953068592,
+      "accuracy_ci_high": 0.6691736470453701
+    },
+    "stgcn_seed43": {
+      "kind": "single",
+      "family": "stgcn",
+      "n_clips": 272,
+      "accuracy": 0.6286764705882353,
+      "macro_f1": 0.6215909819986621,
+      "macro_precision": 0.6675312437593982,
+      "macro_recall": 0.6317906027145157,
+      "macro_f1_ci_low": 0.5496787922341477,
+      "macro_f1_ci_high": 0.6622333001160109,
+      "accuracy_ci_low": 0.5861595672751859,
+      "accuracy_ci_high": 0.6679107997747114
+    },
+    "stgcn_seed44": {
+      "kind": "single",
+      "family": "stgcn",
+      "n_clips": 272,
+      "accuracy": 0.6213235294117647,
+      "macro_f1": 0.6221672121211682,
+      "macro_precision": 0.6639178822415359,
+      "macro_recall": 0.6276469404186795,
+      "macro_f1_ci_low": 0.5585708484096477,
+      "macro_f1_ci_high": 0.6758375846424952,
+      "accuracy_ci_low": 0.5667682719160819,
+      "accuracy_ci_high": 0.6739358467619337
+    },
+    "stgcn_seed45": {
+      "kind": "single",
+      "family": "stgcn",
+      "n_clips": 272,
+      "accuracy": 0.6323529411764706,
+      "macro_f1": 0.6174309008962685,
+      "macro_precision": 0.6287142081255567,
+      "macro_recall": 0.6379644007361399,
+      "macro_f1_ci_low": 0.5437340399369397,
+      "macro_f1_ci_high": 0.6622788020913624,
+      "accuracy_ci_low": 0.5898364622201493,
+      "accuracy_ci_high": 0.6666666666666666
+    },
+    "stgcn_seed46": {
+      "kind": "single",
+      "family": "stgcn",
+      "n_clips": 272,
+      "accuracy": 0.6066176470588235,
+      "macro_f1": 0.609476000462983,
+      "macro_precision": 0.6616101028601028,
+      "macro_recall": 0.6139219576719577,
+      "macro_f1_ci_low": 0.5328933589781164,
+      "macro_f1_ci_high": 0.6679515678215449,
+      "accuracy_ci_low": 0.5496089232014805,
+      "accuracy_ci_high": 0.6643398708594961
+    },
+    "stgcn_ensemble5": {
+      "kind": "ensemble",
+      "family": "stgcn",
+      "n_clips": 272,
+      "accuracy": 0.6176470588235294,
+      "macro_f1": 0.6139439185163008,
+      "macro_precision": 0.6432758643908492,
+      "macro_recall": 0.6231826547043938,
+      "macro_f1_ci_low": 0.5420364026281254,
+      "macro_f1_ci_high": 0.6674628763122943,
+      "accuracy_ci_low": 0.5708962914341976,
+      "accuracy_ci_high": 0.6642605724600309
+    },
+    "random_forest": {
+      "kind": "rf",
+      "family": "random_forest",
+      "n_clips": 272,
+      "accuracy": 0.41911764705882354,
+      "macro_f1": 0.415673435846657,
+      "macro_precision": 0.4316510101511612,
+      "macro_recall": 0.42303312629399586,
+      "macro_f1_ci_low": 0.23671250882314165,
+      "macro_f1_ci_high": 0.5624101816172496,
+      "accuracy_ci_low": 0.2555887000108968,
+      "accuracy_ci_high": 0.5652328639950487
+    }
+  },
+  "single_models_mean_std": [
+    {
+      "model": "cnn1d",
+      "n_seeds": 5,
+      "accuracy_mean": 0.6330882352941176,
+      "accuracy_std": 0.04353164739886966,
+      "macro_f1_mean": 0.6308884777551239,
+      "macro_f1_std": 0.044660017858678305,
+      "macro_precision_mean": 0.6519739155298787,
+      "macro_precision_std": 0.04544438862315194,
+      "macro_recall_mean": 0.6369338049229354,
+      "macro_recall_std": 0.041314138497614214
+    },
+    {
+      "model": "stgcn",
+      "n_seeds": 5,
+      "accuracy_mean": 0.6205882352941176,
+      "accuracy_std": 0.010527809605350259,
+      "macro_f1_mean": 0.6134835410530967,
+      "macro_f1_std": 0.010638407238257772,
+      "macro_precision_mean": 0.6456721926433954,
+      "macro_precision_std": 0.026832464824365423,
+      "macro_recall_mean": 0.6260662525879918,
+      "macro_recall_std": 0.009671408009886102
+    }
+  ],
+  "bootstrap": {
+    "settings": {
+      "unit": "player",
+      "n_players": 8,
+      "players": [
+        "p8",
+        "p11",
+        "p19",
+        "p21",
+        "p29",
+        "p41",
+        "p46",
+        "p50"
+      ],
+      "n_resamples": 1000,
+      "seed": 364,
+      "interval": "95% percentile",
+      "metrics": "macro-F1 over the fixed 12 labels (zero_division=0) and accuracy"
+    },
+    "paired_differences": {
+      "cnn1d_ensemble5 - random_forest": {
+        "macro_f1": {
+          "observed": 0.2534075253713865,
+          "low": 0.09808555513346942,
+          "high": 0.4193641471926748,
+          "bootstrap_mean": 0.25602743146714513,
+          "share_of_resamples_above_0": 1.0
+        },
+        "accuracy": {
+          "observed": 0.24999999999999994,
+          "low": 0.10108628052572663,
+          "high": 0.4113265445133165,
+          "bootstrap_mean": 0.2532006607765283,
+          "share_of_resamples_above_0": 1.0
+        }
+      },
+      "stgcn_ensemble5 - random_forest": {
+        "macro_f1": {
+          "observed": 0.1982704826696438,
+          "low": 0.025994855434373094,
+          "high": 0.3845986222494347,
+          "bootstrap_mean": 0.1977101686364596,
+          "share_of_resamples_above_0": 0.99
+        },
+        "accuracy": {
+          "observed": 0.1985294117647059,
+          "low": 0.05145655080213897,
+          "high": 0.35991024374176545,
+          "bootstrap_mean": 0.20071479523461727,
+          "share_of_resamples_above_0": 0.997
+        }
+      },
+      "cnn1d_ensemble5 - stgcn_ensemble5": {
+        "macro_f1": {
+          "observed": 0.05513704270174269,
+          "low": -0.009567013062721877,
+          "high": 0.11865306856580564,
+          "bootstrap_mean": 0.058317262830685494,
+          "share_of_resamples_above_0": 0.957
+        },
+        "accuracy": {
+          "observed": 0.051470588235294046,
+          "low": -0.003876726017441867,
+          "high": 0.1071428571428572,
+          "bootstrap_mean": 0.05248586554191101,
+          "share_of_resamples_above_0": 0.954
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "cnn1d_seed42": {
+      "seed": 42,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "cnn1d_seed43": {
+      "seed": 43,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "cnn1d_seed44": {
+      "seed": 44,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "cnn1d_seed45": {
+      "seed": 45,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "cnn1d_seed46": {
+      "seed": 46,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "stgcn_seed42": {
+      "seed": 42,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "stgcn_seed43": {
+      "seed": 43,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "stgcn_seed44": {
+      "seed": 44,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "stgcn_seed45": {
+      "seed": 45,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    },
+    "stgcn_seed46": {
+      "seed": 46,
+      "git_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "git_dirty": false
+    }
+  },
+  "date": "2026-11-12 06:05:46",
+  "code_commit": "380118c73e1088b1b43ede53a1b799d8b3f0f41c",
+  "selection": {
+    "date": "2026-11-12 05:25:42",
+    "code_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+    "written": "before any test evaluation (no test clip has been scored by any B5 model)",
+    "selected_classifier": "cnn1d",
+    "selection_rule": "stage 3 cross-validation macro-F1 (5-fold by player, 47 train+val players)",
+    "selection_evidence": {
+      "single_model_cv_macro_f1": {
+        "cnn1d": 0.6937,
+        "stgcn": 0.6804
+      },
+      "three_seed_ensemble_cv_macro_f1": {
+        "cnn1d": 0.7062,
+        "stgcn": 0.6914
+      }
+    },
+    "final_configs": {
+      "cnn1d": {
+        "config_id": 51,
+        "fixed_epochs": 38,
+        "source": "results/b4/final_configs.json"
+      },
+      "stgcn": {
+        "config_id": 42,
+        "fixed_epochs": 77,
+        "source": "results/b4/final_configs.json"
+      }
+    },
+    "headline_result": {
+      "cnn1d": "5-seed ensemble (cnn1d_ensemble5)",
+      "stgcn": "5-seed ensemble (stgcn_ensemble5)",
+      "ensemble": "average of the members' softmax probabilities, argmax"
+    },
+    "always_reported_alongside": "the 5 individual models per deep model (seeds 42-46), as mean \u00b1 sample std",
+    "independence": "Neither the selected classifier nor the headline choice depends on which scores better on test.",
+    "ensemble_size_note": "B4 validated 3-seed ensembles; 5 seeds is a predeclared extension.",
+    "training": "each final config retrained on all 47 train+val players (1,631 clips), seeds 42, 43, 44, 45, 46, for its fixed epoch count; no validation set",
+    "test_evaluation": {
+      "runs": "exactly once, one pass: RF checkpoint, 5 CNN, 5 ST-GCN, CNN 5-seed ensemble, ST-GCN 5-seed ensemble on the 272 test clips of the 8 test players",
+      "metrics": "accuracy, macro-F1, macro precision, macro recall (fixed 12 labels, zero_division=0), per-class P/R/F1, confusion matrices",
+      "bootstrap": {
+        "unit": "player",
+        "n_players": 8,
+        "n_resamples": 1000,
+        "seed": 364,
+        "interval": "95% percentile",
+        "paired_differences": [
+          "cnn1d_ensemble5 - random_forest",
+          "stgcn_ensemble5 - random_forest",
+          "cnn1d_ensemble5 - stgcn_ensemble5"
+        ],
+        "note": "with only 8 players these intervals are wide and approximate"
+      },
+      "breakdowns_descriptive_only": {
+        "per_player": true,
+        "opposite_handed": [
+          "p8",
+          "p19",
+          "p46"
+        ],
+        "skill": "beginners vs experts (data/metadata.csv)"
+      },
+      "rf_consistency": "test accuracy 0.4191 and macro-F1 0.4157 (4 decimals) and confusion matrix identical to results/rf_confusion_matrix.csv; otherwise stop"
+    },
+    "no_changes_after_test": "Nothing is retrained, retuned or re-selected after seeing test results."
+  },
+  "prechecks": [
+    "selection.json present, committed in 380118c and unchanged; selected classifier: cnn1d",
+    "test players = the 8 in data/splits.json: ['p8', 'p11', 'p19', 'p21', 'p29', 'p41', 'p46', 'p50']",
+    "RF checkpoint: 59 feature columns match data/features.csv; classes_ order == CLASS_NAMES (12 classes)",
+    "10 checkpoints present; all record b23add3 dirty=False, their seed, the fixed epoch count and the 47 train+val players (no test player)"
+  ],
+  "rf_consistency": "RF consistency: accuracy 0.4191 (expected 0.4191), macro-F1 0.4157 (expected 0.4157), confusion matrix identical to results/rf_confusion_matrix.csv -> OK",
+  "opposite_handed_test_players": [
+    "p8",
+    "p19",
+    "p46"
+  ],
+  "headline": {
+    "cnn1d": "cnn1d_ensemble5",
+    "stgcn": "stgcn_ensemble5"
+  }
+}

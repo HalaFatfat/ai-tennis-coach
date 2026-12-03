@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-02",
+  "written": "before any B6 model run: no generalization clip has been scored by any model",
+  "test_policy": "One-time test set. Each model is run once. Nothing is retrained, tuned, re-selected or changed after seeing results.",
+  "data": {
+    "clips": "$TENNIS_DATA_ROOT/own_videos/cleaned/*.npz, rows of own_videos/labels.csv with accepted=true (111 clips, 56 participants, fps 18)",
+    "labels": "6 families: forehand, backhand, serve, forehand_volley, backhand_volley, smash",
+    "short_clips": "clips under 2 s are expected; predict() warnings are counted and reported, not a reason to stop"
+  },
+  "models": {
+    "primary": {
+      "cnn": "halas-task predict(model='cnn'): 5-seed 1D-CNN ensemble, runs/b5 (B5 pick)",
+      "stgcn": "halas-task predict(model='stgcn'): 5-seed ST-GCN ensemble, runs/b5",
+      "rf": "halas-task predict(model='rf'): Random Forest baseline",
+      "streams": "hala-trial (worktree at 4c5a953) predict(model='streams'): frozen final model, runs/final/manifest.json, 6 checkpoints"
+    },
+    "secondary": {
+      "streams_cnn_half": "CNN JBM half of streams (3 seeds averaged), via get_model('streams') + _streams_probs, predict.py unchanged",
+      "streams_stgcn_half": "ST-GCN JM half of streams (3 seeds averaged), same way"
+    }
+  },
+  "family_mapping": {
+    "forehand": ["Forehand flat", "Forehand open stance", "Forehand slice"],
+    "backhand": ["Backhand", "Backhand slice", "Backhand with two hands"],
+    "serve": ["Service flat", "Service kick", "Service slice"],
+    "forehand_volley": ["Forehand volley"],
+    "backhand_volley": ["Backhand volley"],
+    "smash": ["Smash"]
+  },
+  "family_prediction": "rule A: family probability = sum of its classes' probabilities; predicted family = highest summed probability (ties: first in the family order above). The family of the top 12-class prediction (rule B) is kept as family_of_pred_class for information only.",
+  "metrics": "family accuracy, family macro-F1 over all 6 families (zero_division=0), per-family recall, 6x6 confusion matrix; for every model, on all clips and on beginners and experts separately",
+  "primary_comparison": {
+    "metric": "family macro-F1 on the 111 clips",
+    "model_a": "streams",
+    "model_b": "cnn",
+    "difference": "streams minus cnn"
+  },
+  "bootstrap": {
+    "unit": "participant",
+    "resampling": "all 56 participants with replacement (not stratified by level), all clips of each drawn participant, paired: every model scored on the same resample",
+    "n_resamples": 2000,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(0)",
+    "interval": "95% percentile (2.5, 97.5)"
+  },
+  "decision": {
+    "streams is better": "95% CI of (streams minus cnn) entirely above 0",
+    "no clear difference": "95% CI includes 0",
+    "CNN is better": "95% CI entirely below 0"
+  },
+  "runs": {
+    "cnn": "run twice in total: once with halas-task code -> results/b6/predictions/raw/cnn.csv (the official run), once with hala-trial code -> results/b6/sanity/hala-trial/cnn.csv (sanity check only, no metrics); the two must be exactly equal",
+    "others": "stgcn, rf, streams, streams_cnn_half, streams_stgcn_half: run once each"
+  },
+  "references": {
+    "thetis_test": "cnn and stgcn (and rf): family accuracy and macro-F1 from the saved B5 test predictions results/b5/predictions.npz, same rule A; nothing re-run on THETIS",
+    "cv_fold_models": "cnn (c51 J), stgcn (c42 J), streams (CNN JBM + ST-GCN JM 50/50): per fold, average the probabilities of the 3 seeds (42-44; for streams all 6 models), family scores, mean over 5 folds; per-seed averages and pooled scores reported alongside. Streams has no THETIS test score; its reference is CV, fold models, labelled as such."
+  },
+  "secondary_results": "streams_cnn_half and streams_stgcn_half, and all per-level breakdowns, are descriptive only and do not enter the decision"
+}

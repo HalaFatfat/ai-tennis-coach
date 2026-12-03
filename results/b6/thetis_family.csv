@@ -1,0 +1,4 @@
+model,source,n,family_accuracy,family_macro_f1,macro_f1_12class
+cnn,"THETIS test, B5 cnn1d_ensemble5 (saved predictions)",272,0.8161764705882353,0.7774032209408519,0.6690809612180435
+stgcn,"THETIS test, B5 stgcn_ensemble5 (saved predictions)",272,0.8161764705882353,0.7913662306662798,0.6139439185163008
+rf,"THETIS test, B5 random_forest (saved predictions)",272,0.5882352941176471,0.5150585836378405,0.415673435846657

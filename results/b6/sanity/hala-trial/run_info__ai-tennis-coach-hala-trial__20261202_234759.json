@@ -1,0 +1,24 @@
+{
+  "date": "20261202_234759",
+  "code_root": "/Users/halafatfat/Desktop/ML/Project/ai-tennis-coach-hala-trial",
+  "code_commit": "4c5a9535fbd20c1549c6029a7a6951323e44700a",
+  "untracked_files_in_code_root": [],
+  "data_root": "/Users/halafatfat/Desktop/ML/Project/AI-Tennis-Coach-Data",
+  "n_clips": 111,
+  "models": {
+    "cnn": {
+      "output": "/Users/halafatfat/Desktop/ML/Project/ai-tennis-coach/results/b6/sanity/hala-trial/cnn.csv",
+      "members": [
+        "cnn1d_seed42",
+        "cnn1d_seed43",
+        "cnn1d_seed44",
+        "cnn1d_seed45",
+        "cnn1d_seed46"
+      ],
+      "model_commit": "b23add331156338065bb0652e54f4d9d8cf4f8de",
+      "n_predicted": 111,
+      "n_short_or_out_of_range_warnings": 66,
+      "n_mirrored": 78
+    }
+  }
+}

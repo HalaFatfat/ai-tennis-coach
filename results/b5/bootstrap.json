@@ -1,0 +1,229 @@
+{
+  "settings": {
+    "unit": "player",
+    "n_players": 8,
+    "players": [
+      "p8",
+      "p11",
+      "p19",
+      "p21",
+      "p29",
+      "p41",
+      "p46",
+      "p50"
+    ],
+    "n_resamples": 1000,
+    "seed": 364,
+    "interval": "95% percentile",
+    "metrics": "macro-F1 over the fixed 12 labels (zero_division=0) and accuracy"
+  },
+  "per_model": {
+    "cnn1d_seed42": {
+      "macro_f1": {
+        "low": 0.5027817169430603,
+        "high": 0.7076883781860585,
+        "bootstrap_mean": 0.619420660292652
+      },
+      "accuracy": {
+        "low": 0.5375939849624061,
+        "high": 0.7148015763620872,
+        "bootstrap_mean": 0.6355029095989184
+      }
+    },
+    "cnn1d_seed43": {
+      "macro_f1": {
+        "low": 0.5335496730877204,
+        "high": 0.6676114602507238,
+        "bootstrap_mean": 0.6094579724702953
+      },
+      "accuracy": {
+        "low": 0.5424241570659981,
+        "high": 0.6716758413256909,
+        "bootstrap_mean": 0.6126079686908117
+      }
+    },
+    "cnn1d_seed44": {
+      "macro_f1": {
+        "low": 0.5917875353713729,
+        "high": 0.7196071546270988,
+        "bootstrap_mean": 0.6642933347862289
+      },
+      "accuracy": {
+        "low": 0.6021733506725956,
+        "high": 0.7272727272727273,
+        "bootstrap_mean": 0.6711747237820923
+      }
+    },
+    "cnn1d_seed45": {
+      "macro_f1": {
+        "low": 0.48159939733809903,
+        "high": 0.6356702551864695,
+        "bootstrap_mean": 0.5685010026508043
+      },
+      "accuracy": {
+        "low": 0.48058966988938245,
+        "high": 0.652489657210402,
+        "bootstrap_mean": 0.5755737028644395
+      }
+    },
+    "cnn1d_seed46": {
+      "macro_f1": {
+        "low": 0.6063166060931063,
+        "high": 0.7426581071460374,
+        "bootstrap_mean": 0.6803624263145633
+      },
+      "accuracy": {
+        "low": 0.6043240284619594,
+        "high": 0.7436867439356514,
+        "bootstrap_mean": 0.6829176172149368
+      }
+    },
+    "cnn1d_ensemble5": {
+      "macro_f1": {
+        "low": 0.5887578389565148,
+        "high": 0.7318667016163163,
+        "bootstrap_mean": 0.6662839514865465
+      },
+      "accuracy": {
+        "low": 0.5968441684284707,
+        "high": 0.733831262262917,
+        "bootstrap_mean": 0.6703555426537601
+      }
+    },
+    "stgcn_seed42": {
+      "macro_f1": {
+        "low": 0.5360614539532899,
+        "high": 0.6522226387504397,
+        "bootstrap_mean": 0.5927585338718607
+      },
+      "accuracy": {
+        "low": 0.5631768953068592,
+        "high": 0.6691736470453701,
+        "bootstrap_mean": 0.6143717558325743
+      }
+    },
+    "stgcn_seed43": {
+      "macro_f1": {
+        "low": 0.5496787922341477,
+        "high": 0.6622333001160109,
+        "bootstrap_mean": 0.6176223019906547
+      },
+      "accuracy": {
+        "low": 0.5861595672751859,
+        "high": 0.6679107997747114,
+        "bootstrap_mean": 0.629912582996833
+      }
+    },
+    "stgcn_seed44": {
+      "macro_f1": {
+        "low": 0.5585708484096477,
+        "high": 0.6758375846424952,
+        "bootstrap_mean": 0.6175855107577969
+      },
+      "accuracy": {
+        "low": 0.5667682719160819,
+        "high": 0.6739358467619337,
+        "bootstrap_mean": 0.6223613188402053
+      }
+    },
+    "stgcn_seed45": {
+      "macro_f1": {
+        "low": 0.5437340399369397,
+        "high": 0.6622788020913624,
+        "bootstrap_mean": 0.6135077989698204
+      },
+      "accuracy": {
+        "low": 0.5898364622201493,
+        "high": 0.6666666666666666,
+        "bootstrap_mean": 0.6330377010312889
+      }
+    },
+    "stgcn_seed46": {
+      "macro_f1": {
+        "low": 0.5328933589781164,
+        "high": 0.6679515678215449,
+        "bootstrap_mean": 0.6045679656916013
+      },
+      "accuracy": {
+        "low": 0.5496089232014805,
+        "high": 0.6643398708594961,
+        "bootstrap_mean": 0.6073629155111662
+      }
+    },
+    "stgcn_ensemble5": {
+      "macro_f1": {
+        "low": 0.5420364026281254,
+        "high": 0.6674628763122943,
+        "bootstrap_mean": 0.6079666886558609
+      },
+      "accuracy": {
+        "low": 0.5708962914341976,
+        "high": 0.6642605724600309,
+        "bootstrap_mean": 0.6178696771118491
+      }
+    },
+    "random_forest": {
+      "macro_f1": {
+        "low": 0.23671250882314165,
+        "high": 0.5624101816172496,
+        "bootstrap_mean": 0.41025652001940144
+      },
+      "accuracy": {
+        "low": 0.2555887000108968,
+        "high": 0.5652328639950487,
+        "bootstrap_mean": 0.4171548818772317
+      }
+    }
+  },
+  "paired_differences": {
+    "cnn1d_ensemble5 - random_forest": {
+      "macro_f1": {
+        "observed": 0.2534075253713865,
+        "low": 0.09808555513346942,
+        "high": 0.4193641471926748,
+        "bootstrap_mean": 0.25602743146714513,
+        "share_of_resamples_above_0": 1.0
+      },
+      "accuracy": {
+        "observed": 0.24999999999999994,
+        "low": 0.10108628052572663,
+        "high": 0.4113265445133165,
+        "bootstrap_mean": 0.2532006607765283,
+        "share_of_resamples_above_0": 1.0
+      }
+    },
+    "stgcn_ensemble5 - random_forest": {
+      "macro_f1": {
+        "observed": 0.1982704826696438,
+        "low": 0.025994855434373094,
+        "high": 0.3845986222494347,
+        "bootstrap_mean": 0.1977101686364596,
+        "share_of_resamples_above_0": 0.99
+      },
+      "accuracy": {
+        "observed": 0.1985294117647059,
+        "low": 0.05145655080213897,
+        "high": 0.35991024374176545,
+        "bootstrap_mean": 0.20071479523461727,
+        "share_of_resamples_above_0": 0.997
+      }
+    },
+    "cnn1d_ensemble5 - stgcn_ensemble5": {
+      "macro_f1": {
+        "observed": 0.05513704270174269,
+        "low": -0.009567013062721877,
+        "high": 0.11865306856580564,
+        "bootstrap_mean": 0.058317262830685494,
+        "share_of_resamples_above_0": 0.957
+      },
+      "accuracy": {
+        "observed": 0.051470588235294046,
+        "low": -0.003876726017441867,
+        "high": 0.1071428571428572,
+        "bootstrap_mean": 0.05248586554191101,
+        "share_of_resamples_above_0": 0.954
+      }
+    }
+  },
+  "note": "Only 8 players: these intervals are wide and approximate."
+}

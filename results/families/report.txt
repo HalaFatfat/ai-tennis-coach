@@ -1,0 +1,102 @@
+STROKE-FAMILY ANALYSIS (saved predictions only; no model run; no new test evaluation)
+
+family mapping (exact class_names):
+   0 'Backhand'                   -> backhand
+   1 'Backhand slice'             -> backhand
+   2 'Backhand volley'            -> volley
+   3 'Backhand with two hands'    -> backhand
+   4 'Forehand flat'              -> forehand
+   5 'Forehand open stance'       -> forehand
+   6 'Forehand slice'             -> forehand
+   7 'Forehand volley'            -> volley
+   8 'Service flat'               -> serve
+   9 'Service kick'               -> serve
+  10 'Service slice'              -> serve
+  11 'Smash'                      -> smash
+
+====================================================================================================
+CV CNN J (3-seed ensemble per fold, pooled)
+====================================================================================================
+check: per-fold 3-seed ensemble scores recomputed vs the earlier fold-level results
+  fold 0: F1 0.698189 (earlier 0.698189)  acc 0.694767 (earlier 0.694767)  exact match
+  fold 1: F1 0.736730 (earlier 0.736730)  acc 0.739377 (earlier 0.739377)  exact match
+  fold 2: F1 0.687791 (earlier 0.687791)  acc 0.701987 (earlier 0.701987)  exact match
+  fold 3: F1 0.722632 (earlier 0.722632)  acc 0.731013 (earlier 0.731013)  exact match
+  fold 4: F1 0.685435 (earlier 0.685435)  acc 0.686709 (earlier 0.686709)  exact match
+POOLED over 1631 out-of-fold clips (not expected to equal the fold-averaged numbers): 12-class accuracy 0.7112, macro-F1 0.7081
+family accuracy: 0.8492
+family confusion (rows = true, columns = predicted):
+              forehand  backhand     serve    volley     smash   total
+  forehand         367        12         1        40         0     420
+  backhand          16       343         1        37         0     397
+  serve              0         4       357         0        39     400
+  volley            37        24         0       214         0     275
+  smash              3         1        31         0       104     139
+errors: 471 of 1631; within the correct family 225 (47.8%), across families 246 (52.2%)
+10 most frequent confusions (true -> predicted):
+   1.  39  Service slice -> Service flat  [within]
+   2.  37  Service flat -> Service slice  [within]
+   3.  35  Forehand slice -> Forehand volley  [across]
+   4.  34  Backhand slice -> Backhand volley  [across]
+   5.  31  Service kick -> Service flat  [within]
+   6.  28  Forehand volley -> Forehand slice  [across]
+   7.  28  Service slice -> Service kick  [within]
+   8.  26  Service flat -> Service kick  [within]
+   9.  21  Service kick -> Service slice  [within]
+  10.  18  Backhand volley -> Backhand slice  [across]
+
+====================================================================================================
+CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)
+====================================================================================================
+check: per-fold 3-seed ensemble scores recomputed vs the earlier fold-level results
+  fold 0: F1 0.740690 (earlier 0.740690)  acc 0.738372 (earlier 0.738372)  exact match
+  fold 1: F1 0.789321 (earlier 0.789321)  acc 0.790368 (earlier 0.790368)  exact match
+  fold 2: F1 0.721365 (earlier 0.721365)  acc 0.731788 (earlier 0.731788)  exact match
+  fold 3: F1 0.735154 (earlier 0.735154)  acc 0.743671 (earlier 0.743671)  exact match
+  fold 4: F1 0.720926 (earlier 0.720926)  acc 0.721519 (earlier 0.721519)  exact match
+POOLED over 1631 out-of-fold clips (not expected to equal the fold-averaged numbers): 12-class accuracy 0.7462, macro-F1 0.7435
+family accuracy: 0.8633
+family confusion (rows = true, columns = predicted):
+              forehand  backhand     serve    volley     smash   total
+  forehand         377        13         0        30         0     420
+  backhand          20       338         0        39         0     397
+  serve              0         0       363         3        34     400
+  volley            35        19         0       219         2     275
+  smash              1         2        25         0       111     139
+errors: 414 of 1631; within the correct family 191 (46.1%), across families 223 (53.9%)
+10 most frequent confusions (true -> predicted):
+   1.  35  Backhand slice -> Backhand volley  [across]
+   2.  32  Service slice -> Service flat  [within]
+   3.  29  Forehand slice -> Forehand volley  [across]
+   4.  28  Service flat -> Service kick  [within]
+   5.  28  Service flat -> Service slice  [within]
+   6.  26  Forehand volley -> Forehand slice  [across]
+   7.  26  Service kick -> Service flat  [within]
+   8.  23  Service kick -> Service slice  [within]
+   9.  20  Service slice -> Service kick  [within]
+  10.  16  Service flat -> Smash  [across]
+
+====================================================================================================
+THETIS test, B5 model (cnn1d_ensemble5, saved predictions)
+====================================================================================================
+file: results/b5/predictions.npz (key cnn1d_ensemble5); recomputed accuracy 0.669118, macro-F1 0.669081; results/b5/metrics.csv: 0.669118, 0.669081 -> match
+family accuracy: 0.8199
+family confusion (rows = true, columns = predicted):
+              forehand  backhand     serve    volley     smash   total
+  forehand          57         3         4         7         0      71
+  backhand           3        48         0        10         0      61
+  serve              0         0        66         0         5      71
+  volley             2         7         0        36         0      45
+  smash              0         1         7         0        16      24
+errors: 90 of 272; within the correct family 41 (45.6%), across families 49 (54.4%)
+10 most frequent confusions (true -> predicted):
+   1.  12  Service slice -> Service flat  [within]
+   2.  10  Backhand slice -> Backhand volley  [across]
+   3.   7  Forehand slice -> Forehand volley  [across]
+   4.   5  Forehand open stance -> Forehand flat  [within]
+   5.   5  Service flat -> Service slice  [within]
+   6.   5  Service kick -> Service slice  [within]
+   7.   4  Backhand volley -> Backhand  [across]
+   8.   4  Forehand slice -> Forehand flat  [within]
+   9.   3  Backhand volley -> Backhand slice  [across]
+  10.   3  Backhand with two hands -> Forehand open stance  [across]

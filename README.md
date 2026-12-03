@@ -56,9 +56,11 @@ Technique Feedback + Visualization
 | `demo/`          | Final integrated pipeline                    |
 | `tests/`         | Module tests                                 |
 | `examples/`      | Examples of shared functions                 |
-| `notebooks/`     | Colab notebooks and experiments              |
+| `evaluation/`    | B6 generalization scripts                    |
+| `scripts/`       | Part B experiment and final-model scripts    |
+| `references/`    | Expert reference trajectories (C3)           |
+| `runs/`          | Model checkpoints (from Drive; not in git)   |
 | `results/`       | Figures and evaluation results               |
-| `report/`        | Project report and presentation              |
 
 ## Getting Started
 
@@ -208,8 +210,11 @@ python -m examples.example_feedback
 - `image_size`: leave it out for strokes from Part A's pipeline — A8 converts new videos to THETIS
   proportions (see the Part B report), so 640×480 is then correct. Pass `(width, height)` only for landmarks
   that skipped that conversion. A reminder warning is raised when it is omitted and fps > 24.
-- `confidence`: pass `predict(...)["probability"]` from Part B (`models/predict.py`); below 0.5 no
-  technique feedback is given.
+- `confidence`: classifier probability; below 0.5 no technique feedback is given.
+- **For the demo, call `analysis.feedback.feedback_from_prediction(stroke, fps, predict(stroke, fps))`.** It checks
+  Part B's confidence per stroke *family* (B's errors stay mostly inside a family, e.g. flat vs kick serve) and uses
+  the most likely stroke of that family as the reference. On our 111 own clips, 76 pass the check instead of 47 with
+  the 12-class probability, with the same share of correct families (75% vs 77%).
 - `needs_mirror`: decide once per player with `analysis.common.detect_racket_side_multi(...)`.
 - Returns `status`, `sentence`, `feedback` (flagged differences), `frame`, `reference_frame`,
   `player_pose` / `reference_pose` (23, 3) for the overlay, `dtw_distance`, `expert_distance_percentile`,

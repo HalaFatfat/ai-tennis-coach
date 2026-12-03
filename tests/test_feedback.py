@@ -208,3 +208,29 @@ def test_short_clip_rule_can_be_switched_off(stroke):
     short = _cut_around_peak(seq, fps, 1.0)
     out = give_feedback(short, "Service flat", fps, min_window_coverage=0.0)
     assert out["skipped_features"] == []
+
+
+def _prediction(**p):
+    probs = {s: 0.0 for s in STROKES}
+    probs.update(p)
+    return {"probabilities": probs}
+
+
+def test_feedback_from_prediction_uses_family_confidence(stroke):
+    from analysis.feedback import feedback_from_prediction
+    seq, fps = stroke
+    # no single serve class reaches 50%, but the serve family does (0.6)
+    pred = _prediction(**{"Service flat": 0.35, "Service kick": 0.25, "Smash": 0.4})
+    out = feedback_from_prediction(seq, fps, pred)
+    assert out["family"] == "serve" and out["stroke_type"] == "Service flat"
+    assert out["family_confidence"] == pytest.approx(0.6)
+    assert out["status"] != "uncertain_stroke"
+
+
+def test_feedback_from_prediction_uncertain_family(stroke):
+    from analysis.feedback import feedback_from_prediction
+    seq, fps = stroke
+    pred = _prediction(**{"Service flat": 0.4, "Smash": 0.35, "Backhand": 0.25})
+    out = feedback_from_prediction(seq, fps, pred)
+    assert out["status"] == "uncertain_stroke"
+    assert "best guess: serve" in out["sentence"]

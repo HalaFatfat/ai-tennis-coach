@@ -1,0 +1,12 @@
+{
+  "best": "late_JBM",
+  "threshold": 0.6836088891130869,
+  "within_noise": [
+    "JM",
+    "JBM",
+    "late_JBM"
+  ],
+  "picked": "JM",
+  "adopted": "JM",
+  "result": "adopt JM"
+}

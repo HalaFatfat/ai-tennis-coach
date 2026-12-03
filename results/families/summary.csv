@@ -1,0 +1,4 @@
+set,n_clips,accuracy_12,macro_f1_12,family_accuracy,n_errors,errors_within_family,errors_across_families,share_within
+"CV CNN J (3-seed ensemble per fold, pooled)",1631,0.7112201103617413,0.7081345944193216,0.8491722869405273,471,225,246,0.47770700636942676
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",1631,0.7461679950950337,0.7435412577783812,0.8632740649908032,414,191,223,0.4613526570048309
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",272,0.6691176470588235,0.6690809612180435,0.8198529411764706,90,41,49,0.45555555555555555

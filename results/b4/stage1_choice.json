@@ -1,0 +1,18 @@
+{
+  "cnn1d": {
+    "use_z": false,
+    "handedness": "per_clip",
+    "mirror_aug_p": 0.0,
+    "geometric_aug": false,
+    "mean_f1": 0.7243206620903772,
+    "std_f1": 0.014737257748680803
+  },
+  "stgcn": {
+    "use_z": true,
+    "handedness": "per_clip",
+    "mirror_aug_p": 0.0,
+    "geometric_aug": true,
+    "mean_f1": 0.7377976283395918,
+    "std_f1": 0.014992050476275774
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "written": "2026-11-12, before any ensemble score was computed",
+  "data": "saved validation softmax outputs of the 5-fold CV runs only (B4 stage 3 J runs and runs/streams/ runs); no training, THETIS test set never used",
+  "primary_ensemble": {
+    "name": "ens_CNN-JBM_STGCN-JM",
+    "members": [
+      {"model": "cnn1d", "config_id": 51, "variant": "JBM", "weight": 0.5},
+      {"model": "stgcn", "config_id": 42, "variant": "JM", "weight": 0.5}
+    ]
+  },
+  "reference_ensemble": {
+    "name": "ens_CNN-J_STGCN-J",
+    "members": [
+      {"model": "cnn1d", "config_id": 51, "variant": "J", "weight": 0.5},
+      {"model": "stgcn", "config_id": 42, "variant": "J", "weight": 0.5}
+    ],
+    "report_only": true,
+    "never_adopted": true
+  },
+  "combination": "per fold, clips matched by video path (never row order); same clip set and same 12-class order asserted for both models; seeds paired 42-42, 43-43, 44-44; each pair's probabilities averaged with equal weights",
+  "scores": {
+    "main": "mean over 5 folds of the 3-seed average macro-F1 (12 fixed labels, zero_division=0); sample std (ddof=1) over the 5 folds; accuracy likewise",
+    "three_seed_ensemble": "per fold, average of all 6 models' probabilities (3 seeds x 2 models), then macro-F1 and accuracy; mean over folds"
+  },
+  "adoption_rule": "Adopt the primary ensemble only if its CV macro-F1 (main score) > CNN JBM's CV macro-F1 + std(ddof=1) of CNN JBM's 5 fold scores. Otherwise CNN JBM stays.",
+  "baseline": {"model": "cnn1d", "config_id": 51, "variant": "JBM"},
+  "no_other_combinations_or_weights": true
+}

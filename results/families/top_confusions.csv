@@ -1,0 +1,31 @@
+set,rank,count,true,predicted,family
+"CV CNN J (3-seed ensemble per fold, pooled)",1,39,Service slice,Service flat,within
+"CV CNN J (3-seed ensemble per fold, pooled)",2,37,Service flat,Service slice,within
+"CV CNN J (3-seed ensemble per fold, pooled)",3,35,Forehand slice,Forehand volley,across
+"CV CNN J (3-seed ensemble per fold, pooled)",4,34,Backhand slice,Backhand volley,across
+"CV CNN J (3-seed ensemble per fold, pooled)",5,31,Service kick,Service flat,within
+"CV CNN J (3-seed ensemble per fold, pooled)",6,28,Forehand volley,Forehand slice,across
+"CV CNN J (3-seed ensemble per fold, pooled)",7,28,Service slice,Service kick,within
+"CV CNN J (3-seed ensemble per fold, pooled)",8,26,Service flat,Service kick,within
+"CV CNN J (3-seed ensemble per fold, pooled)",9,21,Service kick,Service slice,within
+"CV CNN J (3-seed ensemble per fold, pooled)",10,18,Backhand volley,Backhand slice,across
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",1,35,Backhand slice,Backhand volley,across
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",2,32,Service slice,Service flat,within
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",3,29,Forehand slice,Forehand volley,across
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",4,28,Service flat,Service kick,within
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",5,28,Service flat,Service slice,within
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",6,26,Forehand volley,Forehand slice,across
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",7,26,Service kick,Service flat,within
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",8,23,Service kick,Service slice,within
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",9,20,Service slice,Service kick,within
+"CV primary ensemble CNN JBM + ST-GCN JM (6-model average per fold, pooled)",10,16,Service flat,Smash,across
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",1,12,Service slice,Service flat,within
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",2,10,Backhand slice,Backhand volley,across
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",3,7,Forehand slice,Forehand volley,across
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",4,5,Forehand open stance,Forehand flat,within
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",5,5,Service flat,Service slice,within
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",6,5,Service kick,Service slice,within
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",7,4,Backhand volley,Backhand,across
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",8,4,Forehand slice,Forehand flat,within
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",9,3,Backhand volley,Backhand slice,across
+"THETIS test, B5 model (cnn1d_ensemble5, saved predictions)",10,3,Backhand with two hands,Forehand open stance,across

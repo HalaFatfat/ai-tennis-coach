@@ -1,0 +1,60 @@
+B6 GENERALIZATION (111 clips, 56 participants; family level, rule A)
+
+rule: results/b6/comparison_rule.json
+
+primary comparison: family macro-F1, streams minus cnn, paired participant bootstrap
+  observed +0.1034, 95% CI [+0.0457, +0.1565] (2000 resamples, seed 0, 0 resamples missing a family)
+  verdict: streams is better
+
+summary (gen = this set; THETIS = saved B5 test predictions; CV = fold models, 3-seed ensemble per fold, mean over 5 folds; streams has no THETIS test score)
+             model      kind  gen_all_accuracy  gen_all_macro_f1  gen_beginner_accuracy  gen_beginner_macro_f1  gen_expert_accuracy  gen_expert_macro_f1  thetis_test_family_accuracy  thetis_test_family_macro_f1  cv_fold_models_family_macro_f1  cv_fold_models_family_accuracy
+               cnn   primary            0.5045            0.4947                 0.5789                 0.5764               0.4259               0.4016                       0.8162                       0.7774                          0.8113                          0.8502
+             stgcn   primary            0.4685            0.4631                 0.4561                 0.4512               0.4815               0.4861                       0.8162                       0.7914                          0.7942                          0.8367
+                rf   primary            0.3874            0.3354                 0.3860                 0.3384               0.3889               0.3409                       0.5882                       0.5151                             NaN                             NaN
+           streams   primary            0.6126            0.5982                 0.6667                 0.6612               0.5556               0.5056                          NaN                          NaN                          0.8181                          0.8551
+  streams_cnn_half secondary            0.6036            0.5969                 0.5965                 0.5973               0.6111               0.5674                          NaN                          NaN                             NaN                             NaN
+streams_stgcn_half secondary            0.4505            0.4349                 0.5088                 0.5064               0.3889               0.3575                          NaN                          NaN                             NaN                             NaN
+
+per-family recall
+             model   subset  recall_forehand  recall_backhand  recall_serve  recall_forehand_volley  recall_backhand_volley  recall_smash
+               cnn      all            0.647            0.706         0.778                   0.263                   0.333         0.368
+               cnn beginner            0.750            0.667         0.700                   0.444                   0.364         0.600
+               cnn   expert            0.556            0.750         0.875                   0.100                   0.300         0.111
+             stgcn      all            0.706            0.529         0.500                   0.263                   0.476         0.368
+             stgcn beginner            0.625            0.556         0.500                   0.222                   0.636         0.200
+             stgcn   expert            0.778            0.500         0.500                   0.300                   0.300         0.556
+                rf      all            0.706            0.353         1.000                   0.000                   0.095         0.263
+                rf beginner            0.750            0.222         1.000                   0.000                   0.091         0.300
+                rf   expert            0.667            0.500         1.000                   0.000                   0.100         0.222
+           streams      all            0.882            0.706         0.944                   0.368                   0.429         0.421
+           streams beginner            0.750            0.667         0.900                   0.556                   0.455         0.700
+           streams   expert            1.000            0.750         1.000                   0.200                   0.400         0.111
+  streams_cnn_half      all            0.824            0.706         0.833                   0.474                   0.429         0.421
+  streams_cnn_half beginner            0.625            0.667         0.700                   0.556                   0.364         0.700
+  streams_cnn_half   expert            1.000            0.750         1.000                   0.400                   0.500         0.111
+streams_stgcn_half      all            0.824            0.529         0.611                   0.368                   0.238         0.211
+streams_stgcn_half beginner            0.875            0.444         0.600                   0.556                   0.455         0.200
+streams_stgcn_half   expert            0.778            0.625         0.625                   0.200                   0.000         0.222
+
+CV, fold models
+                                                                                                       0                                                                  1                                                                  2
+row                                                                                     cnn (CNN J, c51)                                              stgcn (ST-GCN J, c42)                               streams (CNN JBM + ST-GCN JM, 50/50)
+source                                 CV, fold models (5 folds by player, 47 players, 3 seeds per fold)  CV, fold models (5 folds by player, 47 players, 3 seeds per fold)  CV, fold models (5 folds by player, 47 players, 3 seeds per fold)
+macro_f1_12class_seed_avg                                                                         0.6937                                                             0.6804                                                             0.7153
+macro_f1_12class_3seed_ensemble                                                                   0.7062                                                             0.6914                                                             0.7415
+family_macro_f1_seed_avg_mean                                                                     0.7856                                                             0.7854                                                             0.8117
+family_macro_f1_seed_avg_std                                                                      0.0269                                                             0.0171                                                             0.0169
+family_accuracy_seed_avg_mean                                                                     0.8301                                                             0.8283                                                             0.8504
+family_macro_f1_3seed_ensemble_mean                                                               0.8113                                                             0.7942                                                             0.8181
+family_macro_f1_3seed_ensemble_std                                                                0.0289                                                             0.0161                                                             0.0264
+family_accuracy_3seed_ensemble_mean                                                               0.8502                                                             0.8367                                                             0.8551
+family_accuracy_3seed_ensemble_std                                                                0.0255                                                             0.0146                                                             0.0242
+family_macro_f1_3seed_ensemble_pooled                                                             0.8144                                                             0.7969                                                             0.8214
+family_accuracy_3seed_ensemble_pooled                                                              0.851                                                             0.8369                                                             0.8559
+n_clips_pooled                                                                                      1631                                                               1631                                                               1631
+
+THETIS test (saved B5 predictions)
+model                                              source   n  family_accuracy  family_macro_f1  macro_f1_12class
+  cnn THETIS test, B5 cnn1d_ensemble5 (saved predictions) 272           0.8162           0.7774            0.6691
+stgcn THETIS test, B5 stgcn_ensemble5 (saved predictions) 272           0.8162           0.7914            0.6139
+   rf   THETIS test, B5 random_forest (saved predictions) 272           0.5882           0.5151            0.4157

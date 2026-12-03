@@ -173,3 +173,38 @@ def test_warns_when_image_size_missing_for_phone_rate(stroke):
         warnings.simplefilter("error")
         give_feedback(hi, "Service flat", 60.0, image_size=(1920, 1080))
         give_feedback(seq, "Service flat", fps)  # THETIS rate: no warning
+
+
+def _cut_around_peak(seq, fps, seconds):
+    """Short clip centred on the fastest wrist frame, like many A8 clips."""
+    speed = np.linalg.norm(np.diff(seq[:, 5:7, :2], axis=0), axis=-1).max(1)
+    c, n = int(np.argmax(speed)) + 1, int(round(seconds * fps))
+    a = max(0, min(len(seq) - n, c - n // 2))
+    return seq[a:a + n]
+
+
+def test_full_clip_keeps_window_features(stroke):
+    seq, fps = stroke
+    out = give_feedback(seq, "Service flat", fps)
+    assert out["window_coverage"] == pytest.approx(1.0)
+    assert out["skipped_features"] == []
+
+
+def test_short_clip_skips_window_features(stroke):
+    from analysis.feedback import WINDOW_FEATURES, _selected
+    seq, fps = stroke
+    short = _cut_around_peak(seq, fps, 1.0)
+    out = give_feedback(short, "Service flat", fps)
+    assert out["window_coverage"] < 0.9
+    expected = [f for f in _selected()["Service flat"] if f in WINDOW_FEATURES]
+    assert out["skipped_features"] == expected
+    assert not {x["feature"] for x in out["feedback"]} & WINDOW_FEATURES
+    if out["status"] == "no_major_difference" and expected:
+        assert "doesn't show the whole swing" in out["sentence"]
+
+
+def test_short_clip_rule_can_be_switched_off(stroke):
+    seq, fps = stroke
+    short = _cut_around_peak(seq, fps, 1.0)
+    out = give_feedback(short, "Service flat", fps, min_window_coverage=0.0)
+    assert out["skipped_features"] == []

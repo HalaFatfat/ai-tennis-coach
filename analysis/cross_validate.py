@@ -116,7 +116,8 @@ def evaluate_fold(held, models, arms):
         # spread="player": z on the original spread; the "single" variant is computed
         # below from the same output. allow_low_evidence: evaluate every stroke.
         out = fb.give_feedback(seq, r["stroke_type"], fps, needs_mirror=arms[r["participant_id"]],
-                               spread="player", allow_low_evidence=True)
+                               spread="player", allow_low_evidence=True,
+                               min_window_coverage=0.0)  # saved CV results predate the short-clip rule
         zb = {x["feature"]: abs(x["z"]) for x in out["feedback"]}
         zs = {x["feature"]: abs(x["player_value"] - x["expert_median"]) / single_scale[r["stroke_type"]][x["feature"]]
               for x in out["feedback"]}

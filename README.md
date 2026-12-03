@@ -198,7 +198,8 @@ python -m analysis.references        # C3 → references/<stroke>.npz (DBA exper
 python -m analysis.check_feedback    # C6 → results/c6_*_val.csv/json
 python -m analysis.cross_validate    # CV on the 47 non-test players → results/cv/
 python -m analysis.check_feedback --split test --deployed   # final version, ONCE → results/c6_*_test_final.*
-python -m pytest tests/test_feedback.py -q
+python -m analysis.check_feedback_own   # C6 on our own A8 clips → results/c6_own_*
+python -m pytest tests/test_feedback.py tests/test_feedback_own.py -q
 python -m examples.example_feedback
 ```
 
@@ -207,11 +208,12 @@ python -m examples.example_feedback
 - `image_size`: leave it out for strokes from Part A's pipeline — A8 converts new videos to THETIS
   proportions (see the Part B report), so 640×480 is then correct. Pass `(width, height)` only for landmarks
   that skipped that conversion. A reminder warning is raised when it is omitted and fps > 24.
-- `confidence`: pass `predict(...)["probability"]` from Part B (`models/predict.py`).
-- `confidence`: classifier probability of the predicted stroke; below 0.5 no technique feedback is given.
+- `confidence`: pass `predict(...)["probability"]` from Part B (`models/predict.py`); below 0.5 no
+  technique feedback is given.
 - `needs_mirror`: decide once per player with `analysis.common.detect_racket_side_multi(...)`.
 - Returns `status`, `sentence`, `feedback` (flagged differences), `frame`, `reference_frame`,
-  `player_pose` / `reference_pose` (23, 3) for the overlay, `dtw_distance`, `expert_distance_percentile`.
+  `player_pose` / `reference_pose` (23, 3) for the overlay, `dtw_distance`, `expert_distance_percentile`,
+  `window_coverage` and `skipped_features` (see short clips below).
 - Each feedback item has `evidence`: `"main"` (stroke passed C2's FDR test) or `"exploratory"` (fallback
   features, currently forehand flat); exploratory sentences start with "Possibly worth checking …".
 - `phase` / sentences say before / around / after the *estimated* contact (contact is estimated, not observed).
@@ -244,6 +246,17 @@ python -m examples.example_feedback
   both spreads, ~40 s; one-sided Mann–Whitney at player level). The spread and the low-evidence strokes were
   chosen on these results; test players were then used once (`--deployed`). `--include-test` reproduces the
   earlier 55-player run (not for choosing anything).
+- Short clips: features taken over the whole swing window (elbow/knee min, elbow range, shoulder max, free-hand
+  height, shoulder/hip turn, forward-swing time) are skipped when less than 90% of the window is in the clip
+  (`MIN_WINDOW_COVERAGE`); features at contact are still checked. Cutting THETIS validation clips to 1 s made
+  26 expert clips get feedback they did not get on the full clip; with the rule, none. The rule changes no
+  THETIS test result of the deployed version. Saved C6/CV results were produced without it and stay
+  reproducible (`check_feedback` / `cross_validate` pass `min_window_coverage=0`).
+- Own videos (`check_feedback_own`): put Drive's `own_videos/cleaned/` and `labels.csv` in `./own_videos/`
+  (gitignored) or pass `--own-dir`. A8 labels only the stroke family, so the reference is the class of that
+  family with the highest Part B probability (`results/b6/predictions/streams.csv`, frozen B6 run; volleys and
+  smash need no choice). A "demo" column set repeats the run with B's top-1 class and confidence, as the demo
+  would. Nothing is tuned on these clips. Fill in `results/c6_own_spotcheck.csv` after watching the videos.
 - `check_feedback` defaults to the original method; `--spread single` writes `*_single` files; `--deployed` runs the
   final version (single spread, low-evidence strokes withheld) and writes `*_final` files; it never overwrites
   existing results without `--overwrite`.

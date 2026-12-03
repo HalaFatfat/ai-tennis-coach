@@ -48,7 +48,8 @@ import numpy as np
 import pandas as pd
 
 from analysis.common import (
-    J, RACKET, OTHER, THETIS_IMAGE_SIZE, canonicalize, detect_racket_side, mirror, square_units,
+    J, RACKET, OTHER, OVERHEAD, THETIS_IMAGE_SIZE, WINDOW_GROUNDSTROKE, WINDOW_OVERHEAD,
+    canonicalize, detect_racket_side, mirror, square_units,
 )
 from analysis.dtw_align import TARGET_FPS, align, frame_features, resample_fps
 from analysis.player_features import FEATURES, angle, technique_features, width
@@ -62,6 +63,28 @@ MIN_CONFIDENCE = 0.5
 # 30/60 fps the same landmark jitter produces larger speeds and noisier
 # peak/contact detection than the THETIS experts were measured with.
 MAX_NATIVE_FPS = 24.0
+
+# Short clips. Features below are a min/max/range or a time over the WHOLE swing
+# window (1.0 s before to 0.6 s after peak racket speed; 1.5 s before for
+# serve/smash). When the clip ends before the window does, they are measured on
+# part of the swing only and look wrong (e.g. less shoulder turn because the
+# backswing is missing). Cutting THETIS test clips to 1 s made experts get
+# feedback they did not get on the full clip, almost always from these
+# features. They are skipped when less than MIN_WINDOW_COVERAGE of the window
+# is in the clip; features measured AT contact are kept.
+WINDOW_FEATURES = {
+    "racket_elbow_min", "racket_elbow_rom", "racket_shoulder_max", "free_wrist_height_max",
+    "knee_min", "shoulder_turn", "hip_turn", "forward_swing_time",
+}
+MIN_WINDOW_COVERAGE = 0.9
+
+
+def window_coverage(start, end, fps, stroke_type):
+    """Fraction of the intended swing window that is inside the clip (1.0 = complete)."""
+    pre, post = WINDOW_OVERHEAD if stroke_type in OVERHEAD else WINDOW_GROUNDSTROKE
+    intended = int(round(pre * fps)) + int(round(post * fps)) + 1
+    return min(1.0, (end - start) / intended)
+
 
 # Expert spread used in the robust z (see cross-validation, results/cv/):
 #   "single" (default) – spread of training experts' SINGLE strokes. Feedback is
@@ -242,7 +265,8 @@ def _sentence(text, phase, feature):
 
 
 def give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None,
-                  image_size=None, spread="single", allow_low_evidence=False):
+                  image_size=None, spread="single", allow_low_evidence=False,
+                  min_window_coverage=MIN_WINDOW_COVERAGE):
     """Compare one stroke with the expert reference and describe the main difference.
 
     Returns a dict:
@@ -270,10 +294,17 @@ def give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None,
                       to the reference than this one (0 = like the best experts)
       mirrored        whether the stroke was mirrored internally
       evidence        stroke-level: "ok", or "low" (stroke in LOW_EVIDENCE_STROKES)
+      window_coverage fraction of the swing window inside the clip (1.0 = whole swing)
+      skipped_features  selected features not checked because the clip is too
+                      short for them (coverage < MIN_WINDOW_COVERAGE; see WINDOW_FEATURES)
       spread          which expert spread was used ("single" or "player")
       input_fps / analysis_fps  frame rate given / used for measuring (input
                       above MAX_NATIVE_FPS is resampled to 18 fps; frame
                       indices above always refer to the input)
+
+    min_window_coverage: window features are skipped below this coverage
+    (default MIN_WINDOW_COVERAGE). 0 = never skip, the behaviour the saved C6
+    THETIS results were produced with (check_feedback.py uses 0).
 
     image_size is the (width, height) of the source video in pixels; it is
     needed because A2 stores normalized image coordinates. Poses are
@@ -332,8 +363,13 @@ def give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None,
     stats = _expert_stats()[stroke_type]
     low_evidence = stroke_type in LOW_EVIDENCE_STROKES and not allow_low_evidence
     evidence = "main" if _sources().get(stroke_type) == "fdr" else "exploratory"
+    coverage = window_coverage(start, end, fps, stroke_type)
+    selected = [] if low_evidence else _selected().get(stroke_type, [])
+    skipped = [f for f in selected if f in WINDOW_FEATURES and coverage < min_window_coverage]
     items = []
-    for f in ([] if low_evidence else _selected().get(stroke_type, [])):
+    for f in selected:
+        if f in skipped:
+            continue
         s = stats[f]
         z = (values[f] - s["expert_median"]) / (s["scale"] if spread == "player" else s["scale_single"])
         towards_beginner = np.sign(values[f] - s["expert_median"]) == np.sign(
@@ -383,6 +419,9 @@ def give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None,
         status = "no_major_difference"
         sentence = (f"Your {stroke_type.lower()} is close to the expert reference "
                     f"on the measures that separate experts from beginners.")
+        if skipped:
+            sentence += (" The clip doesn't show the whole swing, so the movement before or "
+                         "after contact could not be checked.")
 
     return {
         "status": status, "stroke_type": stroke_type, "sentence": sentence,
@@ -392,4 +431,5 @@ def give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None,
         "input_fps": input_fps, "analysis_fps": fps,
         "evidence": "low" if stroke_type in LOW_EVIDENCE_STROKES else "ok", "spread": spread,
         "expert_distance_percentile": pct, "mirrored": bool(needs_mirror),
+        "window_coverage": float(coverage), "skipped_features": skipped,
     }

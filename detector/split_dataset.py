@@ -253,19 +253,13 @@ def generate(collection_root, dataset, config, *, freeze=False):
     return output, summary
 
 
-def validate_split(output, dataset, expected_config=None):
+def read_split_artifacts(output):
     manifest = json.loads((output / 'split_manifest.json').read_text(encoding='utf-8'))
     checksum = manifest.pop('split_fingerprint')
     if checksum != fingerprint(manifest):
         raise ValueError('Split manifest fingerprint mismatch')
-    if (manifest['dataset_version'] != dataset.version or manifest['schema_version'] != SCHEMA_VERSION
-            or manifest['algorithm_version'] != ALGORITHM_VERSION):
+    if manifest['schema_version'] != SCHEMA_VERSION or manifest['algorithm_version'] != ALGORITHM_VERSION:
         raise ValueError('Split version or schema differs from the current dataset')
-    if manifest['inputs'] != dataset.evidence or manifest['dataset_fingerprint'] != dataset.fingerprint:
-        raise ValueError('Stale split: input dataset fingerprint changed')
-    config = SplitConfig(**manifest['config'])
-    if expected_config and any(getattr(config, key) != value for key, value in expected_config.items()):
-        raise ValueError('Stale split: requested configuration differs from the split manifest')
     if set(manifest['artifact_sha256']) != set(ARTIFACTS):
         raise ValueError('Split manifest artifact list differs from the schema')
     for name, expected in manifest['artifact_sha256'].items():
@@ -276,6 +270,18 @@ def validate_split(output, dataset, expected_config=None):
         if reader.fieldnames != ASSIGNMENT_FIELDS:
             raise ValueError('Unexpected split assignment columns')
         rows = list(reader)
+    return dict(manifest, split_fingerprint=checksum), rows
+
+
+def validate_split(output, dataset, expected_config=None):
+    manifest, rows = read_split_artifacts(output)
+    if manifest['dataset_version'] != dataset.version:
+        raise ValueError('Split version or schema differs from the current dataset')
+    if manifest['inputs'] != dataset.evidence or manifest['dataset_fingerprint'] != dataset.fingerprint:
+        raise ValueError('Stale split: input dataset fingerprint changed')
+    config = SplitConfig(**manifest['config'])
+    if expected_config and any(getattr(config, key) != value for key, value in expected_config.items()):
+        raise ValueError('Stale split: requested configuration differs from the split manifest')
     validate_assignments(dataset, rows, manifest['dataset_fingerprint'])
     for side, key in (('development', 'development_players'), ('test', 'held_out_players')):
         if manifest[key] != sorted({row['player_id'] for row in rows if row['split'] == side}):

@@ -387,7 +387,7 @@ def main():
     parser.add_argument('--collection-root', required=True, type=Path)
     parser.add_argument('--dataset-version', required=True)
     parser.add_argument('--recording-id', required=True)
-    parser.add_argument('--player-id', default='')
+    parser.add_argument('--player-id', default='', help='Operator-verified player ID; leave blank until verified')
     parser.add_argument('--camera-angle', default='')
     parser.add_argument('--source-url', default='')
     parser.add_argument('--source-group-id', default='')

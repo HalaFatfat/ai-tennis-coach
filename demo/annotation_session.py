@@ -301,7 +301,7 @@ class AnnotationSession:
         recording = asdict(self.recording)
         write_table(self.folder / 'recordings.csv', list(recording), [recording])
 
-    def reload_csv(self, folder=None):
+    def read_csv(self, folder=None):
         source = self.folder if folder is None else Path(folder)
 
         def read(name, fields):
@@ -331,4 +331,7 @@ class AnnotationSession:
                 entries.append(Interval(start, end, row.get('stroke_type', '')))
             tables[kind] = sorted(entries, key=lambda entry: entry.start_frame)
         validate_for_export(tables, self.recording.frame_count)
-        self.save(tables)
+        return tables
+
+    def reload_csv(self, folder=None):
+        self.save(self.read_csv(folder))

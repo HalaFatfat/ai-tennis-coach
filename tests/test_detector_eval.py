@@ -121,12 +121,15 @@ def test_development_selection_is_deterministic_and_handles_undefined():
 
 
 @pytest.fixture
-def published_fixture(tmp_path, monkeypatch):
+def published_fixture(tmp_path, monkeypatch, request):
     root = tmp_path / 'collection'
     (root / 'raw').mkdir(parents=True)
     base = root / 'datasets/v0_pilot'
     points = np.arange(20) / 10
-    timeline = VideoTimeline(tuple(points), 2.0, 10.0)
+    if getattr(request, 'param', None) == 'vfr':
+        points[1::2] += .02
+        points += 4
+    timeline = VideoTimeline(tuple(points), points[0] + 2, 10.0, points[0])
     calls = []
 
     def probe(path, _):
@@ -136,18 +139,21 @@ def published_fixture(tmp_path, monkeypatch):
     monkeypatch.setattr(dataset, 'probe_video', probe)
     raw = np.full((20, 33, 3), .5, dtype=np.float32)
     raw[:, [11, 12], 1] = .25
-    raw[:5, 15, 0] += np.arange(5) / 20
-    values = dict(source_pts=points, source_end=np.array(2.), raw_landmarks=raw,
+    raw[:9, 15, 0] += np.arange(9) / 20
+    values = dict(source_pts=points, source_end=np.array(timeline.end_time), raw_landmarks=raw,
                   visibility=np.ones((20, 33), dtype=np.float32), detected=np.ones(20, dtype=bool),
                   cut_frames=np.array([], dtype=int), image_size=np.array([640, 480]))
     monkeypatch.setattr(window_pipeline, 'extract_continuous', lambda path, *a, **k: values)
+    monkeypatch.setattr(pipeline, 'extract_continuous', lambda path, *a, **k: values)
     for name in ('P1', 'P2', 'P3'):
         path = root / 'raw' / f'{name}.mp4'
         path.write_bytes(name.encode())
         record = recording_for(path, root, 'v0_pilot', name, timeline, player_id=name, source_group_id=name,
                                reuse_permission='confirmed')
         session = AnnotationSession(base / 'annotations' / name, record, timeline)
-        session.change('reviewed', Interval(0, 20))
+        session.change('reviewed', Interval(0, 18 if name == 'P2' else 20))
+        if name == 'P2':
+            session.change('excluded', Interval(7, 9))
         session.change('strokes', Interval(0, 5, 'forehand'))
         session.export_csv()
     generate(root, dataset.load_dataset(root, 'v0_pilot'), SplitConfig(held_out_players=('P3',)), freeze=True)
@@ -197,7 +203,7 @@ def test_official_evaluation_keeps_failed_extraction_targets_and_replays(publish
     def fail(*args, **kwargs):
         raise ValueError('synthetic pose extraction failure')
 
-    monkeypatch.setattr(pipeline, 'prepare_heldout', fail)
+    monkeypatch.setattr(pipeline, 'prepare_inference_poses', fail)
     runs = {'motion': 'motion-approved', 'cnn': 'cnn-approved'}
     context = pipeline.official_context(root, 'v0_pilot', 'baseline', runs, pose, 'mock', [.5], .5)
     where, entries, ref, models, inputs = context
@@ -239,7 +245,7 @@ def test_official_scoring_accepts_d4_events_with_pose_unavailability(published_f
                      source_end=np.array(2.), span_id=np.r_[np.full(5, -1), np.zeros(15, dtype=int)],
                      span_end=np.r_[np.full(5, np.nan), np.full(15, 2.)], joint_ids=np.asarray(JOINT_IDS))
     raw = dict(source_pts=pts, source_end=np.array(2.), detected=mask.any(axis=1))
-    monkeypatch.setattr(pipeline, 'prepare_heldout', lambda *a, **kw: (raw, processed))
+    monkeypatch.setattr(pipeline, 'prepare_inference_poses', lambda *a, **kw: (raw, processed))
     predictions, coverage = pipeline.predict_heldout(root, where, entries, ref, models, inputs, pose, cache=False)
     assert calls == ['P3'] and coverage['P3']['pose']['pose_fraction_of_eligible'] == pytest.approx(.75)
     report = pipeline.save_official(base / 'evaluations' / 'pose-gap', inputs, ref, predictions, coverage)
@@ -298,18 +304,83 @@ def test_official_validation_rejects_source_annotation_and_detector_changes(publ
         pipeline.official_context(root, 'v0_pilot', 'baseline', runs, pose, 'mock', [.5], .5)
 
 
-def test_development_evaluation_uses_saved_validation_without_test_media(published_fixture):
-    root, base, _, calls = published_fixture
+def test_development_evaluation_uses_saved_validation_without_test_media(published_fixture, monkeypatch):
+    root, base, pose, calls = published_fixture
+    (root / 'raw/P1.mp4').unlink()
     (root / 'raw/P3.mp4').unlink()
     (base / 'annotations/P3/session.json').unlink()
-    context = pipeline.development_context(root, 'v0_pilot', 'baseline', 'motion', 'mock', [.5], .5)
-    _, ref, model, post, manifest, processed, inputs = context
+    extract = pipeline.extract_continuous
+    extracted = []
+
+    def track(path, *args, **kwargs):
+        assert path.is_file()
+        extracted.append(path.stem)
+        return extract(path, *args, **kwargs)
+
+    monkeypatch.setattr(pipeline, 'extract_continuous', track)
+    context = pipeline.development_context(root, 'v0_pilot', 'baseline', 'motion', pose, 'mock', [.5], .5)
+    _, entries, ref, model, post, manifest, inputs = context
     assert calls == ['P2'] and list(ref) == ['P2']
     configs = [post, PostprocessConfig(.6, 0, .1, 0)]
     inputs.update(objective='f1', trials=[asdict(config) for config in configs])
     target = base / 'development_evaluations' / 'fixture'
-    result = pipeline.run_development(target, ref, model, manifest, processed, inputs, configs, select=True)
+    result = pipeline.run_development(target, root, entries, ref, model, manifest, inputs, configs, pose, select=True)
+    assert extracted == ['P2']
+    assert inputs['inference_protocol'] == pipeline.INFERENCE_PROTOCOL
     assert len(result['trials']) == 2 and result['selected']['approval_basis'] == 'development_temporal'
     assert pipeline.check_artifact(target, inputs, pipeline.DEVELOPMENT_FILES)
     predictions = json.loads((target / 'development_predictions.json').read_text())
     assert all(set(trial) == {'P2'} for trial in predictions)
+    with pytest.raises(ValueError, match='already exists'):
+        pipeline.run_development(target, root, entries, ref, model, manifest, inputs, configs, pose)
+    (next((target.parent / 'validation_landmarks').iterdir()) / 'processed.npz').write_bytes(b'corrupted')
+    with pytest.raises(ValueError, match='Artifact checksum mismatch'):
+        pipeline.run_development(target.with_name('new'), root, entries, ref, model, manifest, inputs, configs, pose)
+    assert extracted == ['P2']
+
+
+@pytest.mark.parametrize('published_fixture', ['vfr'], indirect=True)
+def test_development_continuous_vfr_inference_matches_official_protocol(published_fixture, monkeypatch):
+    root, base, pose, _ = published_fixture
+    _, entries, ref, model, _, manifest, inputs = pipeline.development_context(
+        root, 'v0_pilot', 'baseline', 'motion', pose, 'mock', [.5], .5)
+    assert list(ref) == ['P2'] and len(ref['P2']['regions']) == 2
+    windows_path = base / 'windows/baseline/windows.npz'
+    before = windows_path.read_bytes()
+    annotation_processed = pipeline.read_npz(base / 'landmarks/baseline/processed/P2.npz')
+    assert (annotation_processed['span_id'] < 0).any()
+
+    inferred = []
+    infer = pipeline.infer_for_detector
+
+    def record(detector, poses, *args, **kwargs):
+        inferred.append(poses)
+        return infer(detector, poses, *args, **kwargs)
+
+    monkeypatch.setattr(pipeline, 'infer_for_detector', record)
+    post = PostprocessConfig(.55, smoothing_seconds=.15, min_duration=.1, merge_gap=.12, release_threshold=.3)
+    inputs.update(objective='f1', trials=[asdict(post)])
+    output = base / 'development_evaluations' / 'vfr'
+    report = pipeline.run_development(output, root, entries, ref, model, manifest, inputs, [post], pose, cache=False)
+    predictions = json.loads((output / 'development_predictions.json').read_text())[0]
+
+    destination = base / 'detectors/motion-parity'
+    approve_detector(base / 'detectors/motion', destination, post, basis='development_temporal')
+    approved_model, persisted, approved = pipeline.load_detector(destination, require_approved=True)
+    assert persisted == post and report['trials'][0]['postprocess'] == approved['postprocess']
+    # Simulate the official execution path on exactly the same source and settings.
+    official_inputs = dict(inputs, detectors={'motion': approved})
+    full = dict(ref['P2'], regions=[(ref['P2']['source_start'], ref['P2']['source_end'])])
+    official, coverage = pipeline.predict_heldout(root, base, entries, {'P2': full},
+                                                  {'motion': approved_model}, official_inputs, pose, cache=False)
+    assert coverage['P2']['extraction_error'] is None
+    assert predictions == official['motion'] and predictions['P2']
+    assert report['trials'][0]['ignored']['P2']['ignored_prediction_seconds'] > 0
+    assert pipeline.evaluate_events(predictions, {'P2': full})['accounting']['P2']['ignored_prediction_seconds'] == 0
+    for key in ('timestamps', 'source_pts', 'source_left', 'source_right', 'span_id'):
+        np.testing.assert_array_equal(inferred[0][key], inferred[1][key])
+    assert (inferred[0]['span_id'] >= 0).all()
+    assert inferred[0]['timestamps'][1] == pytest.approx(4.1)
+    assert tuple(inferred[0]['source_pts'][:2]) == pytest.approx((4, 4.12))
+    assert (inferred[0]['source_left'][1], inferred[0]['source_right'][1]) == (0, 1)
+    assert windows_path.read_bytes() == before

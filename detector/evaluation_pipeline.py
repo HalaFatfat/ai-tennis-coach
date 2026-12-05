@@ -13,20 +13,21 @@ import scipy
 
 from demo.annotation_session import Recording, identifier, source_sha256
 from detector.continuous import PreprocessConfig, extract_continuous, preprocess_continuous
-from detector.dataset import Dataset, DatasetEntry, fingerprint, input_checksums, inspect_recording
+from detector.dataset import Dataset, DatasetEntry, fingerprint, inspect_recording
 from detector.detector_training import load_development
 from detector.evaluate_detector import (
     MATCHING, REGION_POLICY, REGION_POLICY_DETAILS, build_reference, evaluate_events, identify_predictions,
     validate_threshold,
 )
 from detector.inference import PostprocessConfig
-from detector.make_windows import WindowConfig, overlap
+from detector.make_windows import WindowConfig
 from detector.run_detector import infer_for_detector, load_detector, read_configuration, restore_validation, validate_contract
 from detector.split_dataset import read_split_artifacts, validate_assignments, write_csv
 from detector.window_pipeline import ALGORITHM as D3_ALGORITHM, artifact_stage, check_artifact, read_npz
 
 
 SCHEMA = 2
+INFERENCE_PROTOCOL = 'continuous_annotation_independent_v1'
 OFFICIAL_FILES = {'ground_truth.csv', 'evaluation_regions.csv', 'raw_predictions.json', 'evaluated_predictions.csv', 'matched.csv',
                   'unmatched_predictions.csv', 'missed_strokes.csv', 'metrics.csv', 'stroke_family.csv',
                   'coverage.json', 'comparison.json'}
@@ -128,31 +129,46 @@ def eligible_coverage(raw, processed, regions):
                 source_frames=len(pts), pose_frames=int(raw['detected'].sum()))
 
 
-def prepare_heldout(base, root, entry, pre, pose_model, pose_sha, *, cache):
+def prepare_inference_poses(cache_root, root, entry, pre, pose_model, pose_sha):
+    """Prepare the full recording without consulting its annotation tables."""
     record = entry.recording
-    inputs = dict(scope='held_out_annotation_free', source_sha256=record.sha256, timeline=record.timeline_sha256,
+    path = root / record.video_path
+    inputs = dict(inference_protocol=INFERENCE_PROTOCOL, source_sha256=record.sha256, timeline=record.timeline_sha256,
                   preprocessing=asdict(pre), pose_model_sha256=pose_sha, algorithm=D3_ALGORITHM,
                   dependencies=dict(numpy=np.__version__, opencv=cv2.__version__, mediapipe=mediapipe_version()))
 
+    def verify_identity():
+        if source_sha256(path) != record.sha256 or source_sha256(pose_model) != pose_sha:
+            raise ValueError('Evaluation source video or pose model changed')
+
     def extract():
-        path = root / record.video_path
         raw = extract_continuous(path, entry.timeline, pose_model, cut_threshold=pre.cut_threshold,
                                  max_source_gap=pre.max_source_gap)
-        if source_sha256(path) != record.sha256 or source_sha256(pose_model) != pose_sha:
-            raise ValueError('Held-out source video or pose model changed during extraction')
-        return raw, preprocess_continuous(raw, pre)
+        processed = preprocess_continuous(raw, pre)
+        verify_identity()
+        return raw, processed
 
-    if not cache:
+    if cache_root is None:
         return extract()
-    folder = base / 'evaluations' / 'heldout_landmarks' / fingerprint(inputs)
+    folder = cache_root / fingerprint(inputs)
 
     def build(stage):
         raw, processed = extract()
         np.savez_compressed(stage / 'raw.npz', **raw)
         np.savez_compressed(stage / 'processed.npz', **processed)
 
-    artifact_stage(folder, inputs, build, {'raw.npz', 'processed.npz'})
-    return read_npz(folder / 'raw.npz'), read_npz(folder / 'processed.npz')
+    _, reused = artifact_stage(folder, inputs, build, {'raw.npz', 'processed.npz'})
+    poses = read_npz(folder / 'raw.npz'), read_npz(folder / 'processed.npz')
+    if reused:
+        verify_identity()
+    return poses
+
+
+def infer_events(model, processed, manifest, pre, pose_sha, name, *, trial=None):
+    window = read_configuration(WindowConfig, manifest['provenance']['window'])
+    return infer_for_detector(model, processed, manifest, preprocessing=pre, window=window,
+                              pose_model_sha256=pose_sha, recording_id=name,
+                              development_postprocess=trial)['events']
 
 
 def mediapipe_version():
@@ -165,6 +181,7 @@ def predict_heldout(root, base, entries, reference, models, inputs, pose_model, 
     manifests = inputs['detectors']
     pose_sha = inputs['pose_model_sha256']
     pre = read_configuration(PreprocessConfig, next(iter(manifests.values()))['provenance']['preprocessing'])
+    cache_root = base / 'evaluations' / 'heldout_landmarks' if cache else None
     for entry in entries:
         name = entry.recording.recording_id
         ref = reference[name]
@@ -175,18 +192,15 @@ def predict_heldout(root, base, entries, reference, models, inputs, pose_model, 
                     extraction_error=None, inference_errors={}, pose=None)
         coverage[name] = info
         try:
-            raw, processed = prepare_heldout(base, root, entry, pre, pose_model, pose_sha, cache=cache)
+            raw, processed = prepare_inference_poses(cache_root, root, entry, pre, pose_model, pose_sha)
             info['pose'] = eligible_coverage(raw, processed, ref['regions'])
         except (OSError, RuntimeError, ValueError, cv2.error) as exc:
             info['extraction_error'] = str(exc)
             continue  # Empty predictions, all eligible strokes still counted.
         for kind, model in models.items():
             manifest = manifests[kind]
-            window = read_configuration(WindowConfig, manifest['provenance']['window'])
             try:
-                result = infer_for_detector(model, processed, manifest, preprocessing=pre, window=window,
-                                            pose_model_sha256=pose_sha, recording_id=name)
-                predictions[kind][name] = result['events']
+                predictions[kind][name] = infer_events(model, processed, manifest, pre, pose_sha, name)
             except (RuntimeError, ValueError) as exc:
                 info['inference_errors'][kind] = str(exc)
     return predictions, coverage
@@ -256,7 +270,7 @@ def save_official(output, inputs, reference, predictions, coverage):
     return dict(path=str(output), primary=inputs['primary'], detectors=comparison, **status)
 
 
-def development_context(root, version, window_run, detector_run, ffprobe, thresholds, primary):
+def development_context(root, version, window_run, detector_run, pose_model, ffprobe, thresholds, primary):
     base = root / 'datasets' / version
     split, assignments, records = snapshot(base, version)
     tensors, rows, groups, provenance = load_development(root, version, window_run)
@@ -266,18 +280,15 @@ def development_context(root, version, window_run, detector_run, ffprobe, thresh
     development = {row['recording_id'] for row in assignments if row['split'] == 'development'}
     if not selected or not selected <= development:
         raise ValueError('Temporal calibration must use saved development-validation recordings only')
+    pose_sha = source_sha256(pose_model)
+    if pose_sha != provenance['pose_model_sha256']:
+        raise ValueError('Incompatible development pose-model checksum')
     entries = selected_entries(root, base, selected, records, split, ffprobe)
     reference = build_reference(entries)
-    processed = base / 'landmarks' / window_run / 'processed'
-    window_inputs = json.loads((base / 'windows' / window_run / 'manifest.json').read_text(encoding='utf-8'))['inputs']
-    processed_inputs = json.loads((processed / 'manifest.json').read_text(encoding='utf-8'))['inputs']
-    digest = check_artifact(processed, processed_inputs, {f'{name}.npz' for name in development})
-    if digest != window_inputs['processed_fingerprint']:
-        raise ValueError('Processed landmarks differ from the detector training window provenance')
     inputs = evaluation_inputs(version, split, entries, {model.detector_type: dict(manifest, run_id=detector_run)},
-                               thresholds, primary, 'development_validation', provenance['pose_model_sha256'], reference)
-    inputs.update(window_run=window_run, processed_fingerprint=digest)
-    return base, reference, model, post, manifest, processed, inputs
+                               thresholds, primary, 'development_validation', pose_sha, reference)
+    inputs.update(window_run=window_run, inference_protocol=INFERENCE_PROTOCOL)
+    return base, entries, reference, model, post, manifest, inputs
 
 
 def select_trial(trials, objective):
@@ -290,21 +301,28 @@ def select_trial(trials, objective):
     return max(ranked, key=lambda item: item[:2])[2]
 
 
-def run_development(output, reference, model, manifest, processed, inputs, configs, *, select=False):
+def run_development(output, root, entries, reference, model, manifest, inputs, configs, pose_model,
+                    *, select=False, cache=True):
     if output.exists():
         raise ValueError(f'Development evaluation already exists: {output}')
+    names = {entry.recording.recording_id for entry in entries}
+    if len(names) != len(entries) or names != set(reference) or names != set(manifest['development']['validation']['recordings']):
+        raise ValueError('Temporal calibration inputs must match the saved validation recordings')
     pre = read_configuration(PreprocessConfig, manifest['provenance']['preprocessing'])
-    window = read_configuration(WindowConfig, manifest['provenance']['window'])
-    poses = {name: read_npz(processed / f'{name}.npz') for name in sorted(reference)}
+    pose_sha = inputs['pose_model_sha256']
+    for config in configs:
+        validate_contract(manifest['provenance'], config, model.detector_type)
+    cache_root = output.parent / 'validation_landmarks' if cache else None
+    poses = {entry.recording.recording_id: prepare_inference_poses(cache_root, root, entry, pre,
+                                                                 pose_model, pose_sha)[1]
+             for entry in entries}
     report = {}
 
     def build(stage):
         trials, saved_predictions = [], []
         for i, config in enumerate(configs):
-            validate_contract(manifest['provenance'], config, model.detector_type)
-            predictions = {name: infer_for_detector(model, data, manifest, preprocessing=pre, window=window,
-                                                    pose_model_sha256=inputs['pose_model_sha256'], recording_id=name,
-                                                    development_postprocess=config)['events'] for name, data in poses.items()}
+            predictions = {name: infer_events(model, data, manifest, pre, pose_sha, name, trial=config)
+                           for name, data in poses.items()}
             result = evaluate_events(predictions, reference, inputs['thresholds'], inputs['primary'])
             pooled = [row for row in result['aggregate'] if row['level'] == 'overall']
             primary = next(row for row in pooled if row['threshold'] == inputs['primary'])
@@ -382,7 +400,7 @@ def main():
     parser.add_argument('--threshold', type=float, action='append', help='Repeat for each reporting tIoU threshold')
     parser.add_argument('--primary', type=float, default=.5)
     parser.add_argument('--source-run', help='Existing official run to replay from saved predictions')
-    parser.add_argument('--no-cache', action='store_true', help='Keep held-out poses in memory only')
+    parser.add_argument('--no-cache', action='store_true', help='Keep evaluation poses in memory only')
     parser.add_argument('--scope', choices=('held-out', 'development'), default='held-out', help='Scope of validate')
     args = parser.parse_args()
     try:
@@ -390,14 +408,14 @@ def main():
         version = identifier(args.dataset_version, 'Dataset version')
         identifier(args.window_run, 'Window run ID')
         name = identifier(args.evaluation_run, 'Evaluation run ID')
-        if name.casefold() == 'heldout_landmarks':
-            raise ValueError('Evaluation run ID is reserved for the held-out landmark cache')
+        if name.casefold() in ('heldout_landmarks', 'validation_landmarks'):
+            raise ValueError('Evaluation run ID is reserved for the landmark cache')
         thresholds = args.threshold or [.3, .5, .7]
         if args.action in ('development', 'select-development') or (args.action == 'validate' and args.scope == 'development'):
-            if not args.detector_run:
-                raise ValueError('Development evaluation requires --detector-run')
-            base, reference, model, post, manifest, processed, inputs = development_context(
-                root, version, args.window_run, args.detector_run, args.ffprobe, thresholds, args.primary)
+            if not args.detector_run or not args.pose_model:
+                raise ValueError('Development evaluation requires --detector-run and --pose-model')
+            base, entries, reference, model, post, manifest, inputs = development_context(
+                root, version, args.window_run, args.detector_run, args.pose_model, args.ffprobe, thresholds, args.primary)
             output = base / 'development_evaluations' / name
             if args.action == 'validate' and not args.trials:
                 # Read the saved trial configuration, then rederive live provenance.
@@ -411,8 +429,9 @@ def main():
                 raise ValueError('Development selection requires a predeclared --trials configuration file')
             inputs.update(trials=[asdict(config) for config in configs], objective=objective)
             result = (dict(path=str(output), fingerprint=check_artifact(output, inputs, DEVELOPMENT_FILES))
-                      if args.action == 'validate' else run_development(output, reference, model, manifest, processed,
-                                                                      inputs, configs, select=args.action == 'select-development'))
+                      if args.action == 'validate' else run_development(
+                          output, root, entries, reference, model, manifest, inputs, configs, args.pose_model,
+                          select=args.action == 'select-development', cache=not args.no_cache))
         else:
             if args.scope != 'held-out':
                 raise ValueError('This command only accepts held-out scope')

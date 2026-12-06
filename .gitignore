@@ -6,6 +6,7 @@
 # Landmark arrays and trained models
 *.npy
 *.npz
+!references/*.npz
 *.pt
 *.pth
 *.pkl

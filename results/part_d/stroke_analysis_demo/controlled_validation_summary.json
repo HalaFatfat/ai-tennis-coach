@@ -1,0 +1,2280 @@
+{
+  "dataset": "Reused authorized A8 isolated crops",
+  "protocol": "Downstream D7 software validation with supplied test intervals",
+  "automatic_detection": false,
+  "independent_held_out_evaluation": false,
+  "detector_scores_produced": false,
+  "unique_clips": 11,
+  "minimum_frames_controls": 1,
+  "reports": [
+    {
+      "clip_id": "A8-001",
+      "minimum_frames_control": false,
+      "metadata_family": "forehand",
+      "preprocessing": {
+        "source_frames": 77,
+        "source_pose_frames": 77,
+        "processing_frames": 47,
+        "fully_valid_frames": 46,
+        "fps": 18.0,
+        "source_fps": 30.0,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          46
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 46,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 1,
+        "index_matched_samples": 46,
+        "index_only_pose_rms": 0.07895402610301971
+      },
+      "classification": {
+        "family": "forehand",
+        "family_probabilities": {
+          "forehand": 0.7178627232982155,
+          "backhand": 0.047595994817432555,
+          "serve": 0.03842332331866297,
+          "forehand_volley": 0.11574812109271684,
+          "backhand_volley": 0.04409754152099292,
+          "smash": 0.03627227115309021
+        },
+        "prediction": {
+          "stroke": "Forehand flat",
+          "probability": 0.4230897802238663,
+          "probabilities": {
+            "Backhand": 0.012055915798555361,
+            "Backhand slice": 0.01405719929607585,
+            "Backhand volley": 0.04409754152099292,
+            "Backhand with two hands": 0.021482879722801346,
+            "Forehand flat": 0.4230897802238663,
+            "Forehand open stance": 0.17655420398417238,
+            "Forehand slice": 0.11821873909017692,
+            "Forehand volley": 0.11574812109271684,
+            "Service flat": 0.012355431791850908,
+            "Service kick": 0.01828974754122707,
+            "Service slice": 0.007778143985584999,
+            "Smash": 0.03627227115309021
+          },
+          "top3": [
+            {
+              "stroke": "Forehand flat",
+              "probability": 0.4230897802238663
+            },
+            {
+              "stroke": "Forehand open stance",
+              "probability": 0.17655420398417238
+            },
+            {
+              "stroke": "Forehand slice",
+              "probability": 0.11821873909017692
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": true,
+          "num_frames": 46,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": true,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.4444444444444446,
+        "source_start_frame": 3,
+        "source_end_frame": 74
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 46,
+        "start_time_s": 0.0,
+        "frame_count": 46,
+        "processing_fps": 18.0,
+        "duration_s": 2.5555555555555554,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ]
+      },
+      "feedback_status": "ok",
+      "feedback": {
+        "status": "ok",
+        "stroke_type": "Forehand flat",
+        "sentence": "Possibly worth checking (weaker evidence for this stroke): before the estimated contact, you turn your shoulders less than the experts (turn ratio 0.54 vs 0.13; lower = more turn).",
+        "feedback": [
+          {
+            "feature": "shoulder_turn",
+            "description": "shoulder turn (lower = more rotation)",
+            "player_value": 0.5411092638969421,
+            "expert_median": 0.12677493691444397,
+            "expert_q25": 0.04841562360525131,
+            "expert_q75": 0.2028914839029312,
+            "z": 3.3129804493350523,
+            "direction": "higher",
+            "phase": "before the estimated contact",
+            "frame": 19,
+            "sentence": "Before the estimated contact, you turn your shoulders less than the experts (turn ratio 0.54 vs 0.13; lower = more turn).",
+            "evidence": "exploratory"
+          }
+        ],
+        "frame": 19,
+        "reference_frame": 5,
+        "contact_frame": 32,
+        "dtw_distance": 1.0770162525101918,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "ok",
+        "spread": "single",
+        "expert_distance_percentile": 94.11764705882352,
+        "mirrored": true,
+        "window_coverage": 1.0,
+        "skipped_features": [],
+        "family": "forehand",
+        "family_confidence": 0.7178627232982155,
+        "class_confidence": 0.4230897802238663
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 19,
+          "processing_frame": 19,
+          "timestamp_s": 1.0555555555555556,
+          "source_frame": 31,
+          "source_bracket": [
+            31,
+            32
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 1.0333333333333334,
+          "source_bracket_pts_s": [
+            1.0333333333333334,
+            1.0666666666666667
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 5,
+        "contact_frame": 32,
+        "highlighted_landmarks": [
+          11,
+          12
+        ]
+      },
+      "reasons": {},
+      "timeline_fingerprint": "2d621858f6e39ba7eeccc6e137329e7186d408d0401217d8fae07230af850c3a"
+    },
+    {
+      "clip_id": "A8-001-minimum-frames-control",
+      "minimum_frames_control": true,
+      "metadata_family": "forehand",
+      "preprocessing": {
+        "source_frames": 77,
+        "source_pose_frames": 77,
+        "processing_frames": 47,
+        "fully_valid_frames": 46,
+        "fps": 18.0,
+        "source_fps": 30.0,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          46
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 46,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 1,
+        "index_matched_samples": 46,
+        "index_only_pose_rms": 0.07895402610301971
+      },
+      "classification": {
+        "family": null,
+        "family_probabilities": null,
+        "prediction": null,
+        "family_agreement": null,
+        "classification_status": "unavailable",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.0,
+        "end_time_s": 0.2222222222222222,
+        "source_start_frame": 0,
+        "source_end_frame": 7
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 4,
+        "start_time_s": 0.0,
+        "frame_count": 4,
+        "processing_fps": 18.0,
+        "duration_s": 0.2222222222222222,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "feedback_status": "unavailable",
+      "feedback": null,
+      "visualization_status": "unavailable",
+      "visualization": null,
+      "reasons": {
+        "classification": "Only 4 compatible frames; Streams requires 8"
+      },
+      "timeline_fingerprint": "2d621858f6e39ba7eeccc6e137329e7186d408d0401217d8fae07230af850c3a"
+    },
+    {
+      "clip_id": "A8-002",
+      "minimum_frames_control": false,
+      "metadata_family": "backhand",
+      "preprocessing": {
+        "source_frames": 76,
+        "source_pose_frames": 76,
+        "processing_frames": 46,
+        "fully_valid_frames": 46,
+        "fps": 18.0,
+        "source_fps": 30.0,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          46
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 46,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 0,
+        "index_matched_samples": 46,
+        "index_only_pose_rms": 0.07420177757740021
+      },
+      "classification": {
+        "family": "backhand",
+        "family_probabilities": {
+          "forehand": 0.12602044912758478,
+          "backhand": 0.6216175676090643,
+          "serve": 0.12199342883529121,
+          "forehand_volley": 0.005574632203509585,
+          "backhand_volley": 0.06514037083009802,
+          "smash": 0.05965353307935099
+        },
+        "prediction": {
+          "stroke": "Backhand",
+          "probability": 0.27511770902977634,
+          "probabilities": {
+            "Backhand": 0.27511770902977634,
+            "Backhand slice": 0.17191696865484118,
+            "Backhand volley": 0.06514037083009802,
+            "Backhand with two hands": 0.17458288992444676,
+            "Forehand flat": 0.006122028718285341,
+            "Forehand open stance": 0.06982062609555821,
+            "Forehand slice": 0.05007779431374123,
+            "Forehand volley": 0.005574632203509585,
+            "Service flat": 0.012567906705347317,
+            "Service kick": 0.026547192959696986,
+            "Service slice": 0.08287832917024691,
+            "Smash": 0.05965353307935099
+          },
+          "top3": [
+            {
+              "stroke": "Backhand",
+              "probability": 0.27511770902977634
+            },
+            {
+              "stroke": "Backhand with two hands",
+              "probability": 0.17458288992444676
+            },
+            {
+              "stroke": "Backhand slice",
+              "probability": 0.17191696865484118
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": false,
+          "num_frames": 46,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": true,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.4444444444444446,
+        "source_start_frame": 3,
+        "source_end_frame": 74
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 46,
+        "start_time_s": 0.0,
+        "frame_count": 46,
+        "processing_fps": 18.0,
+        "duration_s": 2.5555555555555554,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ]
+      },
+      "feedback_status": "ok",
+      "feedback": {
+        "status": "ok",
+        "stroke_type": "Backhand",
+        "sentence": "Your racket arm stays closer to your body around the estimated contact than the experts' (37° vs 105°).",
+        "feedback": [
+          {
+            "feature": "racket_shoulder_at_contact",
+            "description": "racket-arm shoulder angle at contact",
+            "player_value": 37.26487350463867,
+            "expert_median": 104.93098449707031,
+            "expert_q25": 94.12998962402344,
+            "expert_q75": 113.71673393249512,
+            "z": -3.9733211706799496,
+            "direction": "lower",
+            "phase": "around the estimated contact",
+            "frame": 22,
+            "sentence": "Your racket arm stays closer to your body around the estimated contact than the experts' (37° vs 105°).",
+            "evidence": "main"
+          },
+          {
+            "feature": "racket_elbow_at_contact",
+            "description": "racket-arm elbow angle at contact",
+            "player_value": 119.69019317626953,
+            "expert_median": 159.77392578125,
+            "expert_q25": 154.7516098022461,
+            "expert_q75": 167.0560417175293,
+            "z": -3.9149095131724163,
+            "direction": "lower",
+            "phase": "around the estimated contact",
+            "frame": 22,
+            "sentence": "Your racket elbow is more bent around the estimated contact than the experts' (120° vs 160°).",
+            "evidence": "main"
+          }
+        ],
+        "frame": 22,
+        "reference_frame": 18,
+        "contact_frame": 22,
+        "dtw_distance": 1.6496859414629441,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "ok",
+        "spread": "single",
+        "expert_distance_percentile": 93.33333333333333,
+        "mirrored": false,
+        "window_coverage": 1.0,
+        "skipped_features": [],
+        "family": "backhand",
+        "family_confidence": 0.6216175676090643,
+        "class_confidence": 0.27511770902977634
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 22,
+          "processing_frame": 22,
+          "timestamp_s": 1.2222222222222223,
+          "source_frame": 36,
+          "source_bracket": [
+            36,
+            37
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 1.2,
+          "source_bracket_pts_s": [
+            1.2,
+            1.2333333333333334
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 18,
+        "contact_frame": 22,
+        "highlighted_landmarks": [
+          11
+        ]
+      },
+      "reasons": {},
+      "timeline_fingerprint": "00d4bbb115bc44887507c3eeea7c335ba65fbe006861e574200f0f60323c5b91"
+    },
+    {
+      "clip_id": "A8-003",
+      "minimum_frames_control": false,
+      "metadata_family": "serve",
+      "preprocessing": {
+        "source_frames": 82,
+        "source_pose_frames": 82,
+        "processing_frames": 50,
+        "fully_valid_frames": 49,
+        "fps": 18.0,
+        "source_fps": 30.0,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          49
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 49,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 1,
+        "index_matched_samples": 49,
+        "index_only_pose_rms": 0.050368282943964005
+      },
+      "classification": {
+        "family": "serve",
+        "family_probabilities": {
+          "forehand": 0.03271249989846936,
+          "backhand": 0.010116902436930234,
+          "serve": 0.9311122239935988,
+          "forehand_volley": 0.00880268966647198,
+          "backhand_volley": 0.0024479129869755907,
+          "smash": 0.014807751917108666
+        },
+        "prediction": {
+          "stroke": "Service kick",
+          "probability": 0.4751015864312649,
+          "probabilities": {
+            "Backhand": 0.006315869409543022,
+            "Backhand slice": 0.002158590494994191,
+            "Backhand volley": 0.0024479129869755907,
+            "Backhand with two hands": 0.0016424425323930218,
+            "Forehand flat": 0.0034961989627338617,
+            "Forehand open stance": 0.027264090885106874,
+            "Forehand slice": 0.0019522100506286222,
+            "Forehand volley": 0.00880268966647198,
+            "Service flat": 0.35818244276257855,
+            "Service kick": 0.4751015864312649,
+            "Service slice": 0.09782819479975538,
+            "Smash": 0.014807751917108666
+          },
+          "top3": [
+            {
+              "stroke": "Service kick",
+              "probability": 0.4751015864312649
+            },
+            {
+              "stroke": "Service flat",
+              "probability": 0.35818244276257855
+            },
+            {
+              "stroke": "Service slice",
+              "probability": 0.09782819479975538
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": false,
+          "num_frames": 49,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": true,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.611111111111111,
+        "source_start_frame": 3,
+        "source_end_frame": 79
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 49,
+        "start_time_s": 0.0,
+        "frame_count": 49,
+        "processing_fps": 18.0,
+        "duration_s": 2.7222222222222223,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      },
+      "feedback_status": "no_major_difference",
+      "feedback": {
+        "status": "no_major_difference",
+        "stroke_type": "Service kick",
+        "sentence": "Your service kick is close to the expert reference on the measures that separate experts from beginners. The clip doesn't show the whole swing, so the movement before or after contact could not be checked.",
+        "feedback": [],
+        "frame": 20,
+        "reference_frame": 20,
+        "contact_frame": 20,
+        "dtw_distance": 2.0378990942021793,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "ok",
+        "spread": "single",
+        "expert_distance_percentile": 100.0,
+        "mirrored": false,
+        "window_coverage": 0.8205128205128205,
+        "skipped_features": [
+          "hip_turn",
+          "free_wrist_height_max",
+          "shoulder_turn"
+        ],
+        "family": "serve",
+        "family_confidence": 0.9311122239935988,
+        "class_confidence": 0.4751015864312649
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 20,
+          "processing_frame": 20,
+          "timestamp_s": 1.1111111111111112,
+          "source_frame": 33,
+          "source_bracket": [
+            33,
+            34
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 1.1,
+          "source_bracket_pts_s": [
+            1.1,
+            1.1333333333333333
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 20,
+        "contact_frame": 20,
+        "highlighted_landmarks": []
+      },
+      "reasons": {},
+      "timeline_fingerprint": "0a97fa766ecc1cea46dc53ed1607ce2c05111abafef2dad40aaec07e8f349ed1"
+    },
+    {
+      "clip_id": "A8-004",
+      "minimum_frames_control": false,
+      "metadata_family": "forehand_volley",
+      "preprocessing": {
+        "source_frames": 90,
+        "source_pose_frames": 90,
+        "processing_frames": 54,
+        "fully_valid_frames": 54,
+        "fps": 18.0,
+        "source_fps": 30.0,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          54
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 54,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 0,
+        "index_matched_samples": 54,
+        "index_only_pose_rms": 0.05945910885930061
+      },
+      "classification": {
+        "family": "smash",
+        "family_probabilities": {
+          "forehand": 0.054774409645612344,
+          "backhand": 0.08677890569397353,
+          "serve": 0.2833173108953536,
+          "forehand_volley": 0.005544854452333917,
+          "backhand_volley": 0.053460516697668936,
+          "smash": 0.5161240212619305
+        },
+        "prediction": {
+          "stroke": "Smash",
+          "probability": 0.5161240212619305,
+          "probabilities": {
+            "Backhand": 0.07758698344859263,
+            "Backhand slice": 0.006984913897589706,
+            "Backhand volley": 0.053460516697668936,
+            "Backhand with two hands": 0.002207008347791195,
+            "Forehand flat": 0.0023188582351091704,
+            "Forehand open stance": 0.03955539062608674,
+            "Forehand slice": 0.012900160784416434,
+            "Forehand volley": 0.005544854452333917,
+            "Service flat": 0.08886085475129828,
+            "Service kick": 0.06472832633502179,
+            "Service slice": 0.1297281298090335,
+            "Smash": 0.5161240212619305
+          },
+          "top3": [
+            {
+              "stroke": "Smash",
+              "probability": 0.5161240212619305
+            },
+            {
+              "stroke": "Service slice",
+              "probability": 0.1297281298090335
+            },
+            {
+              "stroke": "Service flat",
+              "probability": 0.08886085475129828
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": false,
+          "num_frames": 54,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": false,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.888888888888889,
+        "source_start_frame": 3,
+        "source_end_frame": 87
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 54,
+        "start_time_s": 0.0,
+        "frame_count": 54,
+        "processing_fps": 18.0,
+        "duration_s": 3.0,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53
+        ]
+      },
+      "feedback_status": "ok",
+      "feedback": {
+        "status": "ok",
+        "stroke_type": "Smash",
+        "sentence": "Your free (non-racket) hand doesn't go as high as the experts' (-0.97 torso lengths vs 1.00 torso lengths).",
+        "feedback": [
+          {
+            "feature": "free_wrist_height_max",
+            "description": "highest point of the free (non-racket) hand",
+            "player_value": -0.9739578366279602,
+            "expert_median": 1.0045987367630005,
+            "expert_q25": 0.9737749099731445,
+            "expert_q75": 1.0821537971496582,
+            "z": -14.332481958695656,
+            "direction": "lower",
+            "phase": "around the estimated contact",
+            "frame": 35,
+            "sentence": "Your free (non-racket) hand doesn't go as high as the experts' (-0.97 torso lengths vs 1.00 torso lengths).",
+            "evidence": "main"
+          },
+          {
+            "feature": "stance_width_at_contact",
+            "description": "distance between the feet at contact",
+            "player_value": 0.5522987246513367,
+            "expert_median": 0.18825401365756989,
+            "expert_q25": 0.08632367849349976,
+            "expert_q75": 0.2851800322532654,
+            "z": 2.2068446054541213,
+            "direction": "higher",
+            "phase": "around the estimated contact",
+            "frame": 34,
+            "sentence": "Your feet are wider apart around the estimated contact than the experts' (0.55 torso lengths vs 0.19 torso lengths).",
+            "evidence": "main"
+          }
+        ],
+        "frame": 35,
+        "reference_frame": 22,
+        "contact_frame": 34,
+        "dtw_distance": 1.714933209069016,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "ok",
+        "spread": "single",
+        "expert_distance_percentile": 98.0392156862745,
+        "mirrored": false,
+        "window_coverage": 1.0,
+        "skipped_features": [],
+        "family": "smash",
+        "family_confidence": 0.5161240212619305,
+        "class_confidence": 0.5161240212619305
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 35,
+          "processing_frame": 35,
+          "timestamp_s": 1.9444444444444444,
+          "source_frame": 58,
+          "source_bracket": [
+            58,
+            59
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 1.9333333333333333,
+          "source_bracket_pts_s": [
+            1.9333333333333333,
+            1.9666666666666666
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 22,
+        "contact_frame": 34,
+        "highlighted_landmarks": [
+          16
+        ]
+      },
+      "reasons": {},
+      "timeline_fingerprint": "9b10b67f0eacdb54f1276b76cf7aa62f7b78e119cabc51a36ac5874f141fb27a"
+    },
+    {
+      "clip_id": "A8-005",
+      "minimum_frames_control": false,
+      "metadata_family": "backhand_volley",
+      "preprocessing": {
+        "source_frames": 72,
+        "source_pose_frames": 72,
+        "processing_frames": 44,
+        "fully_valid_frames": 43,
+        "fps": 18.0,
+        "source_fps": 30.0,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          43
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 43,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 1,
+        "index_matched_samples": 43,
+        "index_only_pose_rms": 0.040723759680986404
+      },
+      "classification": {
+        "family": "backhand_volley",
+        "family_probabilities": {
+          "forehand": 0.010080457949906457,
+          "backhand": 0.025508195351898227,
+          "serve": 0.006035641009252876,
+          "forehand_volley": 0.02093730528334466,
+          "backhand_volley": 0.934298147757848,
+          "smash": 0.0031402521540826456
+        },
+        "prediction": {
+          "stroke": "Backhand volley",
+          "probability": 0.934298147757848,
+          "probabilities": {
+            "Backhand": 0.009081960449596712,
+            "Backhand slice": 0.015300349846559888,
+            "Backhand volley": 0.934298147757848,
+            "Backhand with two hands": 0.0011258850557416267,
+            "Forehand flat": 0.002355789296113168,
+            "Forehand open stance": 0.0030949773089522146,
+            "Forehand slice": 0.004629691344841073,
+            "Forehand volley": 0.02093730528334466,
+            "Service flat": 0.0008529182626351902,
+            "Service kick": 0.0022701574924018546,
+            "Service slice": 0.0029125652542158305,
+            "Smash": 0.0031402521540826456
+          },
+          "top3": [
+            {
+              "stroke": "Backhand volley",
+              "probability": 0.934298147757848
+            },
+            {
+              "stroke": "Forehand volley",
+              "probability": 0.02093730528334466
+            },
+            {
+              "stroke": "Backhand slice",
+              "probability": 0.015300349846559888
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": true,
+          "num_frames": 43,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": true,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.2777777777777777,
+        "source_start_frame": 3,
+        "source_end_frame": 69
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 43,
+        "start_time_s": 0.0,
+        "frame_count": 43,
+        "processing_fps": 18.0,
+        "duration_s": 2.388888888888889,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "feedback_status": "no_major_difference",
+      "feedback": {
+        "status": "no_major_difference",
+        "stroke_type": "Backhand volley",
+        "sentence": "Your backhand volley is close to the expert reference on the measures that separate experts from beginners.",
+        "feedback": [],
+        "frame": 23,
+        "reference_frame": 18,
+        "contact_frame": 23,
+        "dtw_distance": 0.610624047256343,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "ok",
+        "spread": "single",
+        "expert_distance_percentile": 33.33333333333333,
+        "mirrored": true,
+        "window_coverage": 1.0,
+        "skipped_features": [],
+        "family": "backhand_volley",
+        "family_confidence": 0.934298147757848,
+        "class_confidence": 0.934298147757848
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 23,
+          "processing_frame": 23,
+          "timestamp_s": 1.2777777777777777,
+          "source_frame": 38,
+          "source_bracket": [
+            38,
+            39
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 1.2666666666666666,
+          "source_bracket_pts_s": [
+            1.2666666666666666,
+            1.3
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 18,
+        "contact_frame": 23,
+        "highlighted_landmarks": []
+      },
+      "reasons": {},
+      "timeline_fingerprint": "5f4f14a3710ff8e3263a0195bffadf352a28eea2c9f14237d9a96452de093315"
+    },
+    {
+      "clip_id": "A8-006",
+      "minimum_frames_control": false,
+      "metadata_family": "smash",
+      "preprocessing": {
+        "source_frames": 72,
+        "source_pose_frames": 72,
+        "processing_frames": 44,
+        "fully_valid_frames": 43,
+        "fps": 18.0,
+        "source_fps": 30.0,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          43
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 43,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 1,
+        "index_matched_samples": 43,
+        "index_only_pose_rms": 0.055128131061792374
+      },
+      "classification": {
+        "family": "smash",
+        "family_probabilities": {
+          "forehand": 0.028183296817587095,
+          "backhand": 0.02387719113336797,
+          "serve": 0.2849036889149694,
+          "forehand_volley": 0.01417237277996719,
+          "backhand_volley": 0.018544044656157627,
+          "smash": 0.630319411555926
+        },
+        "prediction": {
+          "stroke": "Smash",
+          "probability": 0.630319411555926,
+          "probabilities": {
+            "Backhand": 0.01982527718653297,
+            "Backhand slice": 0.0027406615645941637,
+            "Backhand volley": 0.018544044656157627,
+            "Backhand with two hands": 0.001311252382240835,
+            "Forehand flat": 0.0010020563503303492,
+            "Forehand open stance": 0.02064990908566955,
+            "Forehand slice": 0.006531331381587198,
+            "Forehand volley": 0.01417237277996719,
+            "Service flat": 0.1281523251347115,
+            "Service kick": 0.1027606025674513,
+            "Service slice": 0.053990761212806625,
+            "Smash": 0.630319411555926
+          },
+          "top3": [
+            {
+              "stroke": "Smash",
+              "probability": 0.630319411555926
+            },
+            {
+              "stroke": "Service flat",
+              "probability": 0.1281523251347115
+            },
+            {
+              "stroke": "Service kick",
+              "probability": 0.1027606025674513
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": false,
+          "num_frames": 43,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": true,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.2777777777777777,
+        "source_start_frame": 3,
+        "source_end_frame": 69
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 43,
+        "start_time_s": 0.0,
+        "frame_count": 43,
+        "processing_fps": 18.0,
+        "duration_s": 2.388888888888889,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "feedback_status": "ok",
+      "feedback": {
+        "status": "ok",
+        "stroke_type": "Smash",
+        "sentence": "After the estimated contact, your free (non-racket) hand doesn't go as high as the experts' (-0.97 torso lengths vs 1.00 torso lengths).",
+        "feedback": [
+          {
+            "feature": "free_wrist_height_max",
+            "description": "highest point of the free (non-racket) hand",
+            "player_value": -0.9708987474441528,
+            "expert_median": 1.0045987367630005,
+            "expert_q25": 0.9737749099731445,
+            "expert_q75": 1.0821537971496582,
+            "z": -14.310322197824215,
+            "direction": "lower",
+            "phase": "after the estimated contact",
+            "frame": 32,
+            "sentence": "After the estimated contact, your free (non-racket) hand doesn't go as high as the experts' (-0.97 torso lengths vs 1.00 torso lengths).",
+            "evidence": "main"
+          },
+          {
+            "feature": "shoulder_turn",
+            "description": "shoulder turn (lower = more rotation)",
+            "player_value": 0.6658241152763367,
+            "expert_median": 0.11058562994003296,
+            "expert_q25": 0.07444892078638077,
+            "expert_q75": 0.17678488790988922,
+            "z": 6.708774858901283,
+            "direction": "higher",
+            "phase": "before the estimated contact",
+            "frame": 12,
+            "sentence": "Before the estimated contact, you turn your shoulders less than the experts (turn ratio 0.67 vs 0.11; lower = more turn).",
+            "evidence": "main"
+          },
+          {
+            "feature": "hip_turn",
+            "description": "hip turn (lower = more rotation)",
+            "player_value": 0.7415156960487366,
+            "expert_median": 0.11487782001495361,
+            "expert_q25": 0.042945168912410736,
+            "expert_q75": 0.3534115254878998,
+            "z": 3.5610528344202614,
+            "direction": "higher",
+            "phase": "before the estimated contact",
+            "frame": 11,
+            "sentence": "Before the estimated contact, you turn your hips less than the experts (turn ratio 0.74 vs 0.11; lower = more turn).",
+            "evidence": "main"
+          }
+        ],
+        "frame": 32,
+        "reference_frame": 32,
+        "contact_frame": 24,
+        "dtw_distance": 1.79660965473435,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "ok",
+        "spread": "single",
+        "expert_distance_percentile": 100.0,
+        "mirrored": false,
+        "window_coverage": 1.0,
+        "skipped_features": [],
+        "family": "smash",
+        "family_confidence": 0.630319411555926,
+        "class_confidence": 0.630319411555926
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 32,
+          "processing_frame": 32,
+          "timestamp_s": 1.7777777777777777,
+          "source_frame": 53,
+          "source_bracket": [
+            53,
+            54
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 1.7666666666666666,
+          "source_bracket_pts_s": [
+            1.7666666666666666,
+            1.8
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 32,
+        "contact_frame": 24,
+        "highlighted_landmarks": [
+          16
+        ]
+      },
+      "reasons": {},
+      "timeline_fingerprint": "5f4f14a3710ff8e3263a0195bffadf352a28eea2c9f14237d9a96452de093315"
+    },
+    {
+      "clip_id": "A8-039",
+      "minimum_frames_control": false,
+      "metadata_family": "forehand_volley",
+      "preprocessing": {
+        "source_frames": 53,
+        "source_pose_frames": 53,
+        "processing_frames": 30,
+        "fully_valid_frames": 30,
+        "fps": 18.0,
+        "source_fps": 31.837,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          30
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 30,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 0,
+        "index_matched_samples": 30,
+        "index_only_pose_rms": 0.07288158684968948
+      },
+      "classification": {
+        "family": "forehand_volley",
+        "family_probabilities": {
+          "forehand": 0.002900490518802701,
+          "backhand": 0.008744765639926688,
+          "serve": 0.0014384854259182922,
+          "forehand_volley": 0.9853879809379578,
+          "backhand_volley": 0.0001997307173626043,
+          "smash": 0.0013285544700346965
+        },
+        "prediction": {
+          "stroke": "Forehand volley",
+          "probability": 0.9853879809379578,
+          "probabilities": {
+            "Backhand": 0.0019727114596273473,
+            "Backhand slice": 0.006442301387481178,
+            "Backhand volley": 0.0001997307173626043,
+            "Backhand with two hands": 0.00032975279281816203,
+            "Forehand flat": 0.000129513704771785,
+            "Forehand open stance": 0.000612367867207031,
+            "Forehand slice": 0.0021586089468238847,
+            "Forehand volley": 0.9853879809379578,
+            "Service flat": 0.00048226199790595464,
+            "Service kick": 0.00039786436012404874,
+            "Service slice": 0.0005583590678882889,
+            "Smash": 0.0013285544700346965
+          },
+          "top3": [
+            {
+              "stroke": "Forehand volley",
+              "probability": 0.9853879809379578
+            },
+            {
+              "stroke": "Backhand slice",
+              "probability": 0.006442301387481178
+            },
+            {
+              "stroke": "Forehand slice",
+              "probability": 0.0021586089468238847
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": true,
+          "num_frames": 30,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": true,
+        "classification_status": "classified",
+        "classification_warnings": [
+          "Candidate is 1.67 s at 18 FPS, outside the Streams training range (2–8 s at 8–19 FPS). The prediction may be unreliable."
+        ]
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 1.5555555555555556,
+        "source_start_frame": 3,
+        "source_end_frame": 50
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 30,
+        "start_time_s": 0.0,
+        "frame_count": 30,
+        "processing_fps": 18.0,
+        "duration_s": 1.6666666666666667,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      "feedback_status": "insufficient_evidence",
+      "feedback": {
+        "status": "insufficient_evidence",
+        "stroke_type": "Forehand volley",
+        "sentence": "Technique feedback for the forehand volley isn't available yet: in our evaluation, the measured movements did not reliably tell experts from beginners for this stroke. The expert pose is shown for comparison only.",
+        "feedback": [],
+        "frame": 3,
+        "reference_frame": 10,
+        "contact_frame": 3,
+        "dtw_distance": 0.9717308411906678,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "low",
+        "spread": "single",
+        "expert_distance_percentile": 92.15686274509804,
+        "mirrored": true,
+        "window_coverage": 0.5,
+        "skipped_features": [],
+        "family": "forehand_volley",
+        "family_confidence": 0.9853879809379578,
+        "class_confidence": 0.9853879809379578
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 3,
+          "processing_frame": 3,
+          "timestamp_s": 0.16666666666666666,
+          "source_frame": 5,
+          "source_bracket": [
+            5,
+            6
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 0.15704997330150453,
+          "source_bracket_pts_s": [
+            0.15704997330150453,
+            0.18845996796180545
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 10,
+        "contact_frame": 3,
+        "highlighted_landmarks": []
+      },
+      "reasons": {},
+      "timeline_fingerprint": "256555f9c9e23b5b1094ba946392e8fe8b27e821b0d649eb23e1b5f168792809"
+    },
+    {
+      "clip_id": "A8-007",
+      "minimum_frames_control": false,
+      "metadata_family": "backhand",
+      "preprocessing": {
+        "source_frames": 111,
+        "source_pose_frames": 111,
+        "processing_frames": 41,
+        "fully_valid_frames": 41,
+        "fps": 18.0,
+        "source_fps": 48.97,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          41
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 41,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 0,
+        "index_matched_samples": 41,
+        "index_only_pose_rms": 0.14517249166965485
+      },
+      "classification": {
+        "family": "smash",
+        "family_probabilities": {
+          "forehand": 0.34963700660894875,
+          "backhand": 0.04011418093674971,
+          "serve": 0.13316632656885,
+          "forehand_volley": 0.08373635126433024,
+          "backhand_volley": 0.003997589321443229,
+          "smash": 0.38934860130151117
+        },
+        "prediction": {
+          "stroke": "Smash",
+          "probability": 0.38934860130151117,
+          "probabilities": {
+            "Backhand": 0.012067740355026519,
+            "Backhand slice": 0.02321781439241022,
+            "Backhand volley": 0.003997589321443229,
+            "Backhand with two hands": 0.004828626189312976,
+            "Forehand flat": 0.04105155042755844,
+            "Forehand open stance": 0.2832210498551528,
+            "Forehand slice": 0.025364406326237564,
+            "Forehand volley": 0.08373635126433024,
+            "Service flat": 0.013766390397601452,
+            "Service kick": 0.104630748120447,
+            "Service slice": 0.014769188050801556,
+            "Smash": 0.38934860130151117
+          },
+          "top3": [
+            {
+              "stroke": "Smash",
+              "probability": 0.38934860130151117
+            },
+            {
+              "stroke": "Forehand open stance",
+              "probability": 0.2832210498551528
+            },
+            {
+              "stroke": "Service kick",
+              "probability": 0.104630748120447
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": true,
+          "num_frames": 41,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": false,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.1666666666666665,
+        "source_start_frame": 5,
+        "source_end_frame": 107
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 41,
+        "start_time_s": 0.0,
+        "frame_count": 41,
+        "processing_fps": 18.0,
+        "duration_s": 2.2777777777777777,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      "feedback_status": "uncertain_stroke",
+      "feedback": {
+        "status": "uncertain_stroke",
+        "stroke_type": "Smash",
+        "sentence": "I'm not sure which stroke this was (best guess: smash, 39%), so no technique feedback is given.",
+        "feedback": [],
+        "frame": null,
+        "reference_frame": null,
+        "family": "smash",
+        "family_confidence": 0.38934860130151117,
+        "class_confidence": 0.38934860130151117
+      },
+      "visualization_status": "unavailable",
+      "visualization": {
+        "frame": null,
+        "player_context": null,
+        "reference_frame": null,
+        "contact_frame": null,
+        "highlighted_landmarks": []
+      },
+      "reasons": {
+        "visualization": [
+          "Comparison withheld by Part C"
+        ]
+      },
+      "timeline_fingerprint": "dc58deb266f816a5f476ddda44031d19fec11ca6ff59a6839442cb8c01c1333f"
+    },
+    {
+      "clip_id": "A8-008",
+      "minimum_frames_control": false,
+      "metadata_family": "backhand",
+      "preprocessing": {
+        "source_frames": 128,
+        "source_pose_frames": 128,
+        "processing_frames": 45,
+        "fully_valid_frames": 45,
+        "fps": 18.0,
+        "source_fps": 51.544,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          45
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 45,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 0,
+        "index_matched_samples": 45,
+        "index_only_pose_rms": 0.23344986140727997
+      },
+      "classification": {
+        "family": "forehand",
+        "family_probabilities": {
+          "forehand": 0.49254055832473875,
+          "backhand": 0.08309976565457569,
+          "serve": 0.10522953613569068,
+          "forehand_volley": 0.13404953673792383,
+          "backhand_volley": 0.014537645591190085,
+          "smash": 0.170542963159581
+        },
+        "prediction": {
+          "stroke": "Forehand open stance",
+          "probability": 0.4097841394444307,
+          "probabilities": {
+            "Backhand": 0.055940231385951236,
+            "Backhand slice": 0.021926965564489365,
+            "Backhand volley": 0.014537645591190085,
+            "Backhand with two hands": 0.005232568704135096,
+            "Forehand flat": 0.03579492358646045,
+            "Forehand open stance": 0.4097841394444307,
+            "Forehand slice": 0.0469614952938476,
+            "Forehand volley": 0.13404953673792383,
+            "Service flat": 0.017222383899934357,
+            "Service kick": 0.0576681774109602,
+            "Service slice": 0.03033897482479612,
+            "Smash": 0.170542963159581
+          },
+          "top3": [
+            {
+              "stroke": "Forehand open stance",
+              "probability": 0.4097841394444307
+            },
+            {
+              "stroke": "Smash",
+              "probability": 0.170542963159581
+            },
+            {
+              "stroke": "Forehand volley",
+              "probability": 0.13404953673792383
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": true,
+          "num_frames": 45,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": false,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.388888888888889,
+        "source_start_frame": 5,
+        "source_end_frame": 124
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 45,
+        "start_time_s": 0.0,
+        "frame_count": 45,
+        "processing_fps": 18.0,
+        "duration_s": 2.5,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ]
+      },
+      "feedback_status": "uncertain_stroke",
+      "feedback": {
+        "status": "uncertain_stroke",
+        "stroke_type": "Forehand open stance",
+        "sentence": "I'm not sure which stroke this was (best guess: forehand, 49%), so no technique feedback is given.",
+        "feedback": [],
+        "frame": null,
+        "reference_frame": null,
+        "family": "forehand",
+        "family_confidence": 0.49254055832473875,
+        "class_confidence": 0.4097841394444307
+      },
+      "visualization_status": "unavailable",
+      "visualization": {
+        "frame": null,
+        "player_context": null,
+        "reference_frame": null,
+        "contact_frame": null,
+        "highlighted_landmarks": []
+      },
+      "reasons": {
+        "visualization": [
+          "Comparison withheld by Part C"
+        ]
+      },
+      "timeline_fingerprint": "216d064b958d801956645ca7a2ff765088feb178b25d694f692a9e03a20bb659"
+    },
+    {
+      "clip_id": "A8-017",
+      "minimum_frames_control": false,
+      "metadata_family": "backhand_volley",
+      "preprocessing": {
+        "source_frames": 50,
+        "source_pose_frames": 50,
+        "processing_frames": 19,
+        "fully_valid_frames": 18,
+        "fps": 18.0,
+        "source_fps": 49.587,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          18
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 18,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 1,
+        "index_matched_samples": 18,
+        "index_only_pose_rms": 0.1751868575811386
+      },
+      "classification": {
+        "family": "smash",
+        "family_probabilities": {
+          "forehand": 0.15309424076258438,
+          "backhand": 0.07058074952154433,
+          "serve": 0.19484517521990105,
+          "forehand_volley": 0.16428734799652983,
+          "backhand_volley": 0.19979213139352697,
+          "smash": 0.21740034183797735
+        },
+        "prediction": {
+          "stroke": "Smash",
+          "probability": 0.21740034183797735,
+          "probabilities": {
+            "Backhand": 0.06433838370382243,
+            "Backhand slice": 0.004018950574163682,
+            "Backhand volley": 0.19979213139352697,
+            "Backhand with two hands": 0.0022234152435582173,
+            "Forehand flat": 0.0026020163980623083,
+            "Forehand open stance": 0.14031498449700544,
+            "Forehand slice": 0.010177239867516619,
+            "Forehand volley": 0.16428734799652983,
+            "Service flat": 0.009076962443941738,
+            "Service kick": 0.014952234343885115,
+            "Service slice": 0.1708159784320742,
+            "Smash": 0.21740034183797735
+          },
+          "top3": [
+            {
+              "stroke": "Smash",
+              "probability": 0.21740034183797735
+            },
+            {
+              "stroke": "Backhand volley",
+              "probability": 0.19979213139352697
+            },
+            {
+              "stroke": "Service slice",
+              "probability": 0.1708159784320742
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": false,
+          "num_frames": 18,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": false,
+        "classification_status": "classified",
+        "classification_warnings": [
+          "Candidate is 1.00 s at 18 FPS, outside the Streams training range (2–8 s at 8–19 FPS). The prediction may be unreliable."
+        ]
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 0.8888888888888888,
+        "source_start_frame": 5,
+        "source_end_frame": 45
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 18,
+        "start_time_s": 0.0,
+        "frame_count": 18,
+        "processing_fps": 18.0,
+        "duration_s": 1.0,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "feedback_status": "uncertain_stroke",
+      "feedback": {
+        "status": "uncertain_stroke",
+        "stroke_type": "Smash",
+        "sentence": "I'm not sure which stroke this was (best guess: smash, 22%), so no technique feedback is given.",
+        "feedback": [],
+        "frame": null,
+        "reference_frame": null,
+        "family": "smash",
+        "family_confidence": 0.21740034183797735,
+        "class_confidence": 0.21740034183797735
+      },
+      "visualization_status": "unavailable",
+      "visualization": {
+        "frame": null,
+        "player_context": null,
+        "reference_frame": null,
+        "contact_frame": null,
+        "highlighted_landmarks": []
+      },
+      "reasons": {
+        "visualization": [
+          "Comparison withheld by Part C"
+        ]
+      },
+      "timeline_fingerprint": "2ff4dde61db2f94b8e875ba03b701239d5f589f7b33a022798b42b216ff71365"
+    },
+    {
+      "clip_id": "A8-079",
+      "minimum_frames_control": false,
+      "metadata_family": "serve",
+      "preprocessing": {
+        "source_frames": 90,
+        "source_pose_frames": 90,
+        "processing_frames": 55,
+        "fully_valid_frames": 54,
+        "fps": 18.0,
+        "source_fps": 29.848,
+        "cut_frames": [],
+        "usable_span": [
+          0,
+          54
+        ],
+        "first_pts": 0.0,
+        "vfr": false
+      },
+      "existing_a8_comparison": {
+        "a8_frames": 54,
+        "a8_fps": 18.0,
+        "processing_frame_delta": 1,
+        "index_matched_samples": 54,
+        "index_only_pose_rms": 0.09668970853090286
+      },
+      "classification": {
+        "family": "serve",
+        "family_probabilities": {
+          "forehand": 0.022793496871917302,
+          "backhand": 0.022667849791239668,
+          "serve": 0.720936729140476,
+          "forehand_volley": 0.05013587923247087,
+          "backhand_volley": 0.0015050464764582532,
+          "smash": 0.1819609986462941
+        },
+        "prediction": {
+          "stroke": "Service kick",
+          "probability": 0.6620770171284676,
+          "probabilities": {
+            "Backhand": 0.01758789785991392,
+            "Backhand slice": 0.0031074397290164293,
+            "Backhand volley": 0.0015050464764582532,
+            "Backhand with two hands": 0.001972512202309318,
+            "Forehand flat": 0.0038416219804275897,
+            "Forehand open stance": 0.015455357624887256,
+            "Forehand slice": 0.0034965172666024578,
+            "Forehand volley": 0.05013587923247087,
+            "Service flat": 0.047201900993665426,
+            "Service kick": 0.6620770171284676,
+            "Service slice": 0.01165781101834303,
+            "Smash": 0.1819609986462941
+          },
+          "top3": [
+            {
+              "stroke": "Service kick",
+              "probability": 0.6620770171284676
+            },
+            {
+              "stroke": "Smash",
+              "probability": 0.1819609986462941
+            },
+            {
+              "stroke": "Forehand volley",
+              "probability": 0.05013587923247087
+            }
+          ],
+          "model": "streams",
+          "members": [
+            "cnn1d_JBM_seed42",
+            "cnn1d_JBM_seed43",
+            "cnn1d_JBM_seed44",
+            "stgcn_JM_seed42",
+            "stgcn_JM_seed43",
+            "stgcn_JM_seed44"
+          ],
+          "commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+          "mirrored": false,
+          "num_frames": 54,
+          "fps": 18.0,
+          "device": "cpu"
+        },
+        "family_agreement": true,
+        "classification_status": "classified",
+        "classification_warnings": null
+      },
+      "supplied_test_interval": {
+        "start_time_s": 0.1111111111111111,
+        "end_time_s": 2.888888888888889,
+        "source_start_frame": 3,
+        "source_end_frame": 87
+      },
+      "candidate": {
+        "start_processing_frame": 0,
+        "end_processing_frame": 54,
+        "start_time_s": 0.0,
+        "frame_count": 54,
+        "processing_fps": 18.0,
+        "duration_s": 3.0,
+        "stroke_to_processing": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53
+        ]
+      },
+      "feedback_status": "ok",
+      "feedback": {
+        "status": "ok",
+        "stroke_type": "Service kick",
+        "sentence": "After the estimated contact, your free (non-racket) hand doesn't go as high as the experts' (0.42 torso lengths vs 1.00 torso lengths).",
+        "feedback": [
+          {
+            "feature": "free_wrist_height_max",
+            "description": "highest point of the free (non-racket) hand",
+            "player_value": 0.41662007570266724,
+            "expert_median": 1.0043425559997559,
+            "expert_q25": 0.9348345994949341,
+            "expert_q75": 1.0610463619232178,
+            "z": -5.6185191471189775,
+            "direction": "lower",
+            "phase": "after the estimated contact",
+            "frame": 42,
+            "sentence": "After the estimated contact, your free (non-racket) hand doesn't go as high as the experts' (0.42 torso lengths vs 1.00 torso lengths).",
+            "evidence": "main"
+          }
+        ],
+        "frame": 42,
+        "reference_frame": 30,
+        "contact_frame": 31,
+        "dtw_distance": 2.464701705747801,
+        "input_fps": 18.0,
+        "analysis_fps": 18.0,
+        "evidence": "ok",
+        "spread": "single",
+        "expert_distance_percentile": 100.0,
+        "mirrored": false,
+        "window_coverage": 1.0,
+        "skipped_features": [],
+        "family": "serve",
+        "family_confidence": 0.720936729140476,
+        "class_confidence": 0.6620770171284676
+      },
+      "visualization_status": "comparison",
+      "visualization": {
+        "frame": {
+          "stroke_frame": 42,
+          "processing_frame": 42,
+          "timestamp_s": 2.3333333333333335,
+          "source_frame": 69,
+          "source_bracket": [
+            69,
+            70
+          ],
+          "source_mapping": "bracket",
+          "source_frame_pts_s": 2.311712677566336,
+          "source_bracket_pts_s": [
+            2.311712677566336,
+            2.345215759849906
+          ]
+        },
+        "player_context": null,
+        "reference_frame": 30,
+        "contact_frame": 31,
+        "highlighted_landmarks": [
+          16
+        ]
+      },
+      "reasons": {},
+      "timeline_fingerprint": "e9c54d306c3b19eb57fbf7207fbed675ecaa8889c1895a9f7dfb3b540599839c"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "reports_verified": 12,
+  "desktop_layouts_verified": 12,
+  "narrow_layouts_verified": 12,
+  "playback_reports_verified": 12,
+  "browser_seek_checks": 40,
+  "synthetic": {
+    "multiple": true,
+    "zero": true,
+    "long": true,
+    "nonzero_pts": true
+  },
+  "nonzero_vfr": {
+    "source_start": 0.15,
+    "expected_relative_seek": 0.2,
+    "actual_relative_seek": 0.2
+  },
+  "scientific_results_unchanged": true,
+  "preview_timelines_verified": 12,
+  "original_crop_codec": "MPEG-4 Part 2",
+  "browser_preview_codec": "H.264",
+  "browser": "Microsoft Edge, headless",
+  "screenshots": "Player footage omitted in publication-safe screenshots."
+}

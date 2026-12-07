@@ -1,0 +1,150 @@
+{
+  "validation_source_commit": "59f5e83740952bc663a4d083b9624f011cfe87ea",
+  "models": {
+    "pose_model": {
+      "file": "pose_landmarker_lite.task",
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+    },
+    "streams_training_commit": "dac4ca6f988a1604eea55e1ff3f9b3077741a6bd",
+    "streams_manifest": {
+      "file": "manifest.json",
+      "sha256": "073f6f0c6dd5c3d725deb5abbdcdc36be4de68f78409f43c40915091d7f542ff"
+    },
+    "streams_checkpoints": [
+      {
+        "file": "cnn1d_JBM_seed42.pt",
+        "sha256": "e74050497b1914508dcaf14490b7dcb95b45fefca2c94e6e864fcbd8ffd13101"
+      },
+      {
+        "file": "cnn1d_JBM_seed43.pt",
+        "sha256": "2e7e629a8e30c12097dafb5a02c5998e3e56b7a482433fda9bf0ece5d2a8497f"
+      },
+      {
+        "file": "cnn1d_JBM_seed44.pt",
+        "sha256": "994763bf74f77d99b99edc5d4295647deb45ef9358718d52822a0b68f3f16a64"
+      },
+      {
+        "file": "stgcn_JM_seed42.pt",
+        "sha256": "6110a95f683bcb4de65c45877204e43f457a4da89dfe20c6434beb65d237bdb2"
+      },
+      {
+        "file": "stgcn_JM_seed43.pt",
+        "sha256": "84c82aa248a79f977fd0223a0ebefb868bf11f6d1f2bc29c8fb2b9ca8028bf7f"
+      },
+      {
+        "file": "stgcn_JM_seed44.pt",
+        "sha256": "0f0c500065bac12b4f2a2ffbf6348eff5d7b5c928cc96ce71a4966876d31a1d4"
+      }
+    ]
+  },
+  "references": {
+    "Backhand": {
+      "file": "backhand.npz",
+      "sha256": "15b75c17c9b35f7fbbe3969ef782cbea245ae895929b89dfa8bc3c8b520044f8"
+    },
+    "Backhand slice": {
+      "file": "backhand_slice.npz",
+      "sha256": "90a9ea184e21f12b1aa831dc5b074f69942ecaf92682b55a6a39027d68f7cc10"
+    },
+    "Backhand volley": {
+      "file": "backhand_volley.npz",
+      "sha256": "2d38f311034e7cf4ab88f408ce089dfa31b31b4b22c1db76ea4a0b4eb6243f39"
+    },
+    "Backhand with two hands": {
+      "file": "backhand_with_two_hands.npz",
+      "sha256": "0533bea1a75db5a52a5c322934ca61156267b69aca62f0b7d8b77da465f3f5a9"
+    },
+    "Forehand flat": {
+      "file": "forehand_flat.npz",
+      "sha256": "61c5f7d7ffa981bc6a7d132a66a98b7b4ecc6da6fbf57e6398a893a3489c9359"
+    },
+    "Forehand open stance": {
+      "file": "forehand_open_stance.npz",
+      "sha256": "26556a55bfd1e5e00d5b914d7da3a4ed9f77254b1092c9139b81bddf6c2d3127"
+    },
+    "Forehand slice": {
+      "file": "forehand_slice.npz",
+      "sha256": "f55cc955d3c73b1146c4a8abc1fa5e191664e1003c27b8f0237a19a245b36b5b"
+    },
+    "Forehand volley": {
+      "file": "forehand_volley.npz",
+      "sha256": "634567e273cc292857f9d8e3721c0e18ad341e0a60266bd350e43e24f41a251b"
+    },
+    "Service flat": {
+      "file": "service_flat.npz",
+      "sha256": "ca34e6dcaccf977e09c945f07b8402399c5cd3b71e54b8436238cd47e5e383d5"
+    },
+    "Service kick": {
+      "file": "service_kick.npz",
+      "sha256": "710926b5ba7077847faa59fc268f6e98ce994520087dcb6a81fe8a29e4751ff1"
+    },
+    "Service slice": {
+      "file": "service_slice.npz",
+      "sha256": "afac6c22039d479234f83ecc2f752f59e06c9d567b95af542f61055e7a3e52e1"
+    },
+    "Smash": {
+      "file": "smash.npz",
+      "sha256": "306518e3ebc3e9fdf1411a29929b7fc5dcebca877b56983f4fedcb327ba810e3"
+    }
+  },
+  "feedback_statistics": [
+    {
+      "file": "c1_player_features.csv",
+      "sha256": "20fff6b312a8ad0205b872bf37b249d32ce25ba787dee10cf4ae14d4d7f0de6b"
+    },
+    {
+      "file": "c1_stroke_features.csv",
+      "sha256": "a95b641c9c5d7f3330da8cdd44438f6ba70de5e9e6ade3205c6f6700196cc1fd"
+    },
+    {
+      "file": "c2_selected_features.json",
+      "sha256": "a41e4502af0edb6616e5d5040974e90eebc68c287823e98abdcdf37af02c53b5"
+    }
+  ],
+  "feedback_gates": {
+    "min_family_confidence": 0.5,
+    "allow_low_evidence": false,
+    "minimum_window_coverage": 0.9,
+    "spread": "single"
+  },
+  "input_image_size": [
+    640,
+    480
+  ],
+  "preprocessing": {
+    "fps": 18.0,
+    "max_source_gap": 0.25,
+    "cut_threshold": 0.22
+  },
+  "interval_origin": "supplied controlled test inputs",
+  "visualization_size": [
+    1120,
+    720
+  ],
+  "dependencies": {
+    "numpy": "2.3.4",
+    "opencv-python": null,
+    "mediapipe": "1.2.2",
+    "torch": "2.9.1+cpu",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "Pillow": "13.0.0"
+  },
+  "a8_labels_sha256": "c4ad250e44ace029b9dd7fce4b54446c723298618a45d010566cba18bbf5966b",
+  "presentation_source_report_fingerprints": [
+    "ad7e3d772b19a818134b31573c9b2455d71ace23f4ff45e79b207a3e5c4e20c4",
+    "166a4e1c34b21d64e07e8aa10b259435ea1ee7d35924f715afaccd173e1e162f",
+    "dbdd5443b4ac773154d3bd661adec887ef164f4cdc9d89b41ace6e62cc0ea712",
+    "c029bb5762959229a23e66632c8b4f406260a12daf4b190fea70c74dc672d2ea",
+    "6648e2ea9445b5758f42ec18a1f55702b551a1e6906b0994b1b9ebbf06827952",
+    "ff01de943ac0b5d85a143d3f02653651ebe4bd178244ad2406160096242bab6e",
+    "3533b5f1329d2af92bb00f5737c57ce0df53574a6fd4d34c38d4f09d92dca617",
+    "b4541e1fba24b8bbe4f9e8abf922c7c48acc2133682a0981dc87361759293e8f",
+    "16bbc2d9b7057aa5938cfde3522da0086aa310ac5d27398db36d009447949343",
+    "81253a095edd99da10fba217f552bd9c51abc808481f5bbb3debc7ed235e88f7",
+    "62e8fead2b39a561baf55c64f8c02070f7120747c0b3278adc7f55971472edf9",
+    "beaeb1030d79da6bb7f61d025b3045494d931e0d41081e891ce789c99e650361"
+  ]
+}

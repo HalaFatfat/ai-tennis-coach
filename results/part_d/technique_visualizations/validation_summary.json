@@ -1,0 +1,154 @@
+{
+  "dataset": "Reused authorized A8 isolated clips",
+  "protocol": "Local D6 software and visualization validation",
+  "independent_held_out_evaluation": false,
+  "results": {
+    "attempted": 111,
+    "processed": 111,
+    "predicted_families": {
+      "forehand": 24,
+      "backhand": 25,
+      "serve": 27,
+      "smash": 12,
+      "backhand_volley": 11,
+      "forehand_volley": 12
+    },
+    "metadata_matches": 68,
+    "feedback_statuses": {
+      "ok": 22,
+      "no_major_difference": 29,
+      "uncertain_stroke": 35,
+      "insufficient_evidence": 25
+    },
+    "comparisons": 76,
+    "highlighted": 22,
+    "by_metadata_family": {
+      "forehand": {
+        "attempted": 17,
+        "processed": 17,
+        "predicted_families": {
+          "forehand": 15,
+          "serve": 1,
+          "backhand": 1
+        },
+        "metadata_matches": 15,
+        "feedback_statuses": {
+          "ok": 2,
+          "insufficient_evidence": 11,
+          "uncertain_stroke": 4
+        },
+        "comparisons": 13,
+        "highlighted": 2
+      },
+      "backhand": {
+        "attempted": 17,
+        "processed": 17,
+        "predicted_families": {
+          "backhand": 12,
+          "forehand": 5
+        },
+        "metadata_matches": 12,
+        "feedback_statuses": {
+          "ok": 5,
+          "uncertain_stroke": 6,
+          "insufficient_evidence": 2,
+          "no_major_difference": 4
+        },
+        "comparisons": 11,
+        "highlighted": 5
+      },
+      "serve": {
+        "attempted": 18,
+        "processed": 18,
+        "predicted_families": {
+          "serve": 17,
+          "smash": 1
+        },
+        "metadata_matches": 17,
+        "feedback_statuses": {
+          "no_major_difference": 12,
+          "ok": 5,
+          "uncertain_stroke": 1
+        },
+        "comparisons": 17,
+        "highlighted": 5
+      },
+      "forehand_volley": {
+        "attempted": 19,
+        "processed": 19,
+        "predicted_families": {
+          "smash": 2,
+          "forehand_volley": 7,
+          "backhand": 6,
+          "backhand_volley": 2,
+          "forehand": 2
+        },
+        "metadata_matches": 7,
+        "feedback_statuses": {
+          "ok": 4,
+          "insufficient_evidence": 9,
+          "no_major_difference": 3,
+          "uncertain_stroke": 3
+        },
+        "comparisons": 16,
+        "highlighted": 4
+      },
+      "backhand_volley": {
+        "attempted": 21,
+        "processed": 21,
+        "predicted_families": {
+          "backhand_volley": 9,
+          "backhand": 3,
+          "smash": 1,
+          "serve": 1,
+          "forehand_volley": 5,
+          "forehand": 2
+        },
+        "metadata_matches": 9,
+        "feedback_statuses": {
+          "no_major_difference": 4,
+          "uncertain_stroke": 12,
+          "ok": 2,
+          "insufficient_evidence": 3
+        },
+        "comparisons": 9,
+        "highlighted": 2
+      },
+      "smash": {
+        "attempted": 19,
+        "processed": 19,
+        "predicted_families": {
+          "smash": 8,
+          "serve": 8,
+          "backhand": 3
+        },
+        "metadata_matches": 8,
+        "feedback_statuses": {
+          "ok": 4,
+          "no_major_difference": 6,
+          "uncertain_stroke": 9
+        },
+        "comparisons": 10,
+        "highlighted": 4
+      }
+    }
+  },
+  "visualization_errors": 0,
+  "duration_outside_streams_range": 66,
+  "frame_mapping": "Cleaned stroke-local frames. No exact mapping to unavailable original video.",
+  "example_records": {
+    "forehand-corrective-feedback.png": "A8-001",
+    "backhand-corrective-feedback.png": "A8-002",
+    "serve-no-major-difference.png": "A8-003",
+    "forehand-volley-insufficient-evidence.png": "A8-039",
+    "backhand-volley-corrective-feedback.png": "A8-017",
+    "smash-corrective-feedback.png": "A8-006",
+    "uncertain-stroke-feedback-withheld.png": "A8-007",
+    "forehand-volley-classification-error.png": "A8-004"
+  },
+  "layout_audit": {
+    "renders": 111,
+    "text_boxes": 879,
+    "clipped_or_overlapping_boxes": 0
+  }
+}

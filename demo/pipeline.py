@@ -12,6 +12,7 @@ from demo.annotation_session import identifier, probe_video, source_sha256
 from demo.demo_assets import dependency_versions, inspect_assets, problem
 from demo.demo_output import publish_report, strict_json
 from demo.overlay import TimelineContext, render_feedback
+from demo.playback import prepare_preview
 from detector.continuous import extract_continuous, preprocess_continuous
 from detector.run_detector import infer_for_detector
 from detector.window_pipeline import artifact_stage, read_npz
@@ -197,7 +198,8 @@ def coach_event(event, stroke, indices, processing, readiness, stage, size, need
             np.savez_compressed(stage / path, **arrays)
             event["feedback_poses_path"] = path.as_posix()
         visual = render_feedback(result, stroke_frame_count=len(indices), stroke_label=event["prediction"]["stroke"],
-                                 timeline=TimelineContext(indices, processing), size=size, output_path=stage / relative)
+                                 timeline=TimelineContext(indices, processing), size=size, output_path=stage / relative,
+                                 prediction=event["prediction"])
     except Exception as error:
         event["visualization_status"] = "failed"
         event["reasons"]["visualization"] = problem(error)
@@ -288,7 +290,7 @@ def execute(stage, video, settings, metadata, context_frames, size, cache_dir, v
 
 
 def run_demo(settings, video, output_dir, run_id, *, context_frames=4, size=(960, 600),
-             cache_dir=None, verified_player_id=None):
+             cache_dir=None, verified_player_id=None, browser_preview=False, ffmpeg=None):
     """Run offline inference on an unseen recording and publish an immutable report."""
     identifier(run_id, "Demo run ID")
     if type(context_frames) is not int or context_frames < 0:
@@ -314,6 +316,8 @@ def run_demo(settings, video, output_dir, run_id, *, context_frames=4, size=(960
         (stage / "visualizations").mkdir(parents=True)
         events, status = execute(stage, video, settings, metadata, context_frames, size, cache_dir, verified_player_id)
         source = metadata["readiness"]["assets"]["video"]
+        if browser_preview and "timeline" in metadata:
+            metadata["playback"] = prepare_preview(video, stage, settings.ffprobe, ffmpeg)
         if source["status"] == "available" and source_sha256(video) != source["sha256"]:
             raise ValueError("Source video changed before demo publication")
         summary = publish_report(stage, target, video, metadata, events, status)

@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark; --ink: #edf4fc; --subtle: #a8bfd6; --line: #29415a;
+  --panel: #122034; --accent: #76dded;
+  font: 15px/1.5 system-ui, sans-serif; background: #0a1220; color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main { width: min(1480px, 100%); margin: auto; padding: clamp(14px, 3vw, 40px); }
+header, .section-heading, .ruler, .nav, footer nav, .seeks { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+header, .section-heading, .ruler { justify-content: space-between; }
+header { margin-bottom: 1.5rem; }
+header p, .filename { overflow-wrap: anywhere; color: var(--subtle); }
+.run { text-align: right; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; }
+h2 { font-size: 1.2rem; } h3 { font-size: 1rem; }
+p { margin-block: .45rem; }
+.muted, .ruler, #seek-status { color: var(--subtle); }
+.card, .metrics > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; min-width: 0; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(115px,1fr)); gap: .65rem; margin: 1rem 0; }
+.metrics strong { display: block; font-size: 1.65rem; }
+.metrics span { color: var(--subtle); font-size: .87rem; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem; align-items: start; margin-block: 1rem; }
+video, .skeleton img { display: block; width: 100%; height: auto; border-radius: 9px; margin: .8rem 0; }
+video { max-height: 63vh; background: #080e18; object-fit: contain; }
+.pill { padding: .24rem .65rem; border: 1px solid var(--line); border-radius: 99px; color: var(--accent); font-size: .82rem; }
+.track { position: relative; height: 32px; background: #0b1727; border-radius: 6px; margin-top: .85rem; }
+.track button { position: absolute; top: 6px; height: 20px; min-width: 3px; padding: 0; border: 0; border-radius: 4px; background: #4679a5; }
+.track button[aria-pressed="true"] { background: var(--accent); outline: 1px solid #e1fbff; }
+.moment { position: absolute; top: 2px; bottom: 2px; width: 3px; background: #ffc56f; pointer-events: none; }
+.ruler { font-variant-numeric: tabular-nums; font-size: .8rem; margin: .25rem 0 .65rem; }
+.event-list { display: grid; gap: .35rem; max-height: 15rem; overflow: auto; }
+.event-row { display: grid; grid-template-columns: .55fr 1.25fr 1.4fr .8fr 1fr; gap: .55rem; text-align: left; width: 100%; }
+.event-row[aria-pressed="true"] { border-color: var(--accent); background: #1c3852; }
+button { cursor: pointer; font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: .4rem .62rem; background: #182c42; }
+button:disabled { cursor: default; opacity: .45; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+.prediction { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
+.prediction div { padding: .7rem; background: #0d1a2c; border-radius: 8px; }
+.prediction span, .prediction small { display: block; color: var(--subtle); }
+.prediction strong { font-size: 1.12rem; display: block; overflow-wrap: anywhere; }
+.probabilities { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: .4rem; }
+.probabilities li { background: #182c42; padding: .35rem .55rem; border-radius: 6px; }
+.probabilities b { color: var(--accent); white-space: nowrap; }
+.feedback, .skeleton { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .9rem; }
+.feedback h3, .skeleton h3 { display: inline-block; margin-right: .55rem; }
+.notice { border-left: 3px solid #ffc56f; padding: .35rem .65rem; background: #2c241b; }
+details { margin-top: .6rem; }
+summary { cursor: pointer; color: var(--subtle); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28rem; overflow: auto; }
+@media (max-width: 780px) {
+  .workspace { grid-template-columns: 1fr; }
+  .run { text-align: left; }
+  .event-row { grid-template-columns: 1fr 1fr; }
+  video { max-height: 52vh; }
+}

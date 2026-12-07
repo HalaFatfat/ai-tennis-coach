@@ -17,6 +17,9 @@ def main(argv=None):
     parser.add_argument("--pose-model", type=Path)
     parser.add_argument("--classifier-dir", type=Path)
     parser.add_argument("--ffprobe", default="ffprobe")
+    parser.add_argument("--ffmpeg", help="FFmpeg executable for browser preview generation")
+    parser.add_argument("--browser-preview", action="store_true",
+                        help="Create a timing-verified H.264 preview if the source needs one")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--run-id")
@@ -68,7 +71,8 @@ def main(argv=None):
 
     report = run_demo(settings, args.video, args.output_dir or root / "continuous_videos" / "demos", args.run_id,
                       context_frames=args.context_frames, size=tuple(args.size), cache_dir=args.cache_dir,
-                      verified_player_id=args.verified_player_id)
+                      verified_player_id=args.verified_player_id, browser_preview=args.browser_preview,
+                      ffmpeg=args.ffmpeg)
     print(json.dumps(report, indent=2, allow_nan=False))
     return 0 if report["status"] in {"complete", "zero_events"} else 1
 

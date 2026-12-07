@@ -230,6 +230,22 @@ def test_saving_errors_are_explicit(result, tmp_path):
         render_feedback(result, stroke_frame_count=5, output_path=tmp_path / "missing" / "preview.png")
 
 
+def test_panel_insets_and_optional_confidence(result, drawn_text):
+    result.update(family="forehand", family_confidence=.82)
+    output = render_feedback(result, stroke_frame_count=5,
+                             prediction={"stroke": "Forehand flat", "probability": .62})
+    assert any("family 82.0%" in label and "class 62.0%" in label for _, label, _ in drawn_text)
+    assert any("Feedback landmarks" in label for _, label, _ in drawn_text)
+    for color in (overlay.PLAYER_COLOR, overlay.REFERENCE_COLOR):
+        y, x = np.where(np.all(output.image == color, axis=2))
+        assert x.min() >= 22 and x.max() < output.image.shape[1] - 20
+        assert y.min() >= 20 and y.max() < output.image.shape[0] - 30
+    drawn_text.clear()
+    result.pop("family_confidence")
+    render_feedback(result, stroke_frame_count=5)
+    assert not any("%" in label for _, label, _ in drawn_text)
+
+
 @pytest.mark.parametrize(("key", "value", "expected"), [
     ("player_pose", None, "Player pose unavailable"),
     ("player_pose", np.zeros((33, 3)), "Player pose must be a numeric 23 x 3 array"),

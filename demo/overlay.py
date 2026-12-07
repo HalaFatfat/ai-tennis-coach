@@ -180,7 +180,7 @@ def _project(poses, width, height):
     # Scale before computing the bounds to avoid overflow for finite outliers.
     low = np.minimum((points / extent).min(axis=0), -1 / extent)
     high = np.maximum((points / extent).max(axis=0), 1 / extent)
-    scale = min((width - 24) / (high[0] - low[0]), (height - 24) / (high[1] - low[1]))
+    scale = min((width - 48) / (high[0] - low[0]), (height - 48) / (high[1] - low[1]))
     center = (low + high) / 2
     return [
         {} if pose is None else dict(zip(
@@ -238,7 +238,7 @@ def _wrap_text(text, font, width):
 
 
 def render_feedback(result, *, stroke_frame_count, stroke_label=None, timeline=None,
-                    size=(960, 600), output_path=None):
+                    size=(960, 600), output_path=None, prediction=None):
     """Render a Part C result using zero-based indices.
 
     Part C raises FileNotFoundError for missing references. A caller that
@@ -282,38 +282,59 @@ def render_feedback(result, *, stroke_frame_count, stroke_label=None, timeline=N
 
     highlights = _highlight_ids(result) if frame is not None and player is not None else ()
     label = result.get("stroke_type") or stroke_label or "Stroke type unavailable"
-    summary = "Comparison" if player is not None and expert is not None else "Comparison unavailable"
-    if status == "insufficient_evidence":
-        summary += " | Insufficient evidence for technique feedback"
+    summary = {"ok": "Technique feedback", "no_major_difference": "No major difference",
+               "insufficient_evidence": "Insufficient evidence for technique feedback",
+               "uncertain_stroke": "Stroke uncertain · Feedback withheld",
+               "missing_reference": "Expert reference unavailable"}[status]
+    if player is None or expert is None:
+        summary += " | Comparison unavailable"
     sentence = result.get("sentence") or ""
     # DejaVu Sans ships with Matplotlib and supports Part C's degree signs.
     font_path = Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf"
     font = ImageFont.truetype(str(font_path), 16)
+    title = ImageFont.truetype(str(font_path.with_name("DejaVuSans-Bold.ttf")), 24)
     frame_text = _frame_text(frame, reference, contact)
     if player_context is not None:
         frame_text += f" | Player context: {_frame_text(player_context, None, None)}"
+    confidence = []
+    if result.get("family") and result.get("family_confidence") is not None:
+        confidence.append(f'{result["family"].replace("_", " ").title()} family {result["family_confidence"]:.1%}')
+    if prediction and prediction.get("stroke") and prediction.get("probability") is not None:
+        confidence.append(f'{prediction["stroke"]} class {prediction["probability"]:.1%}')
     lines = []
-    for value in (f"{label}  |  {summary}", sentence, frame_text, *reasons):
-        lines.extend(_wrap_text(value, font, width - 32))
-    y = 10 + 20 * len(lines)
-    if height - y < 100:
+    for value, style, color in (
+        (label, title, (239, 245, 252)), (sentence, font, (224, 233, 246)),
+        (summary, font, (116, 209, 232)), ("  |  ".join(confidence), font, (170, 193, 216)),
+        (frame_text, font, (170, 193, 216)), *((r, font, (170, 193, 216)) for r in reasons),
+        ("Amber rings · Feedback landmarks" if highlights else "", font, HIGHLIGHT_COLOR[::-1]),
+    ):
+        lines.extend((line, style, color) for line in _wrap_text(value, style, width - 48))
+    y = 20 + sum(style.size + 6 for _, style, _ in lines)
+    if height - y < 130:
         raise ValueError("Output dimensions are too small for the feedback text")
-    image = np.full((height, width, 3), (26, 24, 22), dtype=np.uint8)
-    panel_width = width // 2
-    panel_top = y + 22
+    image = np.full((height, width, 3), (29, 22, 15), dtype=np.uint8)
+    panel_width = (width - 60) // 2
+    offsets = (22, 38 + panel_width)
+    panel_top = y + 42
+    panel_height = height - panel_top - 20
+    for x in offsets:
+        cv2.rectangle(image, (x, y), (x + panel_width - 1, height - 20), (48, 36, 26), -1)
     if player is not None or expert is not None:
-        projected = _project((player, expert), panel_width, height - panel_top)
+        projected = _project((player, expert), panel_width, panel_height)
         edges = mediapipe_edges()
         for i, (points, color) in enumerate(zip(projected, (PLAYER_COLOR, REFERENCE_COLOR))):
-            panel = image[panel_top:, i * panel_width:(i + 1) * panel_width]
+            x = offsets[i]
+            panel = image[panel_top:panel_top + panel_height, x:x + panel_width]
             _draw_pose(panel, points, edges, color, {J[joint] for joint in highlights})
     canvas = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
     draw = ImageDraw.Draw(canvas)
-    for i, line in enumerate(lines):
-        draw.text((16, 10 + i * 20), line, font=font, fill=(232, 232, 232))
-    draw.text((16, y), "Player" if player is not None else "Player unavailable",
+    cursor = 16
+    for line, style, color in lines:
+        draw.text((24, cursor), line, font=style, fill=color)
+        cursor += style.size + 6
+    draw.text((offsets[0] + 14, y + 10), "Player" if player is not None else "Player unavailable",
               font=font, fill=PLAYER_COLOR[::-1])
-    draw.text((panel_width + 16, y), "Normalized expert reference" if expert is not None
+    draw.text((offsets[1] + 14, y + 10), "Normalized expert reference" if expert is not None
               else "Expert reference unavailable", font=font, fill=REFERENCE_COLOR[::-1])
     image = cv2.cvtColor(np.asarray(canvas), cv2.COLOR_RGB2BGR)
     if output_path is not None:

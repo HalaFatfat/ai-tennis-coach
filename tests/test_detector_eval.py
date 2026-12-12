@@ -1,19 +1,22 @@
 import json
 from dataclasses import asdict
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import torch
 
 from demo.annotation_session import AnnotationSession, Interval, VideoTimeline, recording_for
 from detector import dataset, evaluation_pipeline as pipeline, window_pipeline
 from detector.cnn_detector import CNNConfig, CNNDetector
 from detector.continuous import PreprocessConfig
-from detector.detector_training import development_folds, load_development
+from detector.detector_training import TrainingConfig, development_folds, load_development
 from detector.evaluate_detector import Event, evaluate_events, match_events, metrics, temporal_iou
 from detector.inference import PostprocessConfig
 from detector.make_windows import WindowConfig
 from detector.motion_baseline import MotionDetector
-from detector.run_detector import approve_detector, fold_summary, save_detector
+from detector.run_detector import (approve_detector, fold_summary, load_detector, refit_cnn, save_detector,
+                                   verify_training_membership)
 from detector.split_dataset import SplitConfig, generate
 
 
@@ -174,6 +177,50 @@ def published_fixture(tmp_path, monkeypatch, request):
         approve_detector(detector, base / 'detectors' / (kind + '-approved'), post, basis='development_window')
     calls.clear()
     return root, base, pose, calls
+
+
+def test_full_development_refit_preserves_fixed_epoch_and_evaluation_lineage(published_fixture):
+    root, base, pose, calls = published_fixture
+    tensors, rows, groups, provenance = load_development(root, 'v0_pilot', 'baseline')
+    folder = base / 'detectors'
+    model, post, parent = load_detector(folder / 'cnn')
+    training = dict(config=asdict(TrainingConfig(batch_size=3, epochs=6)), best_epoch=2)
+    source = folder / 'refit-source'
+    save_detector(source, model, provenance, post, development=parent['development'],
+                  calibration=parent['calibration'], training=training)
+    frozen = folder / 'refit-settings'
+    temporal = PostprocessConfig(.6, smoothing_seconds=.15)
+    approve_detector(source, frozen, temporal, basis='development_temporal')
+    args = SimpleNamespace(from_run=source.name, inherit_from_run=frozen.name, device='cpu')
+    first, second = folder / 'refit-a', folder / 'refit-b'
+    report = refit_cnn(args, first, tensors, rows, groups, provenance)
+    other = refit_cnn(args, second, tensors, rows, groups, provenance)
+    assert calls == []
+    assert report['training'] == other['training']
+    assert len(tensors['labels']) == 6
+    assert report['training']['optimizer_updates'] == 4
+    assert report['training']['validation_metrics'] is None
+    assert report['training']['checkpoint_epoch'] == 2
+    assert all(set(row) == {'epoch', 'train_loss'} for row in report['training']['history'])
+    assert report['development']['training']['recordings'] == ['P1', 'P2']
+    assert report['development']['validation'] is None
+    assert (first / 'weights.pt').read_bytes() != (source / 'weights.pt').read_bytes()
+    a, _, _ = load_detector(first)
+    b, _, _ = load_detector(second)
+    assert all(torch.equal(value, b.state_dict()[key]) for key, value in a.state_dict().items())
+    with pytest.raises(ValueError, match='inherited temporal'):
+        approve_detector(first, folder / 'bad-refit', post, basis='inherited_development_temporal')
+    approved = folder / 'refit-approved'
+    approve_detector(first, approved, temporal, basis='inherited_development_temporal')
+    _, _, manifest = load_detector(approved, require_approved=True)
+    assert (first / 'weights.pt').read_bytes() == (approved / 'weights.pt').read_bytes()
+    with pytest.raises(ValueError, match='exactly the verified development'):
+        verify_training_membership(manifest, [*rows, dict(recording_id='P3')], tensors['labels'], groups)
+    _, entries, _, _, inputs = pipeline.official_context(
+        root, 'v0_pilot', 'baseline', {'motion': 'motion-approved', 'cnn': approved.name},
+        pose, 'mock', [.5], .5)
+    assert [e.recording.recording_id for e in entries] == ['P3']
+    assert inputs['experiment'] == 'supplementary_repeated_held_out_full_development_refit'
 
 
 def test_heldout_rejects_unapproved_and_incompatible_artifacts(published_fixture):

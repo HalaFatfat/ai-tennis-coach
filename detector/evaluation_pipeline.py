@@ -21,7 +21,10 @@ from detector.evaluate_detector import (
 )
 from detector.inference import PostprocessConfig
 from detector.make_windows import WindowConfig
-from detector.run_detector import infer_for_detector, load_detector, read_configuration, restore_validation, validate_contract
+from detector.run_detector import (
+    infer_for_detector, load_detector, read_configuration, restore_validation, validate_contract,
+    verify_training_membership,
+)
 from detector.split_dataset import read_split_artifacts, validate_assignments, write_csv
 from detector.window_pipeline import ALGORITHM as D3_ALGORITHM, artifact_stage, check_artifact, read_npz
 
@@ -101,13 +104,15 @@ def official_context(root, version, window_run, detector_runs, pose_model, ffpro
         model, _, manifest = load_detector(folder, training_provenance=provenance, require_approved=True)
         if model.detector_type != kind or provenance['pose_model_sha256'] != pose_sha:
             raise ValueError(f'Incompatible approved {kind} detector or pose-model checksum')
-        restore_validation(manifest['development'], rows, tensors['labels'], groups)
+        verify_training_membership(manifest, rows, tensors['labels'], groups)
         models[kind], manifests[kind] = model, dict(manifest, run_id=run)
     names = {row['recording_id'] for row in assignments if row['split'] == 'test'}
     entries = selected_entries(root, base, names, records, split, ffprobe)
     reference = build_reference(entries)
     inputs = evaluation_inputs(version, split, entries, manifests, thresholds, primary, 'held_out', pose_sha, reference)
     inputs['window_run'] = window_run
+    if manifests['cnn']['development'].get('mode') == 'full_development_refit':
+        inputs['experiment'] = 'supplementary_repeated_held_out_full_development_refit'
     return base, entries, reference, models, inputs
 
 
@@ -264,6 +269,8 @@ def save_official(output, inputs, reference, predictions, coverage):
         complete = all(report['complete'] for report in comparison.values())
         status.update(complete=complete, status='complete' if complete else 'incomplete',
                       valid_final_comparison=complete)
+        if 'experiment' in inputs:
+            status.update(experiment=inputs['experiment'], valid_final_comparison=False)
         json_file(stage / 'comparison.json', dict(primary=inputs['primary'], detectors=comparison, **status))
 
     artifact_stage(output, inputs, build, OFFICIAL_FILES)
@@ -276,6 +283,8 @@ def development_context(root, version, window_run, detector_run, pose_model, ffp
     tensors, rows, groups, provenance = load_development(root, version, window_run)
     model, post, manifest = load_detector(base / 'detectors' / identifier(detector_run, 'Detector run ID'),
                                          training_provenance=provenance)
+    if manifest['development'].get('mode') == 'full_development_refit':
+        raise ValueError('Refitted detector has no independent validation partition for calibration')
     selected = restore_validation(manifest['development'], rows, tensors['labels'], groups)
     development = {row['recording_id'] for row in assignments if row['split'] == 'development'}
     if not selected or not selected <= development:

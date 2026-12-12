@@ -1,0 +1,5 @@
+protocol,population,population_count,classifiable,correct,accuracy_among_classifiable,correct_over_population
+controlled_ground_truth_boundaries,all_held_out_annotations,41,34,10,0.29411764705882354,0.24390243902439024
+exploratory_automatic_repeated_held_out,all_held_out_annotations,41,12,1,0.08333333333333333,0.024390243902439025
+controlled_ground_truth_boundaries,same_12_automatic_matches,12,10,1,0.1,0.08333333333333333
+exploratory_automatic_repeated_held_out,same_12_automatic_matches,12,12,1,0.08333333333333333,0.08333333333333333

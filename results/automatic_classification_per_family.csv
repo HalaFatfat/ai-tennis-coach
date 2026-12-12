@@ -1,0 +1,7 @@
+threshold,stroke_family,truth_count,matched_count,missed_count,recall,mean_iou,undefined,matched_classified,matched_correct,conditional_accuracy,end_to_end_stroke_success
+0.5,forehand,11,3,8,0.2727272727272727,0.6509143504692098,{},3,1,0.3333333333333333,0.09090909090909091
+0.5,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",0,0,,0.0
+0.5,serve,4,2,2,0.5,0.523469929049797,{},2,0,0.0,0.0
+0.5,forehand_volley,7,5,2,0.7142857142857143,0.6822649366461818,{},5,0,0.0,0.0
+0.5,backhand_volley,8,2,6,0.25,0.5346065989847708,{},2,0,0.0,0.0
+0.5,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",0,0,,0.0

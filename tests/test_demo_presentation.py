@@ -9,6 +9,7 @@ import pytest
 from demo.annotation_session import VideoTimeline
 from demo.demo_output import publish_report, report_page, validate_report
 from demo import playback
+from evaluation.evaluate_automatic_strokes import verify_report
 
 
 def report_event(name, start, end, frame=None):
@@ -18,6 +19,26 @@ def report_event(name, start, end, frame=None):
     if frame is not None:
         event["visualization"] = {"frame": {"timestamp_s": frame, "source_mapping": "bracket"}}
     return event
+
+
+def test_frozen_report_can_be_verified_with_relocated_source(tmp_path):
+    source = tmp_path / "source.mp4"
+    source.write_bytes(b"original")
+    stage = tmp_path / "staging"
+    stage.mkdir()
+    target = tmp_path / "report"
+    metadata = {"readiness": {"assets": {"video": {
+        "status": "available", "path": str(source),
+        "sha256": playback.source_sha256(source),
+    }}}}
+    publish_report(stage, target, source, metadata, [], "zero_events")
+    original = validate_report(target)
+    relocated = tmp_path / "relocated.mp4"
+    source.rename(relocated)
+    assert verify_report(target, relocated) == original
+    relocated.write_bytes(b"different recording")
+    with pytest.raises(ValueError, match="source checksum"):
+        verify_report(target, relocated)
 
 
 def test_proportional_long_timeline_controlled_offsets_and_empty_page(tmp_path):

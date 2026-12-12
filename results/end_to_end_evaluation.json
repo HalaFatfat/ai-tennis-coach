@@ -1,0 +1,899 @@
+{
+  "protocol": "exploratory_automatic_repeated_held_out",
+  "detection": [
+    {
+      "threshold": 0.3,
+      "level": "overall",
+      "group": "pooled_micro",
+      "tp": 14,
+      "fp": 9,
+      "fn": 27,
+      "prediction_count": 23,
+      "truth_count": 41,
+      "precision": 0.6086956521739131,
+      "recall": 0.34146341463414637,
+      "f1": 0.4375,
+      "mean_iou": 0.5846643213207902,
+      "median_iou": 0.5607692307692302,
+      "mean_abs_start_error_s": 0.38226190476190575,
+      "mean_abs_end_error_s": 0.31373015873015986,
+      "boundary_support": 14,
+      "truth_seconds": 37.578333333333326,
+      "predicted_seconds": 75.20333333333338,
+      "eligible_reviewed_seconds": 125.90833333333333,
+      "fp_per_reviewed_minute": 4.288834469521477,
+      "missed_stroke_rate": 0.6585365853658537,
+      "undefined": {}
+    },
+    {
+      "threshold": 0.5,
+      "level": "overall",
+      "group": "pooled_micro",
+      "tp": 12,
+      "fp": 11,
+      "fn": 29,
+      "prediction_count": 23,
+      "truth_count": 41,
+      "precision": 0.5217391304347826,
+      "recall": 0.2926829268292683,
+      "f1": 0.375,
+      "mean_iou": 0.6233517325589728,
+      "median_iou": 0.602644230769231,
+      "mean_abs_start_error_s": 0.2397222222222232,
+      "mean_abs_end_error_s": 0.33152777777777914,
+      "boundary_support": 12,
+      "truth_seconds": 37.578333333333326,
+      "predicted_seconds": 75.20333333333338,
+      "eligible_reviewed_seconds": 125.90833333333333,
+      "fp_per_reviewed_minute": 5.241908796081805,
+      "missed_stroke_rate": 0.7073170731707317,
+      "undefined": {}
+    },
+    {
+      "threshold": 0.7,
+      "level": "overall",
+      "group": "pooled_micro",
+      "tp": 1,
+      "fp": 22,
+      "fn": 40,
+      "prediction_count": 23,
+      "truth_count": 41,
+      "precision": 0.043478260869565216,
+      "recall": 0.024390243902439025,
+      "f1": 0.03125,
+      "mean_iou": 0.9709465791939974,
+      "median_iou": 0.9709465791939974,
+      "mean_abs_start_error_s": 0.01888888888889184,
+      "mean_abs_end_error_s": 0.015555555555557987,
+      "boundary_support": 1,
+      "truth_seconds": 37.578333333333326,
+      "predicted_seconds": 75.20333333333338,
+      "eligible_reviewed_seconds": 125.90833333333333,
+      "fp_per_reviewed_minute": 10.48381759216361,
+      "missed_stroke_rate": 0.975609756097561,
+      "undefined": {}
+    }
+  ],
+  "d5_matches_exact": true,
+  "accounting": {
+    "D05": {
+      "raw_predictions": 4,
+      "outside_predictions": 0,
+      "clipped_predictions": 0,
+      "evaluated_fragments": 4,
+      "raw_prediction_seconds": 25.66666666666667,
+      "ignored_prediction_seconds": 0.0
+    },
+    "D06": {
+      "raw_predictions": 3,
+      "outside_predictions": 0,
+      "clipped_predictions": 0,
+      "evaluated_fragments": 3,
+      "raw_prediction_seconds": 25.666666666666668,
+      "ignored_prediction_seconds": 0.0
+    },
+    "D07": {
+      "raw_predictions": 8,
+      "outside_predictions": 0,
+      "clipped_predictions": 0,
+      "evaluated_fragments": 8,
+      "raw_prediction_seconds": 11.11111111111111,
+      "ignored_prediction_seconds": 0.0
+    },
+    "D08": {
+      "raw_predictions": 8,
+      "outside_predictions": 0,
+      "clipped_predictions": 2,
+      "evaluated_fragments": 8,
+      "raw_prediction_seconds": 14.722222222222243,
+      "ignored_prediction_seconds": 1.9633333333333356
+    }
+  },
+  "end_to_end": {
+    "annotated_strokes": 41,
+    "evaluated_fragments": 23,
+    "matched": 12,
+    "matched_classified": 12,
+    "matched_correct": 1,
+    "detection_recall": 0.2926829268292683,
+    "classification_coverage": 1.0,
+    "conditional_accuracy": 0.08333333333333333,
+    "end_to_end_stroke_success": 0.024390243902439025,
+    "end_to_end_event_precision": 0.043478260869565216
+  },
+  "counting_convention": "Detection and correct-event precision count eligible fragments. Classification and feedback outcomes are counted once per original event.",
+  "fragmented_original_events": [],
+  "class_feedback": {
+    "raw_events": 23,
+    "classifiable": 23,
+    "unsupported": 0,
+    "classification_failures": 0,
+    "duration_or_fps_warnings": 17,
+    "feedback": {
+      "insufficient_evidence": 3,
+      "uncertain_stroke": 10,
+      "ok": 8,
+      "no_major_difference": 2
+    },
+    "visualization_failures": 0,
+    "comparisons": 13,
+    "corrective": 8
+  },
+  "feedback_cohorts": {
+    "matched_correct_family": {
+      "raw_events": 1,
+      "classifiable": 1,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 1,
+      "feedback": {
+        "insufficient_evidence": 1
+      },
+      "visualization_failures": 0,
+      "comparisons": 1,
+      "corrective": 0,
+      "event_ids": [
+        "D08/S0008"
+      ]
+    },
+    "matched_incorrect_family": {
+      "raw_events": 11,
+      "classifiable": 11,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 9,
+      "feedback": {
+        "insufficient_evidence": 2,
+        "uncertain_stroke": 4,
+        "no_major_difference": 1,
+        "ok": 4
+      },
+      "visualization_failures": 0,
+      "comparisons": 7,
+      "corrective": 4,
+      "event_ids": [
+        "D05/S0001",
+        "D05/S0004",
+        "D06/S0003",
+        "D07/S0002",
+        "D07/S0004",
+        "D07/S0005",
+        "D07/S0007",
+        "D07/S0008",
+        "D08/S0002",
+        "D08/S0005",
+        "D08/S0007"
+      ]
+    },
+    "matched_unclassified": {
+      "raw_events": 0,
+      "classifiable": 0,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 0,
+      "feedback": {},
+      "visualization_failures": 0,
+      "comparisons": 0,
+      "corrective": 0,
+      "event_ids": []
+    },
+    "unmatched": {
+      "raw_events": 11,
+      "classifiable": 11,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 7,
+      "feedback": {
+        "uncertain_stroke": 6,
+        "ok": 4,
+        "no_major_difference": 1
+      },
+      "visualization_failures": 0,
+      "comparisons": 5,
+      "corrective": 4,
+      "event_ids": [
+        "D05/S0002",
+        "D05/S0003",
+        "D06/S0001",
+        "D06/S0002",
+        "D07/S0001",
+        "D07/S0003",
+        "D07/S0006",
+        "D08/S0001",
+        "D08/S0003",
+        "D08/S0004",
+        "D08/S0006"
+      ]
+    }
+  },
+  "confusion": {
+    "forehand": {
+      "forehand": 1,
+      "backhand": 1,
+      "serve": 0,
+      "forehand_volley": 1,
+      "backhand_volley": 0,
+      "smash": 0
+    },
+    "backhand": {
+      "forehand": 0,
+      "backhand": 0,
+      "serve": 0,
+      "forehand_volley": 0,
+      "backhand_volley": 0,
+      "smash": 0
+    },
+    "serve": {
+      "forehand": 0,
+      "backhand": 0,
+      "serve": 0,
+      "forehand_volley": 0,
+      "backhand_volley": 1,
+      "smash": 1
+    },
+    "forehand_volley": {
+      "forehand": 2,
+      "backhand": 3,
+      "serve": 0,
+      "forehand_volley": 0,
+      "backhand_volley": 0,
+      "smash": 0
+    },
+    "backhand_volley": {
+      "forehand": 0,
+      "backhand": 2,
+      "serve": 0,
+      "forehand_volley": 0,
+      "backhand_volley": 0,
+      "smash": 0
+    },
+    "smash": {
+      "forehand": 0,
+      "backhand": 0,
+      "serve": 0,
+      "forehand_volley": 0,
+      "backhand_volley": 0,
+      "smash": 0
+    }
+  },
+  "candidate_frames": {
+    "min": 12.0,
+    "q1": 27.0,
+    "median": 32.0,
+    "q3": 75.0,
+    "max": 267.0
+  },
+  "candidate_duration_seconds": {
+    "min": 0.6666666666666666,
+    "q1": 1.5,
+    "median": 1.7777777777777777,
+    "q3": 4.166666666666666,
+    "max": 14.833333333333334
+  },
+  "predicted_family": {
+    "forehand_volley": 1,
+    "smash": 2,
+    "forehand": 6,
+    "backhand_volley": 2,
+    "serve": 2,
+    "backhand": 10
+  },
+  "feedback_by_predicted_family": {
+    "forehand": {
+      "raw_events": 6,
+      "classifiable": 6,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 6,
+      "feedback": {
+        "uncertain_stroke": 2,
+        "ok": 2,
+        "insufficient_evidence": 2
+      },
+      "visualization_failures": 0,
+      "comparisons": 4,
+      "corrective": 2
+    },
+    "backhand": {
+      "raw_events": 10,
+      "classifiable": 10,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 8,
+      "feedback": {
+        "ok": 6,
+        "uncertain_stroke": 4
+      },
+      "visualization_failures": 0,
+      "comparisons": 6,
+      "corrective": 6
+    },
+    "serve": {
+      "raw_events": 2,
+      "classifiable": 2,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 1,
+      "feedback": {
+        "uncertain_stroke": 1,
+        "no_major_difference": 1
+      },
+      "visualization_failures": 0,
+      "comparisons": 1,
+      "corrective": 0
+    },
+    "forehand_volley": {
+      "raw_events": 1,
+      "classifiable": 1,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 0,
+      "feedback": {
+        "insufficient_evidence": 1
+      },
+      "visualization_failures": 0,
+      "comparisons": 1,
+      "corrective": 0
+    },
+    "backhand_volley": {
+      "raw_events": 2,
+      "classifiable": 2,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 2,
+      "feedback": {
+        "no_major_difference": 1,
+        "uncertain_stroke": 1
+      },
+      "visualization_failures": 0,
+      "comparisons": 1,
+      "corrective": 0
+    },
+    "smash": {
+      "raw_events": 2,
+      "classifiable": 2,
+      "unsupported": 0,
+      "classification_failures": 0,
+      "duration_or_fps_warnings": 0,
+      "feedback": {
+        "uncertain_stroke": 2
+      },
+      "visualization_failures": 0,
+      "comparisons": 0,
+      "corrective": 0
+    }
+  },
+  "d6_comparison": {
+    "total": 41,
+    "classifiable": 34,
+    "correct": 10,
+    "paired_strokes": 12,
+    "paired_d6_classifiable": 10,
+    "paired_d6_correct": 1,
+    "paired_d7_classifiable": 12,
+    "paired_d7_correct": 1,
+    "paired_both_classifiable": 10,
+    "paired_both_correct": 1
+  },
+  "failure_modes": {
+    "misses_no_overlap": 4,
+    "misses_with_overlap": 25,
+    "multi_stroke_fragments": [
+      {
+        "prediction": {
+          "recording_id": "D05",
+          "event_id": "prediction-2.1",
+          "start": 2.7777777777777777,
+          "end": 9.61111111111111,
+          "family": "",
+          "original_prediction_id": "S0002"
+        },
+        "truth_ids": [
+          "truth-2",
+          "truth-3",
+          "truth-4"
+        ]
+      },
+      {
+        "prediction": {
+          "recording_id": "D06",
+          "event_id": "prediction-1.1",
+          "start": 0.0,
+          "end": 12.277777777777777,
+          "family": "",
+          "original_prediction_id": "S0001"
+        },
+        "truth_ids": [
+          "truth-1",
+          "truth-2",
+          "truth-3",
+          "truth-4",
+          "truth-5",
+          "truth-6",
+          "truth-7"
+        ]
+      },
+      {
+        "prediction": {
+          "recording_id": "D06",
+          "event_id": "prediction-2.1",
+          "start": 13.777777777777779,
+          "end": 26.0,
+          "family": "",
+          "original_prediction_id": "S0002"
+        },
+        "truth_ids": [
+          "truth-8",
+          "truth-9",
+          "truth-10",
+          "truth-11",
+          "truth-12",
+          "truth-13"
+        ]
+      },
+      {
+        "prediction": {
+          "recording_id": "D07",
+          "event_id": "prediction-3.1",
+          "start": 6.666666666666667,
+          "end": 10.444444444444445,
+          "family": "",
+          "original_prediction_id": "S0003"
+        },
+        "truth_ids": [
+          "truth-2",
+          "truth-3"
+        ]
+      },
+      {
+        "prediction": {
+          "recording_id": "D08",
+          "event_id": "prediction-4.1",
+          "start": 19.5,
+          "end": 23.29,
+          "family": "",
+          "original_prediction_id": "S0004"
+        },
+        "truth_ids": [
+          "truth-4",
+          "truth-5"
+        ]
+      },
+      {
+        "prediction": {
+          "recording_id": "D08",
+          "event_id": "prediction-6.1",
+          "start": 27.0,
+          "end": 30.833333333333336,
+          "family": "",
+          "original_prediction_id": "S0006"
+        },
+        "truth_ids": [
+          "truth-7",
+          "truth-8"
+        ]
+      }
+    ]
+  },
+  "annotated_family": [
+    {
+      "threshold": 0.5,
+      "stroke_family": "forehand",
+      "truth_count": 11,
+      "matched_count": 3,
+      "missed_count": 8,
+      "recall": 0.2727272727272727,
+      "mean_iou": 0.6509143504692098,
+      "undefined": {},
+      "matched_classified": 3,
+      "matched_correct": 1,
+      "conditional_accuracy": 0.3333333333333333,
+      "end_to_end_stroke_success": 0.09090909090909091
+    },
+    {
+      "threshold": 0.5,
+      "stroke_family": "backhand",
+      "truth_count": 5,
+      "matched_count": 0,
+      "missed_count": 5,
+      "recall": 0.0,
+      "mean_iou": null,
+      "undefined": {
+        "mean_iou": "no matched events"
+      },
+      "matched_classified": 0,
+      "matched_correct": 0,
+      "conditional_accuracy": null,
+      "end_to_end_stroke_success": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "stroke_family": "serve",
+      "truth_count": 4,
+      "matched_count": 2,
+      "missed_count": 2,
+      "recall": 0.5,
+      "mean_iou": 0.523469929049797,
+      "undefined": {},
+      "matched_classified": 2,
+      "matched_correct": 0,
+      "conditional_accuracy": 0.0,
+      "end_to_end_stroke_success": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "stroke_family": "forehand_volley",
+      "truth_count": 7,
+      "matched_count": 5,
+      "missed_count": 2,
+      "recall": 0.7142857142857143,
+      "mean_iou": 0.6822649366461818,
+      "undefined": {},
+      "matched_classified": 5,
+      "matched_correct": 0,
+      "conditional_accuracy": 0.0,
+      "end_to_end_stroke_success": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "stroke_family": "backhand_volley",
+      "truth_count": 8,
+      "matched_count": 2,
+      "missed_count": 6,
+      "recall": 0.25,
+      "mean_iou": 0.5346065989847708,
+      "undefined": {},
+      "matched_classified": 2,
+      "matched_correct": 0,
+      "conditional_accuracy": 0.0,
+      "end_to_end_stroke_success": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "stroke_family": "smash",
+      "truth_count": 6,
+      "matched_count": 0,
+      "missed_count": 6,
+      "recall": 0.0,
+      "mean_iou": null,
+      "undefined": {
+        "mean_iou": "no matched events"
+      },
+      "matched_classified": 0,
+      "matched_correct": 0,
+      "conditional_accuracy": null,
+      "end_to_end_stroke_success": 0.0
+    }
+  ],
+  "failures": [],
+  "missed_primary": [
+    {
+      "recording_id": "D05",
+      "event_id": "truth-2",
+      "start": 4.1033333333333335,
+      "end": 4.7716666666666665,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D05",
+      "event_id": "truth-3",
+      "start": 7.323333333333333,
+      "end": 7.958333333333333,
+      "family": "smash",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D05",
+      "event_id": "truth-4",
+      "start": 8.708333333333334,
+      "end": 9.326666666666666,
+      "family": "smash",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D05",
+      "event_id": "truth-5",
+      "start": 9.993333333333334,
+      "end": 10.895,
+      "family": "backhand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D05",
+      "event_id": "truth-6",
+      "start": 11.395,
+      "end": 12.195,
+      "family": "backhand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D05",
+      "event_id": "truth-7",
+      "start": 19.72,
+      "end": 20.12,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D05",
+      "event_id": "truth-8",
+      "start": 26.926666666666666,
+      "end": 28.511666666666667,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-1",
+      "start": 0.0,
+      "end": 1.435,
+      "family": "serve",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-2",
+      "start": 3.52,
+      "end": 4.705,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-3",
+      "start": 5.205,
+      "end": 6.073333333333333,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-4",
+      "start": 6.723333333333334,
+      "end": 7.508333333333334,
+      "family": "backhand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-5",
+      "start": 7.958333333333333,
+      "end": 8.475,
+      "family": "backhand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-6",
+      "start": 9.943333333333333,
+      "end": 10.543333333333333,
+      "family": "smash",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-7",
+      "start": 11.211666666666666,
+      "end": 12.111666666666666,
+      "family": "smash",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-8",
+      "start": 14.498333333333333,
+      "end": 15.398333333333333,
+      "family": "smash",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-9",
+      "start": 15.95,
+      "end": 16.683333333333334,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-10",
+      "start": 17.266666666666666,
+      "end": 17.751666666666665,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-11",
+      "start": 18.31833333333333,
+      "end": 19.203333333333333,
+      "family": "backhand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-12",
+      "start": 19.87,
+      "end": 20.821666666666665,
+      "family": "backhand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D06",
+      "event_id": "truth-13",
+      "start": 22.80666666666667,
+      "end": 23.723333333333333,
+      "family": "serve",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D07",
+      "event_id": "truth-2",
+      "start": 7.046666666666667,
+      "end": 7.913333333333333,
+      "family": "backhand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D07",
+      "event_id": "truth-3",
+      "start": 8.898333333333333,
+      "end": 10.166666666666666,
+      "family": "backhand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D07",
+      "event_id": "truth-6",
+      "start": 17.923333333333332,
+      "end": 18.525,
+      "family": "forehand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D08",
+      "event_id": "truth-1",
+      "start": 6.44,
+      "end": 7.24,
+      "family": "backhand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D08",
+      "event_id": "truth-3",
+      "start": 14.615,
+      "end": 15.866666666666667,
+      "family": "backhand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D08",
+      "event_id": "truth-4",
+      "start": 19.87,
+      "end": 20.62,
+      "family": "backhand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D08",
+      "event_id": "truth-5",
+      "start": 21.505,
+      "end": 22.371666666666666,
+      "family": "forehand",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D08",
+      "event_id": "truth-7",
+      "start": 27.393333333333334,
+      "end": 28.295,
+      "family": "forehand_volley",
+      "original_prediction_id": ""
+    },
+    {
+      "recording_id": "D08",
+      "event_id": "truth-8",
+      "start": 29.23,
+      "end": 30.14666666666667,
+      "family": "smash",
+      "original_prediction_id": ""
+    }
+  ],
+  "dashboard_validation": {
+    "D05": {
+      "status": "passed",
+      "browser": "Edg/158.0.4370.61",
+      "panels": 4,
+      "timelineMarkers": 4,
+      "imageCount": 4,
+      "duration": 30.981667,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fingerprint": "a019a6ef91c39fabfa50e6fdfa0286cdb7a7d2e7931065ce4bbc1adf6981a2e7",
+      "preview_frame_count": 1857,
+      "preview_timeline_fingerprint": "f6af3fe9b6014c48817ae35a6e57900bdf1b794eca2cf0b66608d8999bca106a",
+      "seek_checks": 10
+    },
+    "D06": {
+      "status": "passed",
+      "browser": "Edg/158.0.4370.61",
+      "panels": 3,
+      "timelineMarkers": 3,
+      "imageCount": 3,
+      "duration": 29.011667,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fingerprint": "39d4c03a5a4e9be1c3ae48c28ce655bc1de186060da1ea855fdaa495acb18de3",
+      "preview_frame_count": 1739,
+      "preview_timeline_fingerprint": "5035645ffac0e1b59982b1744ff1e64a56a8d4242b32d82c653322bdf39ba170",
+      "seek_checks": 12
+    },
+    "D07": {
+      "status": "passed",
+      "browser": "Edg/158.0.4370.61",
+      "panels": 8,
+      "timelineMarkers": 8,
+      "imageCount": 8,
+      "duration": 30.863333,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fingerprint": "8f823a3e10c19f51ec379bc1fd71c5f5f197415320df40706728286e5e0d00f7",
+      "preview_frame_count": 1847,
+      "preview_timeline_fingerprint": "3b32754345f4c729084991508b2897f0ce2777fd38a0e48382e7005efb2b6ee5",
+      "seek_checks": 24
+    },
+    "D08": {
+      "status": "passed",
+      "browser": "Edg/158.0.4370.61",
+      "panels": 8,
+      "timelineMarkers": 8,
+      "imageCount": 8,
+      "duration": 37.805,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "fingerprint": "45a94e1416804c36af249b8ae694edf1297496af2899db095b6e73cbb6b3b310",
+      "preview_frame_count": 2266,
+      "preview_timeline_fingerprint": "87b5bb0f744129fc99c315f8c645f5119fc7e88db154ccefc620f9ffdf1a7237",
+      "seek_checks": 26
+    }
+  },
+  "fingerprint": "0a47ef9ee9fa0cb1ad7b1cef425bdba19a47500f76796588043b97c24b9e0f47",
+  "family_order": [
+    "forehand",
+    "backhand",
+    "serve",
+    "forehand_volley",
+    "backhand_volley",
+    "smash"
+  ],
+  "interpretation": "Exploratory automatic evaluation on the same held-out players used in detector selection."
+}

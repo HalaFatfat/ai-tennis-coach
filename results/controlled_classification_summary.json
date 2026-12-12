@@ -1,0 +1,3090 @@
+{
+  "protocol": "Ground-truth-supplied continuous stroke intervals",
+  "fingerprint": "0dbf007d04d986f7fa8329da83c2db9ce3ad7477401f7725e11590c3577ce856",
+  "family_order": [
+    "forehand",
+    "backhand",
+    "serve",
+    "forehand_volley",
+    "backhand_volley",
+    "smash"
+  ],
+  "overall": {
+    "attempted": 131,
+    "classified": 111,
+    "correct": 31,
+    "unsupported": {
+      "invalid_pose_or_discontinuity": 20
+    },
+    "warnings": 106,
+    "below_two": 124,
+    "below_two_classified": 106,
+    "panels": 111,
+    "comparisons": 53,
+    "panel_statuses": {
+      "comparison": 53,
+      "unavailable": 58
+    },
+    "mapping_modes": {
+      "bracket": 49,
+      "exact": 4
+    },
+    "failures": [],
+    "feedback": {
+      "ok": 19,
+      "uncertain_stroke": 58,
+      "no_major_difference": 12,
+      "insufficient_evidence": 22,
+      "unavailable": 20
+    },
+    "feedback_correct": {
+      "no_major_difference": 5,
+      "insufficient_evidence": 11,
+      "uncertain_stroke": 11,
+      "ok": 4
+    },
+    "feedback_incorrect": {
+      "ok": 15,
+      "uncertain_stroke": 47,
+      "no_major_difference": 7,
+      "insufficient_evidence": 11
+    },
+    "reference_classes": {
+      "Service slice": 5,
+      "Backhand": 17,
+      "Forehand open stance": 23,
+      "Smash": 17,
+      "Backhand slice": 7,
+      "Backhand volley": 10,
+      "Service kick": 2,
+      "Forehand volley": 14,
+      "Backhand with two hands": 10,
+      "Forehand flat": 2,
+      "Forehand slice": 3,
+      "Service flat": 1
+    },
+    "grid_distribution": {
+      "all": {
+        "min": 8.0,
+        "q1": 14.0,
+        "median": 16.0,
+        "q3": 21.5,
+        "max": 61.0
+      },
+      "classified": {
+        "min": 8.0,
+        "q1": 14.0,
+        "median": 16.0,
+        "q3": 21.0,
+        "max": 61.0
+      },
+      "unsupported": {
+        "min": 12.0,
+        "q1": 14.75,
+        "median": 19.0,
+        "q3": 27.25,
+        "max": 41.0
+      }
+    },
+    "confusion": [
+      [
+        12,
+        11,
+        1,
+        9,
+        2,
+        1
+      ],
+      [
+        3,
+        5,
+        1,
+        3,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        0,
+        2,
+        4
+      ],
+      [
+        4,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        11,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        6,
+        2,
+        3,
+        0,
+        0,
+        9
+      ]
+    ],
+    "conditional_family_accuracy": 0.27927927927927926,
+    "correct_over_all_attempted": 0.2366412213740458
+  },
+  "partitions": {
+    "development": {
+      "attempted": 90,
+      "classified": 77,
+      "correct": 21,
+      "unsupported": {
+        "invalid_pose_or_discontinuity": 13
+      },
+      "warnings": 72,
+      "below_two": 84,
+      "below_two_classified": 72,
+      "panels": 77,
+      "comparisons": 36,
+      "panel_statuses": {
+        "comparison": 36,
+        "unavailable": 41
+      },
+      "mapping_modes": {
+        "bracket": 32,
+        "exact": 4
+      },
+      "failures": [],
+      "feedback": {
+        "ok": 12,
+        "uncertain_stroke": 41,
+        "no_major_difference": 8,
+        "insufficient_evidence": 16,
+        "unavailable": 13
+      },
+      "feedback_correct": {
+        "no_major_difference": 4,
+        "insufficient_evidence": 7,
+        "uncertain_stroke": 6,
+        "ok": 4
+      },
+      "feedback_incorrect": {
+        "ok": 8,
+        "uncertain_stroke": 35,
+        "no_major_difference": 4,
+        "insufficient_evidence": 9
+      },
+      "reference_classes": {
+        "Service slice": 4,
+        "Backhand": 10,
+        "Forehand open stance": 15,
+        "Smash": 11,
+        "Backhand slice": 6,
+        "Backhand volley": 5,
+        "Service kick": 2,
+        "Forehand volley": 10,
+        "Backhand with two hands": 8,
+        "Forehand flat": 2,
+        "Forehand slice": 3,
+        "Service flat": 1
+      },
+      "grid_distribution": {
+        "all": {
+          "min": 9.0,
+          "q1": 14.0,
+          "median": 17.0,
+          "q3": 22.0,
+          "max": 61.0
+        },
+        "classified": {
+          "min": 9.0,
+          "q1": 14.0,
+          "median": 17.0,
+          "q3": 22.0,
+          "max": 61.0
+        },
+        "unsupported": {
+          "min": 12.0,
+          "q1": 14.0,
+          "median": 17.0,
+          "q3": 26.0,
+          "max": 41.0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          10,
+          1,
+          6,
+          2,
+          1
+        ],
+        [
+          3,
+          5,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          5,
+          1,
+          3,
+          0,
+          0,
+          5
+        ]
+      ],
+      "recordings": {
+        "D01": {
+          "attempted": 15,
+          "classified": 14,
+          "correct": 7,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 1
+          },
+          "warnings": 14,
+          "below_two": 15,
+          "below_two_classified": 14,
+          "panels": 14,
+          "comparisons": 11,
+          "panel_statuses": {
+            "comparison": 11,
+            "unavailable": 3
+          },
+          "mapping_modes": {
+            "bracket": 10,
+            "exact": 1
+          },
+          "failures": [],
+          "feedback": {
+            "ok": 4,
+            "uncertain_stroke": 3,
+            "no_major_difference": 3,
+            "insufficient_evidence": 4,
+            "unavailable": 1
+          },
+          "feedback_correct": {
+            "no_major_difference": 2,
+            "insufficient_evidence": 4,
+            "uncertain_stroke": 1
+          },
+          "feedback_incorrect": {
+            "ok": 4,
+            "uncertain_stroke": 2,
+            "no_major_difference": 1
+          },
+          "reference_classes": {
+            "Service slice": 1,
+            "Backhand": 5,
+            "Forehand open stance": 4,
+            "Smash": 1,
+            "Backhand slice": 1,
+            "Backhand volley": 1,
+            "Service kick": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 12.5,
+              "median": 16.0,
+              "q3": 18.5,
+              "max": 25.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 12.25,
+              "median": 15.0,
+              "q3": 18.75,
+              "max": 25.0
+            },
+            "unsupported": {
+              "min": 16.0,
+              "q1": 16.0,
+              "median": 16.0,
+              "q3": 16.0,
+              "max": 16.0
+            }
+          },
+          "confusion": [
+            [
+              4,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "D02": {
+          "attempted": 15,
+          "classified": 11,
+          "correct": 3,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 4
+          },
+          "warnings": 11,
+          "below_two": 15,
+          "below_two_classified": 11,
+          "panels": 11,
+          "comparisons": 5,
+          "panel_statuses": {
+            "comparison": 5,
+            "unavailable": 6
+          },
+          "mapping_modes": {
+            "bracket": 5
+          },
+          "failures": [],
+          "feedback": {
+            "ok": 2,
+            "insufficient_evidence": 3,
+            "unavailable": 4,
+            "uncertain_stroke": 6
+          },
+          "feedback_correct": {
+            "insufficient_evidence": 2,
+            "ok": 1
+          },
+          "feedback_incorrect": {
+            "ok": 1,
+            "uncertain_stroke": 6,
+            "insufficient_evidence": 1
+          },
+          "reference_classes": {
+            "Smash": 2,
+            "Forehand volley": 4,
+            "Backhand": 2,
+            "Forehand open stance": 3
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 9.0,
+              "q1": 10.5,
+              "median": 11.0,
+              "q3": 13.5,
+              "max": 19.0
+            },
+            "classified": {
+              "min": 9.0,
+              "q1": 10.0,
+              "median": 11.0,
+              "q3": 11.5,
+              "max": 19.0
+            },
+            "unsupported": {
+              "min": 12.0,
+              "q1": 12.75,
+              "median": 13.5,
+              "q3": 14.75,
+              "max": 17.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              1,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "D03": {
+          "attempted": 6,
+          "classified": 4,
+          "correct": 0,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 2
+          },
+          "warnings": 3,
+          "below_two": 5,
+          "below_two_classified": 3,
+          "panels": 4,
+          "comparisons": 2,
+          "panel_statuses": {
+            "comparison": 2,
+            "unavailable": 2
+          },
+          "mapping_modes": {
+            "bracket": 2
+          },
+          "failures": [],
+          "feedback": {
+            "insufficient_evidence": 2,
+            "unavailable": 2,
+            "uncertain_stroke": 2
+          },
+          "feedback_correct": {},
+          "feedback_incorrect": {
+            "insufficient_evidence": 2,
+            "uncertain_stroke": 2
+          },
+          "reference_classes": {
+            "Forehand open stance": 4
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 21.0,
+              "q1": 24.75,
+              "median": 27.5,
+              "q3": 33.25,
+              "max": 37.0
+            },
+            "classified": {
+              "min": 24.0,
+              "q1": 26.25,
+              "median": 31.0,
+              "q3": 35.5,
+              "max": 37.0
+            },
+            "unsupported": {
+              "min": 21.0,
+              "q1": 22.75,
+              "median": 24.5,
+              "q3": 26.25,
+              "max": 28.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "D04": {
+          "attempted": 10,
+          "classified": 9,
+          "correct": 2,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 1
+          },
+          "warnings": 8,
+          "below_two": 8,
+          "below_two_classified": 8,
+          "panels": 9,
+          "comparisons": 2,
+          "panel_statuses": {
+            "unavailable": 7,
+            "comparison": 2
+          },
+          "mapping_modes": {
+            "bracket": 2
+          },
+          "failures": [],
+          "feedback": {
+            "unavailable": 1,
+            "uncertain_stroke": 7,
+            "no_major_difference": 2
+          },
+          "feedback_correct": {
+            "no_major_difference": 2
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 7
+          },
+          "reference_classes": {
+            "Forehand volley": 2,
+            "Service kick": 1,
+            "Smash": 4,
+            "Backhand volley": 2
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 15.0,
+              "q1": 19.75,
+              "median": 23.0,
+              "q3": 24.0,
+              "max": 61.0
+            },
+            "classified": {
+              "min": 15.0,
+              "q1": 19.0,
+              "median": 22.0,
+              "q3": 24.0,
+              "max": 61.0
+            },
+            "unsupported": {
+              "min": 41.0,
+              "q1": 41.0,
+              "median": 41.0,
+              "q3": 41.0,
+              "max": 41.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "D09": {
+          "attempted": 5,
+          "classified": 5,
+          "correct": 2,
+          "unsupported": {},
+          "warnings": 5,
+          "below_two": 5,
+          "below_two_classified": 5,
+          "panels": 5,
+          "comparisons": 2,
+          "panel_statuses": {
+            "unavailable": 3,
+            "comparison": 2
+          },
+          "mapping_modes": {
+            "bracket": 2
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 3,
+            "insufficient_evidence": 2
+          },
+          "feedback_correct": {
+            "insufficient_evidence": 1,
+            "uncertain_stroke": 1
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 2,
+            "insufficient_evidence": 1
+          },
+          "reference_classes": {
+            "Backhand slice": 1,
+            "Forehand open stance": 2,
+            "Smash": 1,
+            "Backhand with two hands": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 15.0,
+              "q1": 16.0,
+              "median": 16.0,
+              "q3": 18.0,
+              "max": 28.0
+            },
+            "classified": {
+              "min": 15.0,
+              "q1": 16.0,
+              "median": 16.0,
+              "q3": 18.0,
+              "max": 28.0
+            }
+          },
+          "confusion": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "D10": {
+          "attempted": 19,
+          "classified": 19,
+          "correct": 3,
+          "unsupported": {},
+          "warnings": 17,
+          "below_two": 17,
+          "below_two_classified": 17,
+          "panels": 19,
+          "comparisons": 9,
+          "panel_statuses": {
+            "unavailable": 10,
+            "comparison": 9
+          },
+          "mapping_modes": {
+            "bracket": 9
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 10,
+            "no_major_difference": 3,
+            "ok": 4,
+            "insufficient_evidence": 2
+          },
+          "feedback_correct": {
+            "uncertain_stroke": 1,
+            "ok": 2
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 9,
+            "no_major_difference": 3,
+            "ok": 2,
+            "insufficient_evidence": 2
+          },
+          "reference_classes": {
+            "Smash": 2,
+            "Backhand with two hands": 4,
+            "Forehand volley": 3,
+            "Backhand volley": 2,
+            "Backhand slice": 4,
+            "Forehand flat": 1,
+            "Forehand slice": 1,
+            "Service flat": 1,
+            "Backhand": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 14.0,
+              "q1": 16.0,
+              "median": 17.0,
+              "q3": 20.0,
+              "max": 37.0
+            },
+            "classified": {
+              "min": 14.0,
+              "q1": 16.0,
+              "median": 17.0,
+              "q3": 20.0,
+              "max": 37.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              3,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "D11": {
+          "attempted": 11,
+          "classified": 6,
+          "correct": 1,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 5
+          },
+          "warnings": 6,
+          "below_two": 11,
+          "below_two_classified": 6,
+          "panels": 6,
+          "comparisons": 1,
+          "panel_statuses": {
+            "comparison": 1,
+            "unavailable": 5
+          },
+          "mapping_modes": {
+            "bracket": 1
+          },
+          "failures": [],
+          "feedback": {
+            "insufficient_evidence": 1,
+            "unavailable": 5,
+            "uncertain_stroke": 5
+          },
+          "feedback_correct": {
+            "uncertain_stroke": 1
+          },
+          "feedback_incorrect": {
+            "insufficient_evidence": 1,
+            "uncertain_stroke": 4
+          },
+          "reference_classes": {
+            "Forehand volley": 1,
+            "Service slice": 1,
+            "Backhand with two hands": 1,
+            "Forehand slice": 1,
+            "Backhand": 2
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 13.0,
+              "q1": 15.0,
+              "median": 19.0,
+              "q3": 21.5,
+              "max": 27.0
+            },
+            "classified": {
+              "min": 13.0,
+              "q1": 15.0,
+              "median": 17.0,
+              "q3": 19.75,
+              "max": 21.0
+            },
+            "unsupported": {
+              "min": 13.0,
+              "q1": 16.0,
+              "median": 22.0,
+              "q3": 26.0,
+              "max": 27.0
+            }
+          },
+          "confusion": [
+            [
+              1,
+              3,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "D12": {
+          "attempted": 9,
+          "classified": 9,
+          "correct": 3,
+          "unsupported": {},
+          "warnings": 8,
+          "below_two": 8,
+          "below_two_classified": 8,
+          "panels": 9,
+          "comparisons": 4,
+          "panel_statuses": {
+            "unavailable": 5,
+            "comparison": 4
+          },
+          "mapping_modes": {
+            "exact": 3,
+            "bracket": 1
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 5,
+            "ok": 2,
+            "insufficient_evidence": 2
+          },
+          "feedback_correct": {
+            "uncertain_stroke": 2,
+            "ok": 1
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 3,
+            "insufficient_evidence": 2,
+            "ok": 1
+          },
+          "reference_classes": {
+            "Service slice": 2,
+            "Backhand with two hands": 2,
+            "Forehand flat": 1,
+            "Forehand open stance": 2,
+            "Forehand slice": 1,
+            "Smash": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 14.0,
+              "q1": 18.0,
+              "median": 22.0,
+              "q3": 27.0,
+              "max": 37.0
+            },
+            "classified": {
+              "min": 14.0,
+              "q1": 18.0,
+              "median": 22.0,
+              "q3": 27.0,
+              "max": 37.0
+            }
+          },
+          "confusion": [
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "families": {
+        "forehand": {
+          "attempted": 27,
+          "classified": 27,
+          "correct": 7,
+          "unsupported": {},
+          "warnings": 26,
+          "below_two": 26,
+          "below_two_classified": 26,
+          "panels": 27,
+          "comparisons": 10,
+          "panel_statuses": {
+            "unavailable": 17,
+            "comparison": 10
+          },
+          "mapping_modes": {
+            "bracket": 9,
+            "exact": 1
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 17,
+            "insufficient_evidence": 8,
+            "ok": 1,
+            "no_major_difference": 1
+          },
+          "feedback_correct": {
+            "insufficient_evidence": 5,
+            "uncertain_stroke": 2
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 15,
+            "insufficient_evidence": 3,
+            "ok": 1,
+            "no_major_difference": 1
+          },
+          "reference_classes": {
+            "Backhand": 5,
+            "Forehand open stance": 5,
+            "Forehand volley": 6,
+            "Backhand volley": 2,
+            "Backhand with two hands": 4,
+            "Smash": 1,
+            "Backhand slice": 1,
+            "Forehand slice": 2,
+            "Service slice": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 9.0,
+              "q1": 13.5,
+              "median": 16.0,
+              "q3": 22.0,
+              "max": 37.0
+            },
+            "classified": {
+              "min": 9.0,
+              "q1": 13.5,
+              "median": 16.0,
+              "q3": 22.0,
+              "max": 37.0
+            }
+          },
+          "confusion": [
+            [
+              7,
+              10,
+              1,
+              6,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "backhand": {
+          "attempted": 16,
+          "classified": 12,
+          "correct": 5,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 4
+          },
+          "warnings": 12,
+          "below_two": 16,
+          "below_two_classified": 12,
+          "panels": 12,
+          "comparisons": 7,
+          "panel_statuses": {
+            "comparison": 7,
+            "unavailable": 5
+          },
+          "mapping_modes": {
+            "bracket": 5,
+            "exact": 2
+          },
+          "failures": [],
+          "feedback": {
+            "no_major_difference": 1,
+            "unavailable": 4,
+            "uncertain_stroke": 5,
+            "insufficient_evidence": 3,
+            "ok": 3
+          },
+          "feedback_correct": {
+            "no_major_difference": 1,
+            "ok": 3,
+            "uncertain_stroke": 1
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 4,
+            "insufficient_evidence": 3
+          },
+          "reference_classes": {
+            "Backhand": 1,
+            "Service kick": 1,
+            "Smash": 1,
+            "Forehand volley": 2,
+            "Backhand slice": 2,
+            "Backhand with two hands": 2,
+            "Forehand flat": 1,
+            "Forehand open stance": 2
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 12.0,
+              "q1": 15.75,
+              "median": 19.0,
+              "q3": 22.5,
+              "max": 27.0
+            },
+            "classified": {
+              "min": 14.0,
+              "q1": 16.0,
+              "median": 19.0,
+              "q3": 22.5,
+              "max": 25.0
+            },
+            "unsupported": {
+              "min": 12.0,
+              "q1": 12.75,
+              "median": 17.0,
+              "q3": 22.5,
+              "max": 27.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              5,
+              1,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "serve": {
+          "attempted": 9,
+          "classified": 8,
+          "correct": 1,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 1
+          },
+          "warnings": 5,
+          "below_two": 5,
+          "below_two_classified": 5,
+          "panels": 8,
+          "comparisons": 5,
+          "panel_statuses": {
+            "comparison": 5,
+            "unavailable": 3
+          },
+          "mapping_modes": {
+            "bracket": 5
+          },
+          "failures": [],
+          "feedback": {
+            "no_major_difference": 2,
+            "ok": 1,
+            "insufficient_evidence": 2,
+            "unavailable": 1,
+            "uncertain_stroke": 3
+          },
+          "feedback_correct": {
+            "no_major_difference": 1
+          },
+          "feedback_incorrect": {
+            "ok": 1,
+            "insufficient_evidence": 2,
+            "uncertain_stroke": 3,
+            "no_major_difference": 1
+          },
+          "reference_classes": {
+            "Service kick": 1,
+            "Smash": 2,
+            "Forehand open stance": 2,
+            "Backhand volley": 2,
+            "Backhand with two hands": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 19.0,
+              "q1": 21.0,
+              "median": 35.0,
+              "q3": 37.0,
+              "max": 61.0
+            },
+            "classified": {
+              "min": 19.0,
+              "q1": 20.5,
+              "median": 29.5,
+              "q3": 36.25,
+              "max": 61.0
+            },
+            "unsupported": {
+              "min": 41.0,
+              "q1": 41.0,
+              "median": 41.0,
+              "q3": 41.0,
+              "max": 41.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "forehand_volley": {
+          "attempted": 9,
+          "classified": 8,
+          "correct": 2,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 1
+          },
+          "warnings": 7,
+          "below_two": 8,
+          "below_two_classified": 7,
+          "panels": 8,
+          "comparisons": 4,
+          "panel_statuses": {
+            "comparison": 4,
+            "unavailable": 4
+          },
+          "mapping_modes": {
+            "bracket": 3,
+            "exact": 1
+          },
+          "failures": [],
+          "feedback": {
+            "unavailable": 1,
+            "ok": 2,
+            "insufficient_evidence": 2,
+            "uncertain_stroke": 4
+          },
+          "feedback_correct": {
+            "insufficient_evidence": 2
+          },
+          "feedback_incorrect": {
+            "ok": 2,
+            "uncertain_stroke": 4
+          },
+          "reference_classes": {
+            "Smash": 2,
+            "Forehand volley": 2,
+            "Forehand open stance": 1,
+            "Forehand flat": 1,
+            "Backhand with two hands": 1,
+            "Service slice": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 16.0,
+              "q3": 18.0,
+              "max": 37.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 13.5,
+              "median": 16.5,
+              "q3": 18.0,
+              "max": 37.0
+            },
+            "unsupported": {
+              "min": 16.0,
+              "q1": 16.0,
+              "median": 16.0,
+              "q3": 16.0,
+              "max": 16.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              2,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "backhand_volley": {
+          "attempted": 14,
+          "classified": 8,
+          "correct": 1,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 6
+          },
+          "warnings": 8,
+          "below_two": 14,
+          "below_two_classified": 8,
+          "panels": 8,
+          "comparisons": 5,
+          "panel_statuses": {
+            "comparison": 5,
+            "unavailable": 3
+          },
+          "mapping_modes": {
+            "bracket": 5
+          },
+          "failures": [],
+          "feedback": {
+            "no_major_difference": 2,
+            "ok": 3,
+            "uncertain_stroke": 3,
+            "unavailable": 6
+          },
+          "feedback_correct": {
+            "uncertain_stroke": 1
+          },
+          "feedback_incorrect": {
+            "no_major_difference": 2,
+            "ok": 3,
+            "uncertain_stroke": 2
+          },
+          "reference_classes": {
+            "Backhand": 3,
+            "Backhand slice": 3,
+            "Backhand volley": 1,
+            "Forehand slice": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 13.25,
+              "median": 16.0,
+              "q3": 19.5,
+              "max": 28.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 11.75,
+              "median": 15.5,
+              "q3": 18.5,
+              "max": 22.0
+            },
+            "unsupported": {
+              "min": 13.0,
+              "q1": 14.5,
+              "median": 16.5,
+              "q3": 23.75,
+              "max": 28.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "smash": {
+          "attempted": 15,
+          "classified": 14,
+          "correct": 5,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 1
+          },
+          "warnings": 14,
+          "below_two": 15,
+          "below_two_classified": 14,
+          "panels": 14,
+          "comparisons": 5,
+          "panel_statuses": {
+            "comparison": 5,
+            "unavailable": 9
+          },
+          "mapping_modes": {
+            "bracket": 5
+          },
+          "failures": [],
+          "feedback": {
+            "ok": 2,
+            "uncertain_stroke": 9,
+            "no_major_difference": 2,
+            "insufficient_evidence": 1,
+            "unavailable": 1
+          },
+          "feedback_correct": {
+            "ok": 1,
+            "no_major_difference": 2,
+            "uncertain_stroke": 2
+          },
+          "feedback_incorrect": {
+            "ok": 1,
+            "uncertain_stroke": 7,
+            "insufficient_evidence": 1
+          },
+          "reference_classes": {
+            "Service slice": 2,
+            "Forehand open stance": 5,
+            "Smash": 5,
+            "Backhand": 1,
+            "Service flat": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 10.0,
+              "q1": 13.0,
+              "median": 16.0,
+              "q3": 21.5,
+              "max": 27.0
+            },
+            "classified": {
+              "min": 10.0,
+              "q1": 12.0,
+              "median": 16.0,
+              "q3": 20.5,
+              "max": 27.0
+            },
+            "unsupported": {
+              "min": 22.0,
+              "q1": 22.0,
+              "median": 22.0,
+              "q3": 22.0,
+              "max": 22.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              1,
+              3,
+              0,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      "conditional_family_accuracy": 0.2727272727272727,
+      "correct_over_all_attempted": 0.23333333333333334
+    },
+    "held_out": {
+      "attempted": 41,
+      "classified": 34,
+      "correct": 10,
+      "unsupported": {
+        "invalid_pose_or_discontinuity": 7
+      },
+      "warnings": 34,
+      "below_two": 40,
+      "below_two_classified": 34,
+      "panels": 34,
+      "comparisons": 17,
+      "panel_statuses": {
+        "unavailable": 17,
+        "comparison": 17
+      },
+      "mapping_modes": {
+        "bracket": 17
+      },
+      "failures": [],
+      "feedback": {
+        "unavailable": 7,
+        "uncertain_stroke": 17,
+        "no_major_difference": 4,
+        "insufficient_evidence": 6,
+        "ok": 7
+      },
+      "feedback_correct": {
+        "uncertain_stroke": 5,
+        "no_major_difference": 1,
+        "insufficient_evidence": 4
+      },
+      "feedback_incorrect": {
+        "uncertain_stroke": 12,
+        "no_major_difference": 3,
+        "insufficient_evidence": 2,
+        "ok": 7
+      },
+      "reference_classes": {
+        "Forehand volley": 4,
+        "Smash": 6,
+        "Forehand open stance": 8,
+        "Backhand": 7,
+        "Backhand volley": 5,
+        "Backhand with two hands": 2,
+        "Service slice": 1,
+        "Backhand slice": 1
+      },
+      "grid_distribution": {
+        "all": {
+          "min": 8.0,
+          "q1": 14.0,
+          "median": 16.0,
+          "q3": 17.0,
+          "max": 41.0
+        },
+        "classified": {
+          "min": 8.0,
+          "q1": 12.25,
+          "median": 15.5,
+          "q3": 16.75,
+          "max": 26.0
+        },
+        "unsupported": {
+          "min": 14.0,
+          "q1": 16.0,
+          "median": 22.0,
+          "q3": 31.0,
+          "max": 41.0
+        }
+      },
+      "confusion": [
+        [
+          5,
+          1,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          4
+        ]
+      ],
+      "recordings": {
+        "D05": {
+          "attempted": 9,
+          "classified": 5,
+          "correct": 3,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 4
+          },
+          "warnings": 5,
+          "below_two": 9,
+          "below_two_classified": 5,
+          "panels": 5,
+          "comparisons": 3,
+          "panel_statuses": {
+            "unavailable": 2,
+            "comparison": 3
+          },
+          "mapping_modes": {
+            "bracket": 3
+          },
+          "failures": [],
+          "feedback": {
+            "unavailable": 4,
+            "uncertain_stroke": 2,
+            "no_major_difference": 2,
+            "insufficient_evidence": 1
+          },
+          "feedback_correct": {
+            "uncertain_stroke": 1,
+            "no_major_difference": 1,
+            "insufficient_evidence": 1
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 1,
+            "no_major_difference": 1
+          },
+          "reference_classes": {
+            "Forehand volley": 1,
+            "Smash": 3,
+            "Forehand open stance": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 8.0,
+              "q1": 12.0,
+              "median": 14.0,
+              "q3": 18.0,
+              "max": 33.0
+            },
+            "classified": {
+              "min": 8.0,
+              "q1": 11.0,
+              "median": 12.0,
+              "q3": 12.0,
+              "max": 18.0
+            },
+            "unsupported": {
+              "min": 14.0,
+              "q1": 16.25,
+              "median": 23.0,
+              "q3": 30.0,
+              "max": 33.0
+            }
+          },
+          "confusion": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "D06": {
+          "attempted": 14,
+          "classified": 13,
+          "correct": 5,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 1
+          },
+          "warnings": 13,
+          "below_two": 13,
+          "below_two_classified": 13,
+          "panels": 13,
+          "comparisons": 4,
+          "panel_statuses": {
+            "unavailable": 9,
+            "comparison": 4
+          },
+          "mapping_modes": {
+            "bracket": 4
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 9,
+            "insufficient_evidence": 3,
+            "no_major_difference": 1,
+            "unavailable": 1
+          },
+          "feedback_correct": {
+            "insufficient_evidence": 1,
+            "uncertain_stroke": 4
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 5,
+            "insufficient_evidence": 2,
+            "no_major_difference": 1
+          },
+          "reference_classes": {
+            "Backhand": 1,
+            "Forehand volley": 3,
+            "Forehand open stance": 3,
+            "Backhand volley": 3,
+            "Smash": 3
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 9.0,
+              "q1": 13.25,
+              "median": 16.5,
+              "q3": 17.0,
+              "max": 41.0
+            },
+            "classified": {
+              "min": 9.0,
+              "q1": 13.0,
+              "median": 16.0,
+              "q3": 17.0,
+              "max": 26.0
+            },
+            "unsupported": {
+              "min": 41.0,
+              "q1": 41.0,
+              "median": 41.0,
+              "q3": 41.0,
+              "max": 41.0
+            }
+          },
+          "confusion": [
+            [
+              2,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "D07": {
+          "attempted": 8,
+          "classified": 8,
+          "correct": 0,
+          "unsupported": {},
+          "warnings": 8,
+          "below_two": 8,
+          "below_two_classified": 8,
+          "panels": 8,
+          "comparisons": 4,
+          "panel_statuses": {
+            "unavailable": 4,
+            "comparison": 4
+          },
+          "mapping_modes": {
+            "bracket": 4
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 4,
+            "ok": 3,
+            "no_major_difference": 1
+          },
+          "feedback_correct": {},
+          "feedback_incorrect": {
+            "uncertain_stroke": 4,
+            "ok": 3,
+            "no_major_difference": 1
+          },
+          "reference_classes": {
+            "Forehand open stance": 1,
+            "Backhand": 3,
+            "Backhand with two hands": 2,
+            "Service slice": 1,
+            "Backhand volley": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 16.0,
+              "q3": 17.25,
+              "max": 22.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 16.0,
+              "q3": 17.25,
+              "max": 22.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "D08": {
+          "attempted": 10,
+          "classified": 8,
+          "correct": 2,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 2
+          },
+          "warnings": 8,
+          "below_two": 10,
+          "below_two_classified": 8,
+          "panels": 8,
+          "comparisons": 6,
+          "panel_statuses": {
+            "unavailable": 2,
+            "comparison": 6
+          },
+          "mapping_modes": {
+            "bracket": 6
+          },
+          "failures": [],
+          "feedback": {
+            "unavailable": 2,
+            "uncertain_stroke": 2,
+            "ok": 4,
+            "insufficient_evidence": 2
+          },
+          "feedback_correct": {
+            "insufficient_evidence": 2
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 2,
+            "ok": 4
+          },
+          "reference_classes": {
+            "Backhand volley": 1,
+            "Backhand": 3,
+            "Forehand open stance": 3,
+            "Backhand slice": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 15.0,
+              "q3": 16.0,
+              "max": 22.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 14.5,
+              "q3": 16.0,
+              "max": 16.0
+            },
+            "unsupported": {
+              "min": 15.0,
+              "q1": 16.75,
+              "median": 18.5,
+              "q3": 20.25,
+              "max": 22.0
+            }
+          },
+          "confusion": [
+            [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "families": {
+        "forehand": {
+          "attempted": 11,
+          "classified": 9,
+          "correct": 5,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 2
+          },
+          "warnings": 9,
+          "below_two": 11,
+          "below_two_classified": 9,
+          "panels": 9,
+          "comparisons": 5,
+          "panel_statuses": {
+            "unavailable": 4,
+            "comparison": 5
+          },
+          "mapping_modes": {
+            "bracket": 5
+          },
+          "failures": [],
+          "feedback": {
+            "unavailable": 2,
+            "uncertain_stroke": 4,
+            "insufficient_evidence": 4,
+            "ok": 1
+          },
+          "feedback_correct": {
+            "insufficient_evidence": 4,
+            "uncertain_stroke": 1
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 3,
+            "ok": 1
+          },
+          "reference_classes": {
+            "Forehand volley": 3,
+            "Forehand open stance": 5,
+            "Backhand": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 8.0,
+              "q1": 12.5,
+              "median": 15.0,
+              "q3": 18.5,
+              "max": 33.0
+            },
+            "classified": {
+              "min": 8.0,
+              "q1": 12.0,
+              "median": 14.0,
+              "q3": 16.0,
+              "max": 21.0
+            },
+            "unsupported": {
+              "min": 29.0,
+              "q1": 30.0,
+              "median": 31.0,
+              "q3": 32.0,
+              "max": 33.0
+            }
+          },
+          "confusion": [
+            [
+              5,
+              1,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "backhand": {
+          "attempted": 5,
+          "classified": 3,
+          "correct": 0,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 2
+          },
+          "warnings": 3,
+          "below_two": 5,
+          "below_two_classified": 3,
+          "panels": 3,
+          "comparisons": 2,
+          "panel_statuses": {
+            "comparison": 2,
+            "unavailable": 1
+          },
+          "mapping_modes": {
+            "bracket": 2
+          },
+          "failures": [],
+          "feedback": {
+            "unavailable": 2,
+            "insufficient_evidence": 1,
+            "uncertain_stroke": 1,
+            "no_major_difference": 1
+          },
+          "feedback_correct": {},
+          "feedback_incorrect": {
+            "insufficient_evidence": 1,
+            "uncertain_stroke": 1,
+            "no_major_difference": 1
+          },
+          "reference_classes": {
+            "Forehand volley": 1,
+            "Backhand volley": 2
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 9.0,
+              "q1": 14.0,
+              "median": 14.0,
+              "q3": 16.0,
+              "max": 17.0
+            },
+            "classified": {
+              "min": 9.0,
+              "q1": 11.5,
+              "median": 14.0,
+              "q3": 15.0,
+              "max": 16.0
+            },
+            "unsupported": {
+              "min": 14.0,
+              "q1": 14.75,
+              "median": 15.5,
+              "q3": 16.25,
+              "max": 17.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "serve": {
+          "attempted": 4,
+          "classified": 3,
+          "correct": 0,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 1
+          },
+          "warnings": 3,
+          "below_two": 3,
+          "below_two_classified": 3,
+          "panels": 3,
+          "comparisons": 1,
+          "panel_statuses": {
+            "comparison": 1,
+            "unavailable": 2
+          },
+          "mapping_modes": {
+            "bracket": 1
+          },
+          "failures": [],
+          "feedback": {
+            "no_major_difference": 1,
+            "uncertain_stroke": 2,
+            "unavailable": 1
+          },
+          "feedback_correct": {},
+          "feedback_incorrect": {
+            "no_major_difference": 1,
+            "uncertain_stroke": 2
+          },
+          "reference_classes": {
+            "Smash": 2,
+            "Backhand": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 17.0,
+              "q1": 17.75,
+              "median": 22.0,
+              "q3": 29.75,
+              "max": 41.0
+            },
+            "classified": {
+              "min": 17.0,
+              "q1": 17.5,
+              "median": 18.0,
+              "q3": 22.0,
+              "max": 26.0
+            },
+            "unsupported": {
+              "min": 41.0,
+              "q1": 41.0,
+              "median": 41.0,
+              "q3": 41.0,
+              "max": 41.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "forehand_volley": {
+          "attempted": 7,
+          "classified": 7,
+          "correct": 0,
+          "unsupported": {},
+          "warnings": 7,
+          "below_two": 7,
+          "below_two_classified": 7,
+          "panels": 7,
+          "comparisons": 2,
+          "panel_statuses": {
+            "unavailable": 5,
+            "comparison": 2
+          },
+          "mapping_modes": {
+            "bracket": 2
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 5,
+            "no_major_difference": 1,
+            "ok": 1
+          },
+          "feedback_correct": {},
+          "feedback_incorrect": {
+            "uncertain_stroke": 5,
+            "no_major_difference": 1,
+            "ok": 1
+          },
+          "reference_classes": {
+            "Forehand open stance": 2,
+            "Backhand with two hands": 1,
+            "Service slice": 1,
+            "Backhand volley": 2,
+            "Backhand slice": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 16.0,
+              "q3": 16.0,
+              "max": 21.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 16.0,
+              "q3": 16.0,
+              "max": 21.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              2,
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "backhand_volley": {
+          "attempted": 8,
+          "classified": 6,
+          "correct": 1,
+          "unsupported": {
+            "invalid_pose_or_discontinuity": 2
+          },
+          "warnings": 6,
+          "below_two": 8,
+          "below_two_classified": 6,
+          "panels": 6,
+          "comparisons": 4,
+          "panel_statuses": {
+            "unavailable": 2,
+            "comparison": 4
+          },
+          "mapping_modes": {
+            "bracket": 4
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 2,
+            "ok": 4,
+            "unavailable": 2
+          },
+          "feedback_correct": {
+            "uncertain_stroke": 1
+          },
+          "feedback_incorrect": {
+            "uncertain_stroke": 1,
+            "ok": 4
+          },
+          "reference_classes": {
+            "Backhand volley": 1,
+            "Backhand": 4,
+            "Backhand with two hands": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 15.5,
+              "q3": 18.25,
+              "max": 22.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 14.0,
+              "median": 15.0,
+              "q3": 16.75,
+              "max": 22.0
+            },
+            "unsupported": {
+              "min": 15.0,
+              "q1": 16.75,
+              "median": 18.5,
+              "q3": 20.25,
+              "max": 22.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "smash": {
+          "attempted": 6,
+          "classified": 6,
+          "correct": 4,
+          "unsupported": {},
+          "warnings": 6,
+          "below_two": 6,
+          "below_two_classified": 6,
+          "panels": 6,
+          "comparisons": 3,
+          "panel_statuses": {
+            "unavailable": 3,
+            "comparison": 3
+          },
+          "mapping_modes": {
+            "bracket": 3
+          },
+          "failures": [],
+          "feedback": {
+            "uncertain_stroke": 3,
+            "no_major_difference": 1,
+            "insufficient_evidence": 1,
+            "ok": 1
+          },
+          "feedback_correct": {
+            "uncertain_stroke": 3,
+            "no_major_difference": 1
+          },
+          "feedback_incorrect": {
+            "insufficient_evidence": 1,
+            "ok": 1
+          },
+          "reference_classes": {
+            "Smash": 4,
+            "Forehand open stance": 1,
+            "Backhand": 1
+          },
+          "grid_distribution": {
+            "all": {
+              "min": 11.0,
+              "q1": 11.25,
+              "median": 14.0,
+              "q3": 16.75,
+              "max": 17.0
+            },
+            "classified": {
+              "min": 11.0,
+              "q1": 11.25,
+              "median": 14.0,
+              "q3": 16.75,
+              "max": 17.0
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              4
+            ]
+          ]
+        }
+      },
+      "conditional_family_accuracy": 0.29411764705882354,
+      "correct_over_all_attempted": 0.24390243902439024
+    }
+  }
+}

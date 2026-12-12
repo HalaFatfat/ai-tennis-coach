@@ -137,14 +137,14 @@
   "duration_outside_streams_range": 66,
   "frame_mapping": "Cleaned stroke-local frames. No exact mapping to unavailable original video.",
   "example_records": {
-    "forehand-corrective-feedback.png": "A8-001",
-    "backhand-corrective-feedback.png": "A8-002",
-    "serve-no-major-difference.png": "A8-003",
-    "forehand-volley-insufficient-evidence.png": "A8-039",
-    "backhand-volley-corrective-feedback.png": "A8-017",
-    "smash-corrective-feedback.png": "A8-006",
-    "uncertain-stroke-feedback-withheld.png": "A8-007",
-    "forehand-volley-classification-error.png": "A8-004"
+    "isolated_stroke_skeletons/forehand-corrective-feedback.png": "A8-001",
+    "isolated_stroke_skeletons/backhand-corrective-feedback.png": "A8-002",
+    "isolated_stroke_skeletons/serve-no-major-difference.png": "A8-003",
+    "isolated_stroke_skeletons/forehand-volley-insufficient-evidence.png": "A8-039",
+    "isolated_stroke_skeletons/backhand-volley-corrective-feedback.png": "A8-017",
+    "isolated_stroke_skeletons/smash-corrective-feedback.png": "A8-006",
+    "isolated_stroke_skeletons/uncertain-stroke-feedback-withheld.png": "A8-007",
+    "isolated_stroke_skeletons/forehand-volley-classification-error.png": "A8-004"
   },
   "layout_audit": {
     "renders": 111,

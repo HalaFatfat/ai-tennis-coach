@@ -1,0 +1,329 @@
+{
+  "detectors": {
+    "motion_baseline": {
+      "training_run": "d4_motion_p01",
+      "training_fingerprint": "82346bcbefb83c11ceb0e3efd7fe72b1cb557c5f89385af02bdfb81d363cb7d5",
+      "model": {
+        "quantile": 0.9,
+        "wrist_weight": 0.75,
+        "min_transitions": 2
+      },
+      "training_membership": {
+        "fold": 0,
+        "training": {
+          "recordings": [
+            "D03",
+            "D04",
+            "D09",
+            "D10",
+            "D11",
+            "D12"
+          ],
+          "players": [
+            "p02",
+            "p05",
+            "p06"
+          ],
+          "classes": {
+            "negative": 164,
+            "positive": 230
+          }
+        },
+        "validation": {
+          "recordings": [
+            "D01",
+            "D02"
+          ],
+          "players": [
+            "p01"
+          ],
+          "classes": {
+            "negative": 96,
+            "positive": 69
+          }
+        },
+        "seed": 42,
+        "fold_count": 1,
+        "validation_fraction": 0.3333333333333333,
+        "explicit_validation_players": [
+          "P01"
+        ]
+      },
+      "training": null,
+      "window_calibration": {
+        "objective": "f1",
+        "scope": "development_validation_windows",
+        "window_metrics": {
+          "precision": 0.95,
+          "recall": 0.8260869565217391,
+          "f1": 0.8837209302325582,
+          "balanced_accuracy": 0.8974184782608696,
+          "confusion_matrix": [
+            [
+              93,
+              3
+            ],
+            [
+              12,
+              57
+            ]
+          ],
+          "average_precision": 0.9463290088640446
+        },
+        "candidates": null,
+        "threshold": 3.5523307956754158
+      },
+      "approved_fingerprint": "3955056aa07b81b5a692272c77d530dea3ca9cc6eac00cc4d3d3279cc8a8ccff",
+      "approval": {
+        "basis": "development_temporal",
+        "scope": "development_validation",
+        "parent_fingerprint": "82346bcbefb83c11ceb0e3efd7fe72b1cb557c5f89385af02bdfb81d363cb7d5"
+      },
+      "temporal": {
+        "threshold": 4.262796954810499,
+        "smoothing_seconds": 0.15,
+        "min_duration": 0.2,
+        "merge_gap": 0.15,
+        "release_threshold": null
+      },
+      "training_weights": {},
+      "approved_weights": {}
+    },
+    "original_cnn": {
+      "training_run": "d4_cnn_p01",
+      "training_fingerprint": "d8e234176fe713d5a6bee03116b2427b61f84a6d786d62034888cd2b77553d43",
+      "model": {
+        "channels": [
+          32,
+          64,
+          64
+        ],
+        "kernels": [
+          5,
+          3,
+          3
+        ],
+        "dropout": 0.2,
+        "velocity": false
+      },
+      "training_membership": {
+        "fold": 0,
+        "training": {
+          "recordings": [
+            "D03",
+            "D04",
+            "D09",
+            "D10",
+            "D11",
+            "D12"
+          ],
+          "players": [
+            "p02",
+            "p05",
+            "p06"
+          ],
+          "classes": {
+            "negative": 164,
+            "positive": 230
+          }
+        },
+        "validation": {
+          "recordings": [
+            "D01",
+            "D02"
+          ],
+          "players": [
+            "p01"
+          ],
+          "classes": {
+            "negative": 96,
+            "positive": 69
+          }
+        },
+        "seed": 42,
+        "fold_count": 1,
+        "validation_fraction": 0.3333333333333333,
+        "explicit_validation_players": [
+          "P01"
+        ]
+      },
+      "training": {
+        "config": {
+          "seed": 42,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "epochs": 30,
+          "patience": 5,
+          "optimizer": "adamw",
+          "weight_decay": 0.0001,
+          "weighted_loss": false
+        },
+        "best_epoch": 11,
+        "positive_weight": null,
+        "parameter_count": 33697
+      },
+      "window_calibration": {
+        "objective": "f1",
+        "scope": "development_validation_windows",
+        "window_metrics": {
+          "precision": 0.8382352941176471,
+          "recall": 0.8260869565217391,
+          "f1": 0.8321167883211679,
+          "balanced_accuracy": 0.8557518115942029,
+          "confusion_matrix": [
+            [
+              85,
+              11
+            ],
+            [
+              12,
+              57
+            ]
+          ],
+          "average_precision": 0.8759228941571033
+        },
+        "candidates": null,
+        "threshold": 0.46098092198371887
+      },
+      "approved_fingerprint": "a02434d619c41725cb0c246f6804ef8ff1eebdde425f52ca8cad8cba87b4d5ed",
+      "approval": {
+        "basis": "development_temporal",
+        "scope": "development_validation",
+        "parent_fingerprint": "d8e234176fe713d5a6bee03116b2427b61f84a6d786d62034888cd2b77553d43"
+      },
+      "temporal": {
+        "threshold": 0.5531771063804626,
+        "smoothing_seconds": 0.15,
+        "min_duration": 0.2,
+        "merge_gap": 0.15,
+        "release_threshold": null
+      },
+      "training_weights": {
+        "weights.pt": "85308b343d1c677092fa44bf934fe8d4c8517eee7cfaa3b6b5456bb6defe3966"
+      },
+      "approved_weights": {
+        "weights.pt": "85308b343d1c677092fa44bf934fe8d4c8517eee7cfaa3b6b5456bb6defe3966"
+      }
+    },
+    "full_development_refit": {
+      "training_run": "d4_cnn_full_dev_refit",
+      "training_fingerprint": "6d1ce845c237da689a4e0931f38f48b35bdd1ae511dd5a1997e3191aab9cab51",
+      "model": {
+        "channels": [
+          32,
+          64,
+          64
+        ],
+        "kernels": [
+          5,
+          3,
+          3
+        ],
+        "dropout": 0.2,
+        "velocity": false
+      },
+      "training_membership": {
+        "mode": "full_development_refit",
+        "training": {
+          "recordings": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D09",
+            "D10",
+            "D11",
+            "D12"
+          ],
+          "players": [
+            "p01",
+            "p02",
+            "p05",
+            "p06"
+          ],
+          "classes": {
+            "negative": 260,
+            "positive": 299
+          }
+        },
+        "validation": null
+      },
+      "training": {
+        "config": {
+          "seed": 42,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "epochs": 11,
+          "patience": 5,
+          "optimizer": "adamw",
+          "weight_decay": 0.0001,
+          "weighted_loss": false
+        },
+        "initialization": "random_from_seed",
+        "device": "cpu",
+        "initialization_fingerprint": "21a1e1c42cb43f667699a95b1502a0257d8b0f8a0ef7caeaddb56a8a317d332b",
+        "checkpoint_epoch": 11,
+        "checkpoint_selection": "fixed_final_epoch",
+        "validation_metrics": null,
+        "optimizer_updates": 198,
+        "positive_weight": null,
+        "parameter_count": 33697
+      },
+      "window_calibration": {
+        "scope": "inherited_from_parent",
+        "threshold": 0.46098092198371887,
+        "inherited_postprocess": {
+          "threshold": 0.5531771063804626,
+          "smoothing_seconds": 0.15,
+          "min_duration": 0.2,
+          "merge_gap": 0.15,
+          "release_threshold": null
+        },
+        "source_training_fingerprint": "d8e234176fe713d5a6bee03116b2427b61f84a6d786d62034888cd2b77553d43",
+        "source_approved_fingerprint": "a02434d619c41725cb0c246f6804ef8ff1eebdde425f52ca8cad8cba87b4d5ed"
+      },
+      "approved_fingerprint": "1e09580413bd958a1d610fc19a1fffb6bf4313504b5c44b75fa2780f71f4bb93",
+      "approval": {
+        "basis": "inherited_development_temporal",
+        "scope": "inherited_development_validation",
+        "parent_fingerprint": "6d1ce845c237da689a4e0931f38f48b35bdd1ae511dd5a1997e3191aab9cab51",
+        "source_approved_fingerprint": "a02434d619c41725cb0c246f6804ef8ff1eebdde425f52ca8cad8cba87b4d5ed"
+      },
+      "temporal": {
+        "threshold": 0.5531771063804626,
+        "smoothing_seconds": 0.15,
+        "min_duration": 0.2,
+        "merge_gap": 0.15,
+        "release_threshold": null
+      },
+      "training_weights": {
+        "weights.pt": "8cd3ee1f8f9ecbb5d0967d6545a9b7eb31cf188c1fff07e5dd850152b03ade92"
+      },
+      "approved_weights": {
+        "weights.pt": "8cd3ee1f8f9ecbb5d0967d6545a9b7eb31cf188c1fff07e5dd850152b03ade92"
+      }
+    }
+  },
+  "provenance": {
+    "dataset_version": "v1_final",
+    "split_fingerprint": "60c23de0ad61c8fe6044a3db8b48ec009b40f0d3dca1dc8628bed718dddb22ac",
+    "window_fingerprint": "30cba063ad825110bf874be1e90fb3191e54f6f195f15798f1d3cefdbd1030af",
+    "pose_model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "preprocessing": {
+      "fps": 18,
+      "max_source_gap": 0.25,
+      "cut_threshold": 0.22
+    },
+    "window": {
+      "duration": 1,
+      "stride": 0.25,
+      "positive_overlap": 0.5,
+      "min_joint_validity": 1
+    }
+  },
+  "original_checkpoint_epoch": 11,
+  "original_updates_at_checkpoint": 143,
+  "original_total_updates": 208,
+  "refit_total_updates": 198,
+  "interpretation": "The refit used more training windows and optimizer updates. Their individual effects were not isolated."
+}

@@ -1,0 +1,73 @@
+detector,threshold,stroke_family,truth_count,matched_count,missed_count,recall,mean_iou,undefined,protocol
+motion_baseline,0.3,forehand,11,3,8,0.2727272727272727,0.6178770053475899,{},official_held_out
+motion_baseline,0.3,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.3,serve,4,0,4,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.3,forehand_volley,7,4,3,0.5714285714285714,0.6343524792345899,{},official_held_out
+motion_baseline,0.3,backhand_volley,8,4,4,0.5,0.5222355218732555,{},official_held_out
+motion_baseline,0.3,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.5,forehand,11,2,9,0.18181818181818182,0.770815508021385,{},official_held_out
+motion_baseline,0.5,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.5,serve,4,0,4,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.5,forehand_volley,7,3,4,0.42857142857142855,0.7068129145241829,{},official_held_out
+motion_baseline,0.5,backhand_volley,8,2,6,0.25,0.5774999999999992,{},official_held_out
+motion_baseline,0.5,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.7,forehand,11,2,9,0.18181818181818182,0.770815508021385,{},official_held_out
+motion_baseline,0.7,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.7,serve,4,0,4,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.7,forehand_volley,7,2,5,0.2857142857142857,0.7763304828973855,{},official_held_out
+motion_baseline,0.7,backhand_volley,8,0,8,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.7,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+original_cnn,0.3,forehand,11,3,8,0.2727272727272727,0.5131370209490719,{},official_held_out
+original_cnn,0.3,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+original_cnn,0.3,serve,4,3,1,0.75,0.5395203125345349,{},official_held_out
+original_cnn,0.3,forehand_volley,7,5,2,0.7142857142857143,0.5288669795408781,{},official_held_out
+original_cnn,0.3,backhand_volley,8,5,3,0.625,0.4138010024591039,{},official_held_out
+original_cnn,0.3,smash,6,2,4,0.3333333333333333,0.399023784167554,{},official_held_out
+original_cnn,0.5,forehand,11,2,9,0.18181818181818182,0.5877883200946318,{},official_held_out
+original_cnn,0.5,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+original_cnn,0.5,serve,4,2,2,0.5,0.6269318181818171,{},official_held_out
+original_cnn,0.5,forehand_volley,7,3,4,0.42857142857142855,0.6435218369259601,{},official_held_out
+original_cnn,0.5,backhand_volley,8,1,7,0.125,0.5842105263157891,{},official_held_out
+original_cnn,0.5,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+original_cnn,0.7,forehand,11,0,11,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+original_cnn,0.7,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+original_cnn,0.7,serve,4,1,3,0.25,0.7175,{},official_held_out
+original_cnn,0.7,forehand_volley,7,1,6,0.14285714285714285,0.83036551077788,{},official_held_out
+original_cnn,0.7,backhand_volley,8,0,8,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+original_cnn,0.7,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",official_held_out
+motion_baseline,0.3,forehand,11,3,8,0.2727272727272727,0.6178770053475899,{},exploratory_repeated_held_out_refit
+motion_baseline,0.3,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.3,serve,4,0,4,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.3,forehand_volley,7,4,3,0.5714285714285714,0.6343524792345899,{},exploratory_repeated_held_out_refit
+motion_baseline,0.3,backhand_volley,8,4,4,0.5,0.5222355218732555,{},exploratory_repeated_held_out_refit
+motion_baseline,0.3,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.5,forehand,11,2,9,0.18181818181818182,0.770815508021385,{},exploratory_repeated_held_out_refit
+motion_baseline,0.5,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.5,serve,4,0,4,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.5,forehand_volley,7,3,4,0.42857142857142855,0.7068129145241829,{},exploratory_repeated_held_out_refit
+motion_baseline,0.5,backhand_volley,8,2,6,0.25,0.5774999999999992,{},exploratory_repeated_held_out_refit
+motion_baseline,0.5,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.7,forehand,11,2,9,0.18181818181818182,0.770815508021385,{},exploratory_repeated_held_out_refit
+motion_baseline,0.7,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.7,serve,4,0,4,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.7,forehand_volley,7,2,5,0.2857142857142857,0.7763304828973855,{},exploratory_repeated_held_out_refit
+motion_baseline,0.7,backhand_volley,8,0,8,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+motion_baseline,0.7,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.3,forehand,11,3,8,0.2727272727272727,0.6509143504692098,{},exploratory_repeated_held_out_refit
+full_development_refit,0.3,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.3,serve,4,2,2,0.5,0.523469929049797,{},exploratory_repeated_held_out_refit
+full_development_refit,0.3,forehand_volley,7,6,1,0.8571428571428571,0.6301115161494418,{},exploratory_repeated_held_out_refit
+full_development_refit,0.3,backhand_volley,8,3,5,0.375,0.4683161640290629,{},exploratory_repeated_held_out_refit
+full_development_refit,0.3,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.5,forehand,11,3,8,0.2727272727272727,0.6509143504692098,{},exploratory_repeated_held_out_refit
+full_development_refit,0.5,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.5,serve,4,2,2,0.5,0.523469929049797,{},exploratory_repeated_held_out_refit
+full_development_refit,0.5,forehand_volley,7,5,2,0.7142857142857143,0.6822649366461818,{},exploratory_repeated_held_out_refit
+full_development_refit,0.5,backhand_volley,8,2,6,0.25,0.5346065989847708,{},exploratory_repeated_held_out_refit
+full_development_refit,0.5,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.7,forehand,11,0,11,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.7,backhand,5,0,5,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.7,serve,4,0,4,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.7,forehand_volley,7,1,6,0.14285714285714285,0.9709465791939974,{},exploratory_repeated_held_out_refit
+full_development_refit,0.7,backhand_volley,8,0,8,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit
+full_development_refit,0.7,smash,6,0,6,0.0,,"{""mean_iou"": ""no matched events""}",exploratory_repeated_held_out_refit

@@ -1,0 +1,13 @@
+recording_id,player_id,camera_angle,event_id,fragment_id,truth_id,annotated_family,temporal_iou,predicted_family,family_confidence,detailed_class,classified,correct_family,part_c_status,comparison,corrective,incorrect_corrective,d6_event_id,d6_classified,d6_predicted_family,d6_correct
+D05,P03,side,S0001,prediction-1.1,truth-1,forehand,0.6592203241349102,forehand_volley,0.5076584580043951,Forehand volley,True,False,insufficient_evidence,True,False,False,D05_S001,False,,False
+D05,P03,side,S0004,prediction-4.1,truth-9,serve,0.5363636363636343,smash,0.2783271794517835,Smash,True,False,uncertain_stroke,False,False,False,D05_S009,True,smash,False
+D06,P03,front,S0003,prediction-3.1,truth-14,serve,0.5105762217359596,backhand_volley,0.8025892376899719,Backhand volley,True,False,no_major_difference,True,False,False,D06_S014,False,,False
+D07,P04,front-oblique,S0002,prediction-2.1,truth-1,forehand_volley,0.5665384615384617,forehand,0.4253717221399711,Forehand open stance,True,False,uncertain_stroke,False,False,False,D07_S001,True,forehand,False
+D07,P04,front-oblique,S0004,prediction-4.1,truth-4,backhand_volley,0.5142131979695429,backhand,0.9536301913118451,Backhand,True,False,ok,True,True,True,D07_S004,True,backhand,False
+D07,P04,front-oblique,S0005,prediction-5.1,truth-5,forehand_volley,0.6387500000000005,backhand,0.500792084371388,Backhand slice,True,False,ok,True,True,True,D07_S005,True,backhand,False
+D07,P04,front-oblique,S0007,prediction-7.1,truth-7,forehand,0.6512499999999981,backhand,0.3704894592683843,Backhand,True,False,uncertain_stroke,False,False,False,D07_S007,True,backhand,False
+D07,P04,front-oblique,S0008,prediction-8.1,truth-8,forehand_volley,0.9709465791939974,backhand,0.5740145810159447,Backhand slice,True,False,ok,True,True,True,D07_S008,True,backhand_volley,False
+D08,P04,front-oblique,S0002,prediction-2.1,truth-2,forehand_volley,0.6963157894736854,backhand,0.40667593174536404,Backhand volley,True,False,uncertain_stroke,False,False,False,D08_S002,True,backhand_volley,False
+D08,P04,front-oblique,S0005,prediction-5.1,truth-6,backhand_volley,0.5549999999999988,backhand,0.9723391541299544,Backhand,True,False,ok,True,True,True,D08_S006,True,backhand,False
+D08,P04,front-oblique,S0007,prediction-7.1,truth-9,forehand_volley,0.538773853024764,forehand,0.5939959871927082,Forehand open stance,True,False,insufficient_evidence,True,False,False,D08_S009,True,forehand,False
+D08,P04,front-oblique,S0008,prediction-8.1,truth-10,forehand,0.6422727272727211,forehand,0.5888515794952885,Forehand open stance,True,True,insufficient_evidence,True,False,False,D08_S010,True,forehand,True

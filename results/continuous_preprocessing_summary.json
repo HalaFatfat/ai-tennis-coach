@@ -1,0 +1,361 @@
+{
+  "window_generation": {
+    "development_recordings": 8,
+    "development_players": 4,
+    "reviewed_seconds": 278.565,
+    "eligible_non_stroke_seconds": 167.815,
+    "class_distribution": {
+      "positive": 299,
+      "negative": 260
+    },
+    "ambiguous_windows": 244,
+    "rejected_by_reason": {
+      "recording_boundary": 29,
+      "excluded": 57,
+      "unreviewed": 0,
+      "discontinuity_or_missing_span": 5,
+      "landmark_quality": 113
+    },
+    "positive_family_coverage": {
+      "forehand": 102,
+      "backhand": 50,
+      "serve": 53,
+      "forehand_volley": 29,
+      "backhand_volley": 27,
+      "smash": 48
+    },
+    "per_recording": {
+      "D01": {
+        "window_counts": {
+          "positive": 44,
+          "ambiguous": 44,
+          "negative": 65,
+          "discontinuity_or_missing_span": 5,
+          "landmark_quality": 4,
+          "excluded": 24,
+          "recording_boundary": 3
+        },
+        "pose_frames": 2883,
+        "source_frames": 3142,
+        "raw_missing_fraction": 0.08243157224697645,
+        "processed_missing_fraction": 0.12210720036806988,
+        "detected_cuts": []
+      },
+      "D02": {
+        "window_counts": {
+          "negative": 31,
+          "ambiguous": 37,
+          "positive": 25,
+          "landmark_quality": 38,
+          "recording_boundary": 3
+        },
+        "pose_frames": 2223,
+        "source_frames": 2230,
+        "raw_missing_fraction": 0.003139013452914798,
+        "processed_missing_fraction": 0.014406229720960395,
+        "detected_cuts": []
+      },
+      "D03": {
+        "window_counts": {
+          "positive": 23,
+          "ambiguous": 10,
+          "landmark_quality": 19,
+          "negative": 2,
+          "recording_boundary": 4
+        },
+        "pose_frames": 957,
+        "source_frames": 957,
+        "raw_missing_fraction": 0.0,
+        "processed_missing_fraction": 0.0249094202898551,
+        "detected_cuts": []
+      },
+      "D04": {
+        "window_counts": {
+          "landmark_quality": 5,
+          "positive": 52,
+          "ambiguous": 22,
+          "negative": 9,
+          "recording_boundary": 4
+        },
+        "pose_frames": 1516,
+        "source_frames": 1516,
+        "raw_missing_fraction": 0.0,
+        "processed_missing_fraction": 0.0031464530892448828,
+        "detected_cuts": []
+      },
+      "D09": {
+        "window_counts": {
+          "negative": 33,
+          "ambiguous": 19,
+          "positive": 18,
+          "landmark_quality": 3,
+          "recording_boundary": 4
+        },
+        "pose_frames": 1266,
+        "source_frames": 1267,
+        "raw_missing_fraction": 0.0007892659826361484,
+        "processed_missing_fraction": 0.003983610289096329,
+        "detected_cuts": []
+      },
+      "D10": {
+        "window_counts": {
+          "positive": 73,
+          "ambiguous": 62,
+          "negative": 45,
+          "excluded": 11,
+          "recording_boundary": 4
+        },
+        "pose_frames": 3183,
+        "source_frames": 3229,
+        "raw_missing_fraction": 0.01424589656240322,
+        "processed_missing_fraction": 0.03703703703703709,
+        "detected_cuts": []
+      },
+      "D11": {
+        "window_counts": {
+          "ambiguous": 20,
+          "positive": 22,
+          "negative": 22,
+          "landmark_quality": 39,
+          "excluded": 7,
+          "recording_boundary": 4
+        },
+        "pose_frames": 1880,
+        "source_frames": 1882,
+        "raw_missing_fraction": 0.0010626992561105207,
+        "processed_missing_fraction": 0.08319250268858502,
+        "detected_cuts": []
+      },
+      "D12": {
+        "window_counts": {
+          "negative": 53,
+          "ambiguous": 30,
+          "positive": 42,
+          "landmark_quality": 5,
+          "excluded": 15,
+          "recording_boundary": 3
+        },
+        "pose_frames": 1110,
+        "source_frames": 1230,
+        "raw_missing_fraction": 0.0975609756097561,
+        "processed_missing_fraction": 0.10060598929222808,
+        "detected_cuts": [
+          1110
+        ]
+      }
+    },
+    "per_player": {
+      "P01": {
+        "positive": 69,
+        "ambiguous": 81,
+        "negative": 96,
+        "discontinuity_or_missing_span": 5,
+        "landmark_quality": 42,
+        "excluded": 24,
+        "recording_boundary": 6
+      },
+      "P02": {
+        "positive": 75,
+        "ambiguous": 32,
+        "landmark_quality": 24,
+        "negative": 11,
+        "recording_boundary": 8
+      },
+      "P05": {
+        "negative": 100,
+        "ambiguous": 101,
+        "positive": 113,
+        "landmark_quality": 42,
+        "recording_boundary": 12,
+        "excluded": 18
+      },
+      "P06": {
+        "negative": 53,
+        "ambiguous": 30,
+        "positive": 42,
+        "landmark_quality": 5,
+        "excluded": 15,
+        "recording_boundary": 3
+      }
+    },
+    "pose_extraction_failures": {},
+    "held_out_metadata": [
+      {
+        "dataset_version": "v1_final",
+        "recording_id": "D05",
+        "player_id": "P03",
+        "camera_angle": "side",
+        "source_url": "unknown",
+        "source_group_id": "SG-D05",
+        "reuse_permission": "confirmed",
+        "fps": 59.938673409005325,
+        "frame_count": 1857,
+        "sha256": "e7405e7a7904479fd737bd9acc3eeca394f7a45212bc7ad104bb6b4808700f53",
+        "timeline_sha256": "f6af3fe9b6014c48817ae35a6e57900bdf1b794eca2cf0b66608d8999bca106a",
+        "split": "test"
+      },
+      {
+        "dataset_version": "v1_final",
+        "recording_id": "D06",
+        "player_id": "P03",
+        "camera_angle": "front",
+        "source_url": "unknown",
+        "source_group_id": "SG-D06",
+        "reuse_permission": "confirmed",
+        "fps": 59.94140288389728,
+        "frame_count": 1739,
+        "sha256": "810cb32b06ec332c350eba97f42b7edd7f5e8be07773705fb27190a2006e0295",
+        "timeline_sha256": "5035645ffac0e1b59982b1744ff1e64a56a8d4242b32d82c653322bdf39ba170",
+        "split": "test"
+      },
+      {
+        "dataset_version": "v1_final",
+        "recording_id": "D07",
+        "player_id": "P04",
+        "camera_angle": "front-oblique",
+        "source_url": "unknown",
+        "source_group_id": "SG-D07",
+        "reuse_permission": "confirmed",
+        "fps": 59.87687655254347,
+        "frame_count": 1847,
+        "sha256": "62863498885d704553fa95d823b8be9df51b0c4de896e7415c18c9135f5bd285",
+        "timeline_sha256": "3b32754345f4c729084991508b2897f0ce2777fd38a0e48382e7005efb2b6ee5",
+        "split": "test"
+      },
+      {
+        "dataset_version": "v1_final",
+        "recording_id": "D08",
+        "player_id": "P04",
+        "camera_angle": "front-oblique",
+        "source_url": "unknown",
+        "source_group_id": "SG-D08",
+        "reuse_permission": "confirmed",
+        "fps": 59.93916148657585,
+        "frame_count": 2266,
+        "sha256": "9304f63d8ff9252bd3bc7929eebf8b13a4198797810fcde9f499ad820db05752",
+        "timeline_sha256": "87b5bb0f744129fc99c315f8c645f5119fc7e88db154ccefc620f9ffdf1a7237",
+        "split": "test"
+      }
+    ],
+    "warnings": []
+  },
+  "held_out_pose_coverage": {
+    "D05": {
+      "eligible_reviewed_seconds": 30.981666666666666,
+      "reviewed_seconds": 30.981666666666666,
+      "declared_excluded_seconds": 0,
+      "reviewed_excluded_seconds": 0.0,
+      "unreviewed_seconds": 0.0,
+      "extraction_error": null,
+      "inference_errors": {},
+      "pose": {
+        "pose_seconds": 30.26333333333333,
+        "fully_valid_processed_seconds": 27.31500000000034,
+        "pose_fraction_of_eligible": 0.9768142449835924,
+        "fully_valid_fraction_of_eligible": 0.8816504384313413,
+        "source_frames": 1857,
+        "pose_frames": 1814
+      }
+    },
+    "D06": {
+      "eligible_reviewed_seconds": 29.011666666666667,
+      "reviewed_seconds": 29.011666666666667,
+      "declared_excluded_seconds": 0,
+      "reviewed_excluded_seconds": 0.0,
+      "unreviewed_seconds": 0.0,
+      "extraction_error": null,
+      "inference_errors": {},
+      "pose": {
+        "pose_seconds": 28.97833333333333,
+        "fully_valid_processed_seconds": 28.61111111111142,
+        "pose_fraction_of_eligible": 0.9988510369391623,
+        "fully_valid_fraction_of_eligible": 0.9861932938856122,
+        "source_frames": 1739,
+        "pose_frames": 1737
+      }
+    },
+    "D07": {
+      "eligible_reviewed_seconds": 30.863333333333333,
+      "reviewed_seconds": 30.863333333333333,
+      "declared_excluded_seconds": 0,
+      "reviewed_excluded_seconds": 0.0,
+      "unreviewed_seconds": 0.0,
+      "extraction_error": null,
+      "inference_errors": {},
+      "pose": {
+        "pose_seconds": 30.863333333333333,
+        "fully_valid_processed_seconds": 29.666666666667027,
+        "pose_fraction_of_eligible": 1.0,
+        "fully_valid_fraction_of_eligible": 0.9612269143536135,
+        "source_frames": 1847,
+        "pose_frames": 1847
+      }
+    },
+    "D08": {
+      "eligible_reviewed_seconds": 35.05166666666666,
+      "reviewed_seconds": 37.805,
+      "declared_excluded_seconds": 2.7533333333333325,
+      "reviewed_excluded_seconds": 2.7533333333333374,
+      "unreviewed_seconds": 0.0,
+      "extraction_error": null,
+      "inference_errors": {},
+      "pose": {
+        "pose_seconds": 34.985,
+        "fully_valid_processed_seconds": 31.660000000000526,
+        "pose_fraction_of_eligible": 0.998098045742,
+        "fully_valid_fraction_of_eligible": 0.9032380771242603,
+        "source_frames": 2266,
+        "pose_frames": 2262
+      }
+    }
+  },
+  "provenance": {
+    "dataset_version": "v1_final",
+    "split_fingerprint": "60c23de0ad61c8fe6044a3db8b48ec009b40f0d3dca1dc8628bed718dddb22ac",
+    "window_fingerprint": "30cba063ad825110bf874be1e90fb3191e54f6f195f15798f1d3cefdbd1030af",
+    "pose_model_sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "preprocessing": {
+      "fps": 18,
+      "max_source_gap": 0.25,
+      "cut_threshold": 0.22
+    },
+    "window": {
+      "duration": 1,
+      "stride": 0.25,
+      "positive_overlap": 0.5,
+      "min_joint_validity": 1
+    }
+  },
+  "window_count": 559,
+  "sample_shapes": {
+    "landmarks": [
+      559,
+      18,
+      23,
+      3
+    ],
+    "valid": [
+      559,
+      18,
+      23
+    ],
+    "timestamps": [
+      559,
+      18
+    ],
+    "source_left": [
+      559,
+      18
+    ],
+    "source_right": [
+      559,
+      18
+    ],
+    "labels": [
+      559
+    ],
+    "window_ids": [
+      559
+    ]
+  }
+}

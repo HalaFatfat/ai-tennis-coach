@@ -1,0 +1,309 @@
+{
+  "primary_tiou": 0.5,
+  "definitions": {
+    "multi_stroke": "One evaluated fragment covers at least 25% of each of at least two annotated strokes.",
+    "fragmentation": "At least two distinct original predictions each cover at least 20% of one annotated stroke."
+  },
+  "evaluations": {
+    "official_held_out": {
+      "fingerprint": "2a57a4599dcd2786f17fe0aa83f9da3e63a7ff9d1d37ced44d436ed8f10e7cbd",
+      "detectors": {
+        "motion_baseline": {
+          "misses_without_overlap": 27,
+          "misses_with_overlap": 7,
+          "multi_stroke_fragments": [
+            {
+              "recording_id": "D08",
+              "event_id": "prediction-2.1",
+              "start": 19.666666666666668,
+              "end": 22.444444444444446,
+              "annotated_event_ids": [
+                "truth-4",
+                "truth-5"
+              ]
+            },
+            {
+              "recording_id": "D08",
+              "event_id": "prediction-5.1",
+              "start": 27.11111111111111,
+              "end": 30.222222222222225,
+              "annotated_event_ids": [
+                "truth-7",
+                "truth-8"
+              ]
+            }
+          ],
+          "fragmented_truth": [],
+          "matched_duration_support": 7,
+          "annotated_duration_s": {
+            "mean": 0.8538095238095235,
+            "median": 0.8516666666666666
+          },
+          "predicted_duration_s": {
+            "mean": 1.2222222222222245,
+            "median": 1.1666666666666714
+          },
+          "signed_duration_error_s": {
+            "mean": 0.36841269841270113,
+            "median": 0.3538888888888927
+          }
+        },
+        "original_cnn": {
+          "misses_without_overlap": 5,
+          "misses_with_overlap": 28,
+          "multi_stroke_fragments": [
+            {
+              "recording_id": "D05",
+              "event_id": "prediction-2.1",
+              "start": 2.7777777777777777,
+              "end": 9.61111111111111,
+              "annotated_event_ids": [
+                "truth-2",
+                "truth-3",
+                "truth-4"
+              ]
+            },
+            {
+              "recording_id": "D06",
+              "event_id": "prediction-3.1",
+              "start": 5.166666666666667,
+              "end": 8.944444444444445,
+              "annotated_event_ids": [
+                "truth-3",
+                "truth-4",
+                "truth-5"
+              ]
+            },
+            {
+              "recording_id": "D06",
+              "event_id": "prediction-4.1",
+              "start": 9.5,
+              "end": 12.5,
+              "annotated_event_ids": [
+                "truth-6",
+                "truth-7"
+              ]
+            },
+            {
+              "recording_id": "D06",
+              "event_id": "prediction-6.1",
+              "start": 17.61111111111111,
+              "end": 26.0,
+              "annotated_event_ids": [
+                "truth-10",
+                "truth-11",
+                "truth-12",
+                "truth-13"
+              ]
+            },
+            {
+              "recording_id": "D07",
+              "event_id": "prediction-3.1",
+              "start": 6.5,
+              "end": 10.444444444444445,
+              "annotated_event_ids": [
+                "truth-2",
+                "truth-3"
+              ]
+            },
+            {
+              "recording_id": "D08",
+              "event_id": "prediction-10.1",
+              "start": 27.055555555555557,
+              "end": 30.88888888888889,
+              "annotated_event_ids": [
+                "truth-7",
+                "truth-8"
+              ]
+            }
+          ],
+          "fragmented_truth": [],
+          "matched_duration_support": 8,
+          "annotated_duration_s": {
+            "mean": 1.0599999999999996,
+            "median": 0.9174999999999986
+          },
+          "predicted_duration_s": {
+            "mean": 1.527777777777779,
+            "median": 1.5277777777777775
+          },
+          "signed_duration_error_s": {
+            "mean": 0.4677777777777796,
+            "median": 0.5669444444444445
+          }
+        }
+      },
+      "prediction_accounting": {
+        "motion_baseline": {
+          "raw_predictions": 14,
+          "outside_predictions": 0,
+          "clipped_predictions": 2,
+          "evaluated_fragments": 14,
+          "raw_prediction_seconds": 19.555555555555582,
+          "ignored_prediction_seconds": 1.685555555555558
+        },
+        "original_cnn": {
+          "raw_predictions": 32,
+          "outside_predictions": 0,
+          "clipped_predictions": 2,
+          "evaluated_fragments": 32,
+          "raw_prediction_seconds": 79.61111111111114,
+          "ignored_prediction_seconds": 1.4077777777777802
+        }
+      }
+    },
+    "exploratory_repeated_held_out_refit": {
+      "fingerprint": "697883d2f4244384a519dad5724fa214f1740031085b53a2e8c95af4cfbd3fed",
+      "detectors": {
+        "motion_baseline": {
+          "misses_without_overlap": 27,
+          "misses_with_overlap": 7,
+          "multi_stroke_fragments": [
+            {
+              "recording_id": "D08",
+              "event_id": "prediction-2.1",
+              "start": 19.666666666666668,
+              "end": 22.444444444444446,
+              "annotated_event_ids": [
+                "truth-4",
+                "truth-5"
+              ]
+            },
+            {
+              "recording_id": "D08",
+              "event_id": "prediction-5.1",
+              "start": 27.11111111111111,
+              "end": 30.222222222222225,
+              "annotated_event_ids": [
+                "truth-7",
+                "truth-8"
+              ]
+            }
+          ],
+          "fragmented_truth": [],
+          "matched_duration_support": 7,
+          "annotated_duration_s": {
+            "mean": 0.8538095238095235,
+            "median": 0.8516666666666666
+          },
+          "predicted_duration_s": {
+            "mean": 1.2222222222222245,
+            "median": 1.1666666666666714
+          },
+          "signed_duration_error_s": {
+            "mean": 0.36841269841270113,
+            "median": 0.3538888888888927
+          }
+        },
+        "full_development_refit": {
+          "misses_without_overlap": 4,
+          "misses_with_overlap": 25,
+          "multi_stroke_fragments": [
+            {
+              "recording_id": "D05",
+              "event_id": "prediction-2.1",
+              "start": 2.7777777777777777,
+              "end": 9.61111111111111,
+              "annotated_event_ids": [
+                "truth-2",
+                "truth-3",
+                "truth-4"
+              ]
+            },
+            {
+              "recording_id": "D06",
+              "event_id": "prediction-1.1",
+              "start": 0.0,
+              "end": 12.277777777777777,
+              "annotated_event_ids": [
+                "truth-1",
+                "truth-2",
+                "truth-3",
+                "truth-4",
+                "truth-5",
+                "truth-6",
+                "truth-7"
+              ]
+            },
+            {
+              "recording_id": "D06",
+              "event_id": "prediction-2.1",
+              "start": 13.777777777777779,
+              "end": 26.0,
+              "annotated_event_ids": [
+                "truth-8",
+                "truth-9",
+                "truth-10",
+                "truth-11",
+                "truth-12",
+                "truth-13"
+              ]
+            },
+            {
+              "recording_id": "D07",
+              "event_id": "prediction-3.1",
+              "start": 6.666666666666667,
+              "end": 10.444444444444445,
+              "annotated_event_ids": [
+                "truth-2",
+                "truth-3"
+              ]
+            },
+            {
+              "recording_id": "D08",
+              "event_id": "prediction-4.1",
+              "start": 19.5,
+              "end": 23.29,
+              "annotated_event_ids": [
+                "truth-4",
+                "truth-5"
+              ]
+            },
+            {
+              "recording_id": "D08",
+              "event_id": "prediction-6.1",
+              "start": 27.0,
+              "end": 30.833333333333336,
+              "annotated_event_ids": [
+                "truth-7",
+                "truth-8"
+              ]
+            }
+          ],
+          "fragmented_truth": [],
+          "matched_duration_support": 12,
+          "annotated_duration_s": {
+            "mean": 1.0487499999999996,
+            "median": 0.8599999999999994
+          },
+          "predicted_duration_s": {
+            "mean": 1.3472222222222239,
+            "median": 1.2222222222222285
+          },
+          "signed_duration_error_s": {
+            "mean": 0.2984722222222243,
+            "median": 0.4511111111111177
+          }
+        }
+      },
+      "prediction_accounting": {
+        "motion_baseline": {
+          "raw_predictions": 14,
+          "outside_predictions": 0,
+          "clipped_predictions": 2,
+          "evaluated_fragments": 14,
+          "raw_prediction_seconds": 19.555555555555582,
+          "ignored_prediction_seconds": 1.685555555555558
+        },
+        "full_development_refit": {
+          "raw_predictions": 23,
+          "outside_predictions": 0,
+          "clipped_predictions": 2,
+          "evaluated_fragments": 23,
+          "raw_prediction_seconds": 77.1666666666667,
+          "ignored_prediction_seconds": 1.9633333333333356
+        }
+      }
+    }
+  }
+}

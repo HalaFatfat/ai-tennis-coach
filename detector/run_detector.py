@@ -1,6 +1,7 @@
 """D4 CLI and immutable detector artifacts. Training commands are for approved data."""
 
 import argparse
+import hashlib
 import json
 import shutil
 from dataclasses import asdict, fields
@@ -22,6 +23,7 @@ from detector.detector_training import (
 from detector.inference import PostprocessConfig, infer_continuous
 from detector.make_windows import WindowConfig
 from detector.motion_baseline import MotionConfig, MotionDetector
+from detector.split_dataset import read_split_artifacts
 from detector.window_pipeline import check_artifact, read_npz
 
 
@@ -57,6 +59,27 @@ def read_configuration(cls, values):
 
 
 def validate_calibration(calibration, post, approval):
+    if isinstance(calibration, dict) and calibration.get('scope') == 'inherited_from_parent':
+        keys = {'scope', 'threshold', 'source_training_fingerprint', 'source_approved_fingerprint',
+                'inherited_postprocess'}
+        if set(calibration) != keys or any(
+            not isinstance(calibration[key], str) or len(calibration[key]) != 64
+            or set(calibration[key]) - set('0123456789abcdef')
+            for key in ('source_training_fingerprint', 'source_approved_fingerprint')
+        ):
+            raise ValueError('Invalid inherited calibration provenance')
+        window_threshold = PostprocessConfig(calibration['threshold']).threshold
+        inherited = read_configuration(PostprocessConfig, calibration['inherited_postprocess'])
+        if approval is None:
+            if post != PostprocessConfig(window_threshold):
+                raise ValueError('Refit initialization settings differ from the inherited window threshold')
+        elif (post != inherited or approval.get('basis') != 'inherited_development_temporal'
+              or approval.get('scope') != 'inherited_development_validation'
+              or approval.get('source_approved_fingerprint') != calibration['source_approved_fingerprint']
+              or not isinstance(approval.get('parent_fingerprint'), str)
+              or len(approval['parent_fingerprint']) != 64):
+            raise ValueError('Approval differs from the inherited temporal configuration')
+        return
     if (not isinstance(calibration, dict) or calibration.get('objective') not in ('f1', 'balanced_accuracy')
             or calibration.get('scope') != 'development_validation_windows'
             or not isinstance(calibration.get('window_metrics'), dict)):
@@ -128,6 +151,19 @@ def load_detector(folder, device='cpu', *, training_provenance=None, require_app
     validate_contract(manifest['provenance'], post, kind)
     approval = manifest['approval']
     validate_calibration(manifest['calibration'], post, approval)
+    inherited = manifest['calibration']['scope'] == 'inherited_from_parent'
+    if inherited != (manifest['development'].get('mode') == 'full_development_refit'):
+        raise ValueError('Refit membership and inherited calibration must be recorded together')
+    if inherited:
+        report = manifest['training']
+        config = read_configuration(TrainingConfig, report['config'])
+        history = report['history']
+        if (kind != 'cnn' or report['checkpoint_selection'] != 'fixed_final_epoch'
+                or report['validation_metrics'] is not None or 'best_epoch' in report
+                or report['checkpoint_epoch'] != config.epochs or len(history) != config.epochs
+                or any(set(row) != {'epoch', 'train_loss'} or row['epoch'] != i
+                       or not np.isfinite(row['train_loss']) for i, row in enumerate(history, 1))):
+            raise ValueError('Invalid fixed-epoch refit training history')
     if kind == 'cnn' and manifest['calibration']['threshold'] > 1:
         raise ValueError('CNN window threshold must be a probability')
     if require_approved and (approval is None or not manifest['frozen']):
@@ -157,6 +193,9 @@ def approve_detector(source, destination, postprocess, *, basis):
     validate_contract(manifest['provenance'], postprocess, manifest['detector_type'])
     parent = manifest.pop('fingerprint')
     approval = dict(basis=basis, scope='development_validation', parent_fingerprint=parent)
+    if basis == 'inherited_development_temporal':
+        approval.update(scope='inherited_development_validation',
+                        source_approved_fingerprint=manifest['calibration'].get('source_approved_fingerprint'))
     validate_calibration(manifest['calibration'], postprocess, approval)
     manifest.update(postprocess=asdict(postprocess), approval=approval, frozen=True)
     weights = Path(source) / 'weights.pt' if manifest['detector_type'] == 'cnn' else None
@@ -183,6 +222,28 @@ def restore_validation(development, rows, labels, groups):
     if any(development[role] != expected[role] for role in ('training', 'validation')):
         raise ValueError('Saved development subdivision disagrees with its configuration or input coverage')
     return folds[index][1]
+
+
+def full_development_membership(rows, labels, groups):
+    names = set().union(*(names for names, _ in groups))
+    if not names or {row['recording_id'] for row in rows} != names:
+        raise ValueError('Refit windows must cover exactly the verified development recordings')
+    return dict(mode='full_development_refit',
+                training=fold_summary(rows, labels, groups, [(names, set())])[0]['training'],
+                validation=None)
+
+
+def verify_training_membership(manifest, rows, labels, groups):
+    development = manifest['development']
+    if development.get('mode') == 'full_development_refit':
+        if development != full_development_membership(rows, labels, groups):
+            raise ValueError('Saved refit membership differs from verified development windows')
+        report = manifest['training']
+        batches = (len(labels) + report['config']['batch_size'] - 1) // report['config']['batch_size']
+        if report['optimizer_updates'] != batches * report['checkpoint_epoch']:
+            raise ValueError('Refit optimizer update count differs from the saved training inventory')
+        return None
+    return restore_validation(development, rows, labels, groups)
 
 
 def window_decision_threshold(manifest):
@@ -221,13 +282,55 @@ def validation_scores(model, tensors, val):
     return values
 
 
+def refit_cnn(args, output, tensors, rows, groups, provenance):
+    if output.exists():
+        raise ValueError(f'Detector run already exists: {output}. Use a new run ID')
+    split, _ = read_split_artifacts(output.parent.parent / 'splits')
+    if not split['frozen'] or split['split_fingerprint'] != provenance['split_fingerprint']:
+        raise ValueError('Full-development refit requires the verified frozen split')
+    source = output.parent / identifier(args.from_run, 'Parent training run ID')
+    approved = output.parent / identifier(args.inherit_from_run, 'Parent approved run ID')
+    _, _, original = load_detector(source, args.device, training_provenance=provenance)
+    _, post, frozen = load_detector(approved, args.device, training_provenance=provenance, require_approved=True)
+    if (original['detector_type'] != 'cnn' or original['approval'] is not None
+            or frozen['approval']['basis'] != 'development_temporal'
+            or frozen['approval']['parent_fingerprint'] != original['fingerprint']
+            or any(original[key] != frozen[key] for key in ('model', 'development', 'calibration', 'training', 'outputs'))):
+        raise ValueError('Refit requires matching original CNN training and temporal approval artifacts')
+    labels = tensors['labels']
+    restore_validation(original['development'], rows, labels, groups)
+    development = full_development_membership(rows, labels, groups)
+    training = original['training']
+    config = read_configuration(TrainingConfig, dict(training['config'], epochs=training['best_epoch']))
+    torch.manual_seed(config.seed)
+    model = CNNDetector(read_configuration(CNNConfig, original['model']))
+    initial = {name: hashlib.sha256(value.detach().cpu().numpy().tobytes()).hexdigest()
+               for name, value in model.state_dict().items()}
+    report = dict(config=asdict(config), initialization='random_from_seed', device=args.device,
+                  initialization_fingerprint=fingerprint(initial),
+                  **fit_cnn(model, tensors, np.arange(len(labels)), None, config, args.device))
+    calibration = dict(scope='inherited_from_parent', threshold=original['calibration']['threshold'],
+                       inherited_postprocess=asdict(post), source_training_fingerprint=original['fingerprint'],
+                       source_approved_fingerprint=frozen['fingerprint'])
+    save_detector(output, model, provenance, PostprocessConfig(calibration['threshold']),
+                  development=development, calibration=calibration, training=report)
+    return dict(path=str(output), training=report, development=development, calibration=calibration)
+
+
 def run_development(args, root, output):
     identifier(args.window_run, 'D3 run ID')
     tensors, rows, groups, provenance = load_development(root, args.dataset_version, args.window_run)
     labels = tensors['labels']
+    if args.action == 'refit-cnn':
+        return refit_cnn(args, output, tensors, rows, groups, provenance)
     if args.action in ('validate', 'threshold', 'infer-development'):
         model, post, manifest = load_detector(output, args.device, training_provenance=provenance)
-        selected = restore_validation(manifest['development'], rows, labels, groups)
+        selected = verify_training_membership(manifest, rows, labels, groups)
+        if selected is None:
+            if args.action != 'validate':
+                raise ValueError('Refitted detector has no independent validation partition')
+            return dict(fingerprint=manifest['fingerprint'], development=manifest['development'],
+                        validation_metrics=None)
         if args.action == 'infer-development':
             base = root / 'datasets' / args.dataset_version
             processed = base / 'landmarks' / args.window_run / 'processed'
@@ -308,15 +411,17 @@ def run_inference(args, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('subdivide', 'calibrate-motion', 'train-cnn', 'validate', 'threshold',
+    parser.add_argument('action', choices=('subdivide', 'calibrate-motion', 'train-cnn', 'refit-cnn', 'validate', 'threshold',
                                            'validate-checkpoint', 'approve', 'infer-development', 'infer'))
     parser.add_argument('--collection-root', required=True, type=Path)
     parser.add_argument('--dataset-version', required=True)
     parser.add_argument('--window-run', default='baseline')
     parser.add_argument('--run', default='baseline')
     parser.add_argument('--from-run', help='Existing run to preserve when approving a new artifact')
+    parser.add_argument('--inherit-from-run', help='Frozen CNN providing inference settings for refit-cnn')
     parser.add_argument('--approved-threshold', type=float)
-    parser.add_argument('--approval-basis', choices=('development_window', 'development_temporal'))
+    parser.add_argument('--approval-basis', choices=('development_window', 'development_temporal',
+                                                     'inherited_development_temporal'))
     parser.add_argument('--event-threshold', type=float, help='Trial event threshold for development inference only')
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--validation-fraction', type=float, default=1 / 3)

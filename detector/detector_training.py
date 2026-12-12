@@ -191,15 +191,20 @@ class TrainingConfig:
 
 def fit_cnn(model, data, train, validation, config=TrainingConfig(), device='cpu'):
     labels = data['labels']
-    for selection in (train, validation):
+    selections = (train,) if validation is None else (train, validation)
+    for selection in selections:
         if (selection.ndim != 1 or selection.dtype.kind not in 'iu'
                 or (selection < 0).any() or (selection >= len(labels)).any()
                 or len(np.unique(selection)) != len(selection)):
             raise ValueError('Development indices must be unique integers within the window bundle')
-    if np.intersect1d(train, validation).size:
-        raise ValueError('Training and validation indices overlap')
     require_classes(labels[train], 'Training')
-    require_classes(labels[validation], 'Validation')
+    if validation is None:
+        if len(train) != len(labels):
+            raise ValueError('Fixed refit requires every development window')
+    else:
+        if np.intersect1d(train, validation).size:
+            raise ValueError('Training and validation indices overlap')
+        require_classes(labels[validation], 'Validation')
     torch.manual_seed(config.seed)
     rng = torch.Generator().manual_seed(config.seed)
     model.to(device)
@@ -232,16 +237,25 @@ def fit_cnn(model, data, train, validation, config=TrainingConfig(), device='cpu
                 seen += len(targets)
         return total / seen
 
-    train_batches, val_batches = loader(train, True), loader(validation, False)
+    train_batches = loader(train, True)
+    val_batches = None if validation is None else loader(validation, False)
     best, best_state, best_epoch = math.inf, None, 0
     history = []
     for step in range(1, config.epochs + 1):
-        train_loss, val_loss = epoch(train_batches, True), epoch(val_batches, False)
+        train_loss = epoch(train_batches, True)
+        if val_batches is None:
+            history.append(dict(epoch=step, train_loss=train_loss))
+            continue
+        val_loss = epoch(val_batches, False)
         history.append(dict(epoch=step, train_loss=train_loss, validation_loss=val_loss))
         if val_loss < best:
             best, best_state, best_epoch = val_loss, deepcopy(model.state_dict()), step
         elif step - best_epoch >= config.patience:
             break
-    model.load_state_dict(best_state)
     model.eval()
+    if val_batches is None:
+        return dict(history=history, checkpoint_epoch=config.epochs, checkpoint_selection='fixed_final_epoch',
+                    validation_metrics=None, optimizer_updates=len(train_batches) * config.epochs,
+                    positive_weight=weight, parameter_count=model.parameter_count)
+    model.load_state_dict(best_state)
     return dict(history=history, best_epoch=best_epoch, positive_weight=weight, parameter_count=model.parameter_count)

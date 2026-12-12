@@ -1,0 +1,134 @@
+{
+  "summary": {
+    "development": {
+      "players": 4,
+      "recordings": 8,
+      "strokes": 90,
+      "stroke_families": {
+        "forehand": 27,
+        "backhand": 16,
+        "serve": 9,
+        "forehand_volley": 9,
+        "backhand_volley": 14,
+        "smash": 15
+      },
+      "missing_stroke_families": [],
+      "camera_angles": [
+        "front",
+        "front-oblique",
+        "side"
+      ],
+      "eligible_non_stroke_seconds": 167.81499999999994
+    },
+    "test": {
+      "players": 2,
+      "recordings": 4,
+      "strokes": 41,
+      "stroke_families": {
+        "forehand": 11,
+        "backhand": 5,
+        "serve": 4,
+        "forehand_volley": 7,
+        "backhand_volley": 8,
+        "smash": 6
+      },
+      "missing_stroke_families": [],
+      "camera_angles": [
+        "front",
+        "front-oblique",
+        "side"
+      ],
+      "eligible_non_stroke_seconds": 88.32999999999996
+    },
+    "ineligible": {}
+  },
+  "assignments": [
+    {
+      "recording_id": "D01",
+      "player_id": "P01",
+      "split": "development",
+      "camera_angle": "front"
+    },
+    {
+      "recording_id": "D02",
+      "player_id": "P01",
+      "split": "development",
+      "camera_angle": "front-oblique"
+    },
+    {
+      "recording_id": "D03",
+      "player_id": "P02",
+      "split": "development",
+      "camera_angle": "side"
+    },
+    {
+      "recording_id": "D04",
+      "player_id": "P02",
+      "split": "development",
+      "camera_angle": "front"
+    },
+    {
+      "recording_id": "D05",
+      "player_id": "P03",
+      "split": "test",
+      "camera_angle": "side"
+    },
+    {
+      "recording_id": "D06",
+      "player_id": "P03",
+      "split": "test",
+      "camera_angle": "front"
+    },
+    {
+      "recording_id": "D07",
+      "player_id": "P04",
+      "split": "test",
+      "camera_angle": "front-oblique"
+    },
+    {
+      "recording_id": "D08",
+      "player_id": "P04",
+      "split": "test",
+      "camera_angle": "front-oblique"
+    },
+    {
+      "recording_id": "D09",
+      "player_id": "P05",
+      "split": "development",
+      "camera_angle": "front"
+    },
+    {
+      "recording_id": "D10",
+      "player_id": "P05",
+      "split": "development",
+      "camera_angle": "front"
+    },
+    {
+      "recording_id": "D11",
+      "player_id": "P05",
+      "split": "development",
+      "camera_angle": "front-oblique"
+    },
+    {
+      "recording_id": "D12",
+      "player_id": "P06",
+      "split": "development",
+      "camera_angle": "front-oblique"
+    }
+  ],
+  "split_fingerprint": "60c23de0ad61c8fe6044a3db8b48ec009b40f0d3dca1dc8628bed718dddb22ac",
+  "config": {
+    "test_fraction": 0.3333333333333333,
+    "seed": 42,
+    "held_out_players": [
+      "p03",
+      "p04"
+    ]
+  },
+  "frozen": true,
+  "isolation_checks": [
+    "player",
+    "connected source group",
+    "exact source content"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "dataset_version": "v1_final",
+  "recordings": 12,
+  "players": 6,
+  "annotated_strokes": 131,
+  "reviewed_frames": 23162,
+  "reviewed_seconds": 407.2266666666666,
+  "excluded_intervals": 8,
+  "excluded_frames": 861,
+  "excluded_seconds": 16.425000000000004,
+  "unreviewed_frames": 0,
+  "stroke_seconds": 134.65666666666678,
+  "eligible_non_stroke_seconds": 256.14499999999975,
+  "stroke_families": {
+    "smash": 21,
+    "forehand": 38,
+    "backhand": 21,
+    "forehand_volley": 16,
+    "backhand_volley": 22,
+    "serve": 13
+  },
+  "camera_angles": {
+    "front": 5,
+    "front-oblique": 5,
+    "side": 2
+  },
+  "dataset_fingerprint": "e2a9c2cb902febce9be515cfdc3a62879a448c67006edf457f2aac0729b4c5e2",
+  "split_fingerprint": "60c23de0ad61c8fe6044a3db8b48ec009b40f0d3dca1dc8628bed718dddb22ac",
+  "collection_context": "Controlled tennis-style movements collected primarily with padel rackets, plus one external recording with a tennis racket."
+}

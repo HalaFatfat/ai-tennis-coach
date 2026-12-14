@@ -1,0 +1,56 @@
+FAMILY-LEVEL CV SCORES, PART B STREAMS EXPERIMENT (6 families, models/families.py)
+5-fold CV by player (results/b4/folds.json, 47 players, 1631 clips), seeds 42/43/44; saved held-out-fold outputs only, no training, THETIS test set never used.
+Family probability = sum of class probabilities; predicted family = argmax. Late fusion and the ensemble: equal-weight mean of softmax probabilities per fold and seed, matched by video path.
+a) seed-avg: per-fold mean of the 3 seeds' scores; b) 3-seed ens: per-fold scores of the mean of the 3 seeds' probabilities. mean ± sample std (ddof=1) over 5 folds.
+* = selected variant (CNN JBM, ST-GCN JM); B and M are report-only single-stream models.
+
+row                    12-cls F1 a  fam F1 a          fam acc a         fam F1 b          fam acc b        
+CNN J                       0.6937  0.7856 ± 0.0269   0.8301 ± 0.0241   0.8113 ± 0.0289   0.8502 ± 0.0255  
+CNN JB                      0.6846  0.7808 ± 0.0152   0.8255 ± 0.0163   0.8037 ± 0.0263   0.8458 ± 0.0223  
+CNN JM                      0.6965  0.7959 ± 0.0264   0.8366 ± 0.0205   0.8187 ± 0.0267   0.8562 ± 0.0206  
+CNN JBM                     0.7015  0.7950 ± 0.0164   0.8370 ± 0.0184   0.8118 ± 0.0198   0.8522 ± 0.0203   *
+CNN B                       0.6786  0.7687 ± 0.0193   0.8159 ± 0.0115   0.7900 ± 0.0202   0.8370 ± 0.0137   (report only)
+CNN M                       0.7018  0.8010 ± 0.0314   0.8446 ± 0.0196   0.8160 ± 0.0361   0.8573 ± 0.0251   (report only)
+CNN late_JB                 0.6981  0.7962 ± 0.0287   0.8399 ± 0.0227   0.8119 ± 0.0335   0.8522 ± 0.0271  
+CNN late_JBM                0.7211  0.8209 ± 0.0226   0.8602 ± 0.0200   0.8312 ± 0.0352   0.8701 ± 0.0276  
+ST-GCN J                    0.6804  0.7854 ± 0.0171   0.8283 ± 0.0108   0.7942 ± 0.0161   0.8367 ± 0.0146  
+ST-GCN JB                   0.6656  0.7504 ± 0.0421   0.8064 ± 0.0207   0.7718 ± 0.0408   0.8214 ± 0.0192  
+ST-GCN JM                   0.6869  0.7884 ± 0.0407   0.8277 ± 0.0266   0.8127 ± 0.0318   0.8464 ± 0.0207   *
+ST-GCN JBM                  0.6921  0.7791 ± 0.0267   0.8263 ± 0.0143   0.7970 ± 0.0310   0.8406 ± 0.0175  
+ST-GCN B                    0.6516  0.7378 ± 0.0250   0.7942 ± 0.0106   0.7645 ± 0.0256   0.8152 ± 0.0152   (report only)
+ST-GCN M                    0.6397  0.7606 ± 0.0476   0.8125 ± 0.0292   0.7876 ± 0.0548   0.8334 ± 0.0322   (report only)
+ST-GCN late_JB              0.6802  0.7848 ± 0.0199   0.8286 ± 0.0068   0.7902 ± 0.0170   0.8375 ± 0.0028  
+ST-GCN late_JBM             0.6989  0.7954 ± 0.0294   0.8405 ± 0.0122   0.8103 ± 0.0349   0.8527 ± 0.0164  
+ens_CNN-JBM_STGCN-JM        0.7153  0.8117 ± 0.0169   0.8504 ± 0.0161   0.8181 ± 0.0264   0.8551 ± 0.0242   *
+
+sanity checks (tolerance 5e-5):
+OK   12-class CNN J vs results/streams/cnn1d_cv_summary.csv: got 0.693680, expected 0.693680
+OK   12-class CNN JB vs results/streams/cnn1d_cv_summary.csv: got 0.684612, expected 0.684612
+OK   12-class CNN JM vs results/streams/cnn1d_cv_summary.csv: got 0.696479, expected 0.696479
+OK   12-class CNN JBM vs results/streams/cnn1d_cv_summary.csv: got 0.701509, expected 0.701509
+OK   12-class CNN B vs results/streams/cnn1d_cv_summary.csv: got 0.678623, expected 0.678623
+OK   12-class CNN M vs results/streams/cnn1d_cv_summary.csv: got 0.701761, expected 0.701761
+OK   12-class CNN late_JB vs results/streams/cnn1d_cv_summary.csv: got 0.698057, expected 0.698057
+OK   12-class CNN late_JBM vs results/streams/cnn1d_cv_summary.csv: got 0.721126, expected 0.721126
+OK   12-class ST-GCN J vs results/streams/stgcn_cv_summary.csv: got 0.680437, expected 0.680437
+OK   12-class ST-GCN JB vs results/streams/stgcn_cv_summary.csv: got 0.665576, expected 0.665576
+OK   12-class ST-GCN JM vs results/streams/stgcn_cv_summary.csv: got 0.686879, expected 0.686879
+OK   12-class ST-GCN JBM vs results/streams/stgcn_cv_summary.csv: got 0.692070, expected 0.692070
+OK   12-class ST-GCN B vs results/streams/stgcn_cv_summary.csv: got 0.651595, expected 0.651595
+OK   12-class ST-GCN M vs results/streams/stgcn_cv_summary.csv: got 0.639730, expected 0.639730
+OK   12-class ST-GCN late_JB vs results/streams/stgcn_cv_summary.csv: got 0.680223, expected 0.680223
+OK   12-class ST-GCN late_JBM vs results/streams/stgcn_cv_summary.csv: got 0.698877, expected 0.698877
+OK   12-class ens_CNN-JBM_STGCN-JM vs results/ensemble/cv_summary.csv: got 0.715328, expected 0.715328
+OK   CNN J family_macro_f1_seed_avg_mean vs results/b6/cv_family.csv: got 0.785565, expected 0.785565
+OK   CNN J family_accuracy_seed_avg_mean vs results/b6/cv_family.csv: got 0.830059, expected 0.830059
+OK   CNN J family_macro_f1_3seed_ensemble_mean vs results/b6/cv_family.csv: got 0.811260, expected 0.811260
+OK   CNN J family_accuracy_3seed_ensemble_mean vs results/b6/cv_family.csv: got 0.850170, expected 0.850170
+OK   ST-GCN J family_macro_f1_seed_avg_mean vs results/b6/cv_family.csv: got 0.785446, expected 0.785446
+OK   ST-GCN J family_accuracy_seed_avg_mean vs results/b6/cv_family.csv: got 0.828283, expected 0.828283
+OK   ST-GCN J family_macro_f1_3seed_ensemble_mean vs results/b6/cv_family.csv: got 0.794230, expected 0.794230
+OK   ST-GCN J family_accuracy_3seed_ensemble_mean vs results/b6/cv_family.csv: got 0.836690, expected 0.836690
+OK   ens_CNN-JBM_STGCN-JM family_macro_f1_seed_avg_mean vs results/b6/cv_family.csv: got 0.811706, expected 0.811706
+OK   ens_CNN-JBM_STGCN-JM family_accuracy_seed_avg_mean vs results/b6/cv_family.csv: got 0.850441, expected 0.850441
+OK   ens_CNN-JBM_STGCN-JM family_macro_f1_3seed_ensemble_mean vs results/b6/cv_family.csv: got 0.818149, expected 0.818149
+OK   ens_CNN-JBM_STGCN-JM family_accuracy_3seed_ensemble_mean vs results/b6/cv_family.csv: got 0.855123, expected 0.855123
+OK   clips: 1631 over 5 folds; every run of a fold has the same video-path set and labels (180 runs loaded)

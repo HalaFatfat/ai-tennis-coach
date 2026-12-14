@@ -1,7 +1,8 @@
 mediapipe
-opencv-python
+opencv-contrib-python
 numpy
 pandas
+requests
 scipy
 scikit-learn
 statsmodels

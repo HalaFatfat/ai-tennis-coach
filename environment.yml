@@ -8,6 +8,7 @@ dependencies:
       - absl-py==2.5.1
       - certifi==2026.10.23
       - cffi==2.1.1
+      - charset-normalizer==3.5.3
       - cloudpickle==3.1.2
       - contourpy==1.4.0
       - cycler==0.12.1
@@ -16,6 +17,7 @@ dependencies:
       - fonttools==4.68.0
       - formulaic==1.2.2
       - fsspec==2026.9.0
+      - idna==3.22
       - iniconfig==2.3.1
       - interface-meta==2.0.1
       - jinja2==3.1.6
@@ -38,6 +40,7 @@ dependencies:
       - pyparsing==3.3.3
       - pytest==9.2.0
       - python-dateutil==4.0.0
+      - requests==2.34.2
       - scikit-learn==1.9.1
       - scipy==1.18.1
       - sounddevice==0.5.6
@@ -48,4 +51,5 @@ dependencies:
       - tqdm==4.70.1
       - typing-extensions==4.16.0
       - tzdata==2026.6
+      - urllib3==2.8.0
       - wrapt==2.5.2

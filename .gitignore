@@ -7,6 +7,7 @@
 *.npy
 *.npz
 !references/*.npz
+!examples/sample_stroke.npz
 *.pt
 *.pth
 *.pkl
@@ -31,8 +32,21 @@ Thumbs.db
 
 # Local experiment outputs
 cache/
-runs/
+runs/*
 wandb/
+
+# ...except the committed model weights: the final model and the B5 ensembles
+!runs/final/
+runs/final/*
+!runs/final/manifest.json
+!runs/final/*_seed*/
+runs/final/*_seed*/*
+!runs/final/*_seed*/final.pt
+!runs/b5/
+runs/b5/*
+!runs/b5/*_seed*/
+runs/b5/*_seed*/*
+!runs/b5/*_seed*/final.pt
 
 # Local copy of the A8 data from Drive (Part C's check_feedback_own)
 own_videos/

@@ -34,13 +34,13 @@ subclasses' probabilities, and the predicted family is the one with the highest 
 | Model | THETIS test, 12 classes | THETIS test, families | THETIS CV, families | External clips, families |
 |---|---|---|---|---|
 | Random Forest | 41.9% | 58.8% | – | 38.7% |
-| 1D CNN | 66.9% | 81.6% | 85.1% | 50.5% |
+| 1D CNN | 66.9% | 81.6% | 85.0% | 50.5% |
 | ST-GCN | 61.8% | 81.6% | 83.7% | 46.8% |
-| **streams (final)** | not evaluated | not evaluated | **85.6%** | **61.3%** |
+| **streams (final)** | not evaluated | not evaluated | **85.5%** | **61.3%** |
 
 All numbers are accuracy. THETIS test: 272 clips from 8 held-out players (CNN and ST-GCN are
-5-seed ensembles). THETIS CV: 5 folds split by player over the other 47 players, pooled over
-all 1,631 clips. The streams model was frozen without being evaluated on the THETIS test set.
+5-seed ensembles). THETIS CV: 5 folds split by player over the other 47 players (1,631 clips),
+mean over 5 player folds. The streams model was frozen without being evaluated on the THETIS test set.
 Instead it was tested once on an external set of 111 beginner and expert clips (57 beginner,
 54 expert, 56 players) that we collected from YouTube, Instagram, TikTok and similar
 sources. There it reached 66.7% on beginners and 55.6% on experts. Details:
@@ -68,6 +68,8 @@ sources. There it reached 66.7% on beginners and 55.6% on experts. Details:
 ## How to run
 
 ### Setup
+
+This repository is private; you need access to clone it and download the release files.
 
 You need conda. The environment uses Python 3.12. Run every command from the repository root.
 

@@ -1,267 +1,168 @@
 # AI Tennis Coach
 
-**CMPS 364 — Advanced Machine Learning**
+CMPS 364 (Advanced Machine Learning), AUB, Fall 2026
 
-**Team:** Aya Abdallah, Maya Masri, Hala Fatfat, Abir Melhem
+## What this is
 
-## Project Overview
+An AI tennis coach that recognizes tennis strokes from a player's pose (the body skeleton
+MediaPipe extracts from video) and gives technique feedback by comparing the stroke with
+expert players. It uses pose only: it does not see the racket or the ball.
 
-AI Tennis Coach is a machine learning project that analyzes tennis videos to recognize different strokes and provide technique feedback. The goal is to go beyond identifying a stroke and help players understand how their movements differ from those of experienced players.
+## Task
 
-The system is designed to detect strokes in continuous videos, classify them, compare the player's body movements with expert references, and generate feedback based on measurable differences.
+The models are trained on the 12 stroke classes of the THETIS dataset (1,980 videos,
+55 players). Some of these classes are hard to tell apart from pose alone (for example flat,
+kick and slice serves), so we report results for 6 stroke families: forehand, backhand,
+serve, forehand volley, backhand volley and smash. A family's probability is the sum of its
+subclasses' probabilities, and the predicted family is the one with the highest sum
+(`models/families.py`).
 
-## Dataset
+## Models
 
-We use the **THETIS dataset**, which contains 1,980 RGB videos of 12 tennis actions performed by 55 participants (31 beginners and 24 experts).
+- **Random Forest** on 59 hand-crafted features (baseline).
+- **1D CNN** and **ST-GCN** (a graph network over the skeleton's joints), trained on joint
+  positions, 5 seeds each.
+- **streams** (final model, the default in `predict()`): a 1D CNN that sees three input
+  streams (joint positions, bones = each joint minus its parent, and motion = change from one
+  frame to the next) combined 50/50 with an ST-GCN that sees joints and motion. Each is
+  trained with 3 seeds on all 47 training players. The 6 checkpoints are frozen in
+  `runs/final/`, and `runs/final/manifest.json` records their SHA-256 hashes, which
+  `predict()` checks.
 
-Body landmarks are extracted using MediaPipe Pose. We also use a small collection of our own annotated tennis recordings to develop continuous stroke detection and evaluate generalization.
+## Results
 
-## Methodology
+| Model | THETIS test, 12 classes | THETIS test, families | THETIS CV, families | External clips, families |
+|---|---|---|---|---|
+| Random Forest | 41.9% | 58.8% | – | 38.7% |
+| 1D CNN | 66.9% | 81.6% | 85.1% | 50.5% |
+| ST-GCN | 61.8% | 81.6% | 83.7% | 46.8% |
+| **streams (final)** | not evaluated | not evaluated | **85.6%** | **61.3%** |
 
-The project has four main components:
+All numbers are accuracy. THETIS test: 272 clips from 8 held-out players (CNN and ST-GCN are
+5-seed ensembles). THETIS CV: 5 folds split by player over the other 47 players, pooled over
+all 1,631 clips. The streams model was frozen without being evaluated on the THETIS test set.
+Instead it was tested once on an external set of 111 beginner and expert clips (57 beginner,
+54 expert, 56 players) that we collected from YouTube, Instagram, TikTok and similar
+sources. There it reached 66.7% on beginners and 55.6% on experts. Details:
+`results/b5/summary.txt` and `results/b6/report.txt`; confusion matrices:
+`results/b6/figures/`.
 
-1. **Data preprocessing:** Extract and normalize body landmarks, compute movement features, and prepare training data.
-2. **Stroke classification:** Train and compare Random Forest, 1D CNN, and ST-GCN models to classify tennis strokes.
-3. **Technique feedback:** Analyze differences between beginners and experts, use Dynamic Time Warping (DTW) to align movements, and generate feedback.
-4. **Stroke detection and integration:** Detect individual strokes in continuous videos and connect classification, feedback, and visualization into one pipeline.
+## Repository structure
 
-### System Pipeline
+    data_pipeline/  THETIS download, landmark extraction, cleaning, own-video processing (Part A)
+    data/           THETIS metadata, player splits and features
+    features/       hand-crafted features for the Random Forest
+    models/         CNN, ST-GCN, training, evaluation, predict() and family mapping (Part B)
+    runs/           model weights: final/ (the final model) and b5/ (CNN and ST-GCN ensembles)
+    scripts/        scripts that produced the reported Part B results
+    evaluation/     external-clip evaluation (B6) and Part D evaluation
+    analysis/       expert comparison, DTW and technique feedback (Part C)
+    references/     expert reference strokes used by the feedback
+    detector/       continuous stroke detection (Part D, experimental)
+    demo/           end-to-end video demo (experimental)
+    examples/       a sample stroke and short usage examples
+    tests/          pytest tests
+    results/        saved results and figures
+    docs/           design notes
 
-```text
-Tennis Video
-     ↓
-MediaPipe Pose
-     ↓
-Landmark Preprocessing
-     ↓
-Stroke Detection
-     ↓
-Stroke Classification
-     ↓
-Expert Comparison (DTW)
-     ↓
-Technique Feedback + Visualization
-```
-
-## Repository Structure
-
-| Directory        | Description                                  |
-| ---------------- | -------------------------------------------- |
-| `data_pipeline/` | Data preparation and preprocessing           |
-| `data/`          | Metadata, annotations, and split definitions |
-| `features/`      | Movement feature extraction                  |
-| `models/`        | Classification models and evaluation         |
-| `analysis/`      | Expert comparisons, DTW, and feedback        |
-| `detector/`      | Continuous stroke detection                  |
-| `demo/`          | Final integrated pipeline                    |
-| `tests/`         | Module tests                                 |
-| `examples/`      | Examples of shared functions                 |
-| `evaluation/`    | B6 generalization scripts                    |
-| `scripts/`       | Part B experiment and final-model scripts    |
-| `references/`    | Expert reference trajectories (C3)           |
-| `runs/`          | Model checkpoints (from Drive; not in git)   |
-| `results/`       | Figures and evaluation results               |
-
-## Getting Started
-
-Install the required Python libraries:
-
-```bash
-pip install -r requirements.txt
-```
+## How to run
 
 ### Setup
 
-For Part B, create the pinned conda environment from `environment.yml`:
+You need conda. The environment uses Python 3.12. Run every command from the repository root.
 
 ```bash
+git clone https://github.com/HalaFatfat/ai-tennis-coach.git
+cd ai-tennis-coach
 conda env create -f environment.yml
 conda activate tennis
 ```
 
-The project code is stored on GitHub, while large datasets, extracted landmarks, and trained model checkpoints are stored in the shared Google Drive folder `AI-Tennis-Coach-Data`.
+`pip install -r requirements.txt` also works, but its versions are not pinned.
 
-### Optional: Running the Project in Google Colab
+### Classify a stroke
 
-You can work on the project locally using VS Code or use Google Colab. If you prefer Google Colab, follow these steps to access the code and shared data.
-
-**Step 1 — Connect Google Drive**
-
-```python
-from google.colab import drive
-drive.mount('/content/drive')
-```
-
-**Step 2 — Clone the GitHub repository**
+The model weights and a sample stroke are in the repository, so this works right after
+cloning:
 
 ```python
-!git clone https://github.com/HalaFatfat/ai-tennis-coach.git
-%cd ai-tennis-coach
-```
-
-The repository is private, so you must have access and authenticate with GitHub before cloning it.
-
-**Step 3 — Install the required libraries**
-
-```python
-!pip install -r requirements.txt
-```
-
-**Step 4 — Connect to the shared dataset**
-
-The datasets, extracted landmarks, and trained models are stored in the shared Drive folder `AI-Tennis-Coach-Data`.
-
-Add a shortcut to this folder directly in My Drive.
-
-The default path in `config.py` is:
-
-```text
-/content/drive/MyDrive/AI-Tennis-Coach-Data
-```
-
-If your folder is located elsewhere, specify its path before importing the project configuration:
-
-```python
-import os
-
-os.environ["TENNIS_DATA_ROOT"] = "/your/path/AI-Tennis-Coach-Data"
-```
-
-Replace the example path with the actual location of your shared folder.
-
-## Stroke Classification: `predict()`
-
-```python
+import numpy as np
 from models.predict import predict
+from models.dataset import CLASS_NAMES
+from models.families import predict_family
 
-result = predict(stroke, fps)                  # default: model="streams" (frozen final model)
-result = predict(stroke, fps, model="cnn")     # also "stgcn", "rf"
-result["stroke"], result["probability"], result["top3"]
+clip = np.load("examples/sample_stroke.npz")
+result = predict(clip["landmarks"], float(clip["fps"]))
+print(result["stroke"], result["probability"])        # one of the 12 THETIS classes
+
+probs = [result["probabilities"][c] for c in CLASS_NAMES]   # 12 probabilities in model order
+print(predict_family(probs))                          # one of the 6 families
 ```
 
-`stroke` is one cleaned clip of shape (T, 23, 3) (Part A output). The default `"streams"` model is the frozen final ensemble: `runs/final/manifest.json` (tracked) lists its 6 checkpoints with their SHA-256, which predict() checks. The checkpoints are not in git; copies are on the shared Drive in `AI-Tennis-Coach-Data/checkpoints/final/`. Put them in `runs/final/` or set `TENNIS_FINAL_CHECKPOINTS` to a folder holding them and `manifest.json`. `"cnn"` and `"stgcn"` read `runs/b5/` (or `TENNIS_CHECKPOINTS`), `"rf"` reads `TENNIS_DATA_ROOT/checkpoints/random_forest.joblib`. To group the 12 classes into 6 stroke families, use `models.families` (`family_probs`, `predict_family`). Example: `python examples/example_predict.py`.
+The sample is an expert serve from our external clips (landmarks only). A stroke is a
+`(T, 23, 3)` array of cleaned MediaPipe landmarks; the input format and coordinate convention
+are described at the top of `models/predict.py`. To get technique feedback, pass the
+prediction to `analysis.feedback.feedback_from_prediction(stroke, fps, result)`. The Part C
+design notes are in [docs/part_c_design.md](docs/part_c_design.md).
 
-## A8: External Videos (Generalization Set)
+`demo/run_demo.py` runs the whole pipeline on a video, but it is experimental because it
+depends on the Part D stroke detector.
 
-The A8 scripts process our own tennis recordings in two environments:
+### Data
 
-- **`tennis`** (main project environment): everything except cropping, including `process_own_videos.py`.
-- **`tennis-crop`** (Python 3.12 + `ultralytics`): only for `auto_crop_videos.py`. Do not install `ultralytics` in the main environment; it adds a second OpenCV package and breaks it.
-
-**Setup (local machine)**
-
-1. Point both environments at the local data folder (once):
-
-   ```bash
-   conda env config vars set -n tennis TENNIS_DATA_ROOT=/your/path/AI-Tennis-Coach-Data
-   conda env config vars set -n tennis-crop TENNIS_DATA_ROOT=/your/path/AI-Tennis-Coach-Data
-   ```
-
-2. Copy the MediaPipe model from the shared Drive to `TENNIS_DATA_ROOT/models/pose_landmarker_lite.task`. Landmark extraction (A2 and A8) fails without it.
-3. Put the clips (`.mp4`) in `TENNIS_DATA_ROOT/own_videos/raw/`.
-
-**Run (from the repository root)**
+Some files are too large for the repository. Choose a data folder and point
+`TENNIS_DATA_ROOT` at it (without it, `config.py` falls back to a Google Colab Drive path):
 
 ```bash
-conda run -n tennis-crop python -m data_pipeline.auto_crop_videos
-conda run -n tennis python -m data_pipeline.process_own_videos
+export TENNIS_DATA_ROOT=$HOME/AI-Tennis-Coach-Data
+mkdir -p "$TENNIS_DATA_ROOT/checkpoints" "$TENNIS_DATA_ROOT/models" cache
 ```
 
-The first crop run downloads the YOLO weights (`yolo11n.pt`) into the current folder; the file is gitignored. To turn off Ultralytics usage reporting: `conda run -n tennis-crop yolo settings sync=False`.
-
-**Notes**
-
-- Cropping writes each clip at its true average frame rate, measured from the frame timestamps, because some phone videos report a wrong FPS. Clips whose FPS was corrected are printed as `FPS CORRECTED`.
-- Every clip above 19 FPS is resampled to 18 FPS, so all clips fall within the THETIS range (8-19 FPS).
-- Landmarks are cleaned with the unchanged A3 rule (same as THETIS).
-- Outputs in `own_videos/`: `cropped/`, `resampled/`, `landmarks/`, `cleaned/` (accepted clips), `processing_report.csv`, `labels.csv` and `rename_log.csv`.
-
-## Collaboration Rules
-
-1. **Code:** All implementation goes in `.py` files. Notebooks should import and run these files rather than contain the main implementation. Clear notebook outputs before committing.
-2. **Branches:** Do not push directly to `main`. Create a separate branch for each task (e.g., `A4-preprocess`) and open a pull request. At least one teammate must review and approve it before merging.
-3. **Shared interfaces:** File formats, function signatures, and dataset splits must not be changed without informing the team.
-4. **Testing:** Run the relevant tests in `tests/` before opening a pull request.
-
-Tasks, responsibilities, and progress are tracked through GitHub Issues and the project board.
-
-## Coordinate Convention
-
-To be defined and documented by Person A during task A4.
-
-## Part C — Expert Analysis & Feedback (how to run)
-
-Run from the repo root (cleaned data in `config.CLEANED`, or in `./cleaned/` locally):
+Download the cleaned THETIS landmarks (needed for training) and the Random Forest (needed
+for `predict(..., model="rf")`) from the project's GitHub release:
 
 ```bash
-python -m analysis.player_features   # C1 → data/racket_arm.csv, results/c1_*.csv
-python -m analysis.stats_tests       # C2 → results/c2_stats.csv, results/c2_selected_features.json
-python -m analysis.references        # C3 → references/<stroke>.npz (DBA expert references, ~6 s)
-python -m analysis.check_feedback    # C6 → results/c6_*_val.csv/json
-python -m analysis.cross_validate    # CV on the 47 non-test players → results/cv/
-python -m analysis.check_feedback --split test --deployed   # final version, ONCE → results/c6_*_test_final.*
-python -m analysis.check_feedback_own   # C6 on our own A8 clips → results/c6_own_*
-python -m pytest tests/test_feedback.py tests/test_feedback_own.py -q
-python -m examples.example_feedback
+curl -L -o cache/cleaned_sequences.npz https://github.com/HalaFatfat/ai-tennis-coach/releases/download/data-v1/cleaned_sequences.npz
+curl -L -o "$TENNIS_DATA_ROOT/checkpoints/random_forest.joblib" https://github.com/HalaFatfat/ai-tennis-coach/releases/download/data-v1/random_forest.joblib
 ```
 
-**Main function (C5):** `analysis.feedback.give_feedback(stroke, stroke_type, fps, confidence=None, needs_mirror=None, image_size=None)`
-- `stroke`: cleaned A3 landmarks of one stroke, `(T, 23, 3)`, full length (not the 64-frame version).
-- `image_size`: leave it out for strokes from Part A's pipeline — A8 converts new videos to THETIS
-  proportions (see the Part B report), so 640×480 is then correct. Pass `(width, height)` only for landmarks
-  that skipped that conversion. A reminder warning is raised when it is omitted and fps > 24.
-- `confidence`: classifier probability; below 0.5 no technique feedback is given.
-- **For the demo, call `analysis.feedback.feedback_from_prediction(stroke, fps, predict(stroke, fps))`.** It checks
-  Part B's confidence per stroke *family* (B's errors stay mostly inside a family, e.g. flat vs kick serve) and uses
-  the most likely stroke of that family as the reference. On our 111 own clips, 76 pass the check instead of 47 with
-  the 12-class probability, with the same share of correct families (75% vs 77%).
-- `needs_mirror`: decide once per player with `analysis.common.detect_racket_side_multi(...)`.
-- Returns `status`, `sentence`, `feedback` (flagged differences), `frame`, `reference_frame`,
-  `player_pose` / `reference_pose` (23, 3) for the overlay, `dtw_distance`, `expert_distance_percentile`,
-  `window_coverage` and `skipped_features` (see short clips below).
-- Each feedback item has `evidence`: `"main"` (stroke passed C2's FDR test) or `"exploratory"` (fallback
-  features, currently forehand flat); exploratory sentences start with "Possibly worth checking …".
-- `phase` / sentences say before / around / after the *estimated* contact (contact is estimated, not observed).
+With those in place, `python examples/example_predict.py examples/sample_stroke.npz` compares
+all four models on the sample stroke.
 
-**Design notes**
-- Racket arm: THETIS RGB appears mirrored (46/55 players' racket arm is MediaPipe "left");
-  `canonicalize()` puts the racket arm on fixed slots. A single-clip guess agrees with the per-player vote
-  in 82% of clips, a 3-stroke vote in 96% (same fastest-wrist rule: consistency, not true handedness).
-- Units: A2 stores normalized image coordinates (x/width, y/height). `square_units()` converts to
-  equal x/y/z units, hip-centred, torso length = 1.
-- Joint angles are 3D (MediaPipe z): in 2D, limbs pointing at the camera made ~30% of elbow angles < 20°.
-- Swing window: 1.0 s (1.5 s for serves/smash) before and 0.6 s after peak racket speed.
-  Contact = peak-speed frame; for serves/smash the highest racket-wrist point before it.
-- C2 uses training players only, one median per player per stroke; two-sided Mann–Whitney U, Cliff's delta,
-  Benjamini–Hochberg within each stroke (15 tests per family); selected if q < 0.05 and |delta| ≥ 0.33
-  (else top-3 uncorrected, marked fallback).
-- C3/C4: swings resampled to 18 fps; DTW on 2D positions of 12 key joints with a 30% Sakoe-Chiba band;
-  references by DTW Barycenter Averaging over training experts.
-- C5 flags a feature if robust z ≥ 2.0 vs training experts AND it deviates towards the beginner median;
-  z = (value − expert median) / max(1.4826 × MAD, IQR / 1.349), from training experts' per-player medians.
-- C5 resamples inputs above 24 fps to 18 fps before measuring (THETIS clips, 8–19 fps, are untouched);
-  returned frame indices always refer to the input.
-- References skip the 12 THETIS clips below 15 fps.
-- Since the cross-validation, `give_feedback()` defaults to `spread="single"` (expert spread from single strokes);
-  `spread="player"` reproduces the original method and the original C6 results exactly.
-- Forehand slice, forehand volley and forehand open stance return `status="insufficient_evidence"` (no technique
-  feedback) because in CV their player-level separation was below Cliff's delta 0.33. Override with
-  `allow_low_evidence=True` for research only.
-- `python -m analysis.cross_validate` → `results/cv/` (5-fold leave-players-out CV on the 47 non-test players,
-  both spreads, ~40 s; one-sided Mann–Whitney at player level). The spread and the low-evidence strokes were
-  chosen on these results; test players were then used once (`--deployed`). `--include-test` reproduces the
-  earlier 55-player run (not for choosing anything).
-- Short clips: features taken over the whole swing window (elbow/knee min, elbow range, shoulder max, free-hand
-  height, shoulder/hip turn, forward-swing time) are skipped when less than 90% of the window is in the clip
-  (`MIN_WINDOW_COVERAGE`); features at contact are still checked. Cutting THETIS validation clips to 1 s made
-  26 expert clips get feedback they did not get on the full clip; with the rule, none. The rule changes no
-  THETIS test result of the deployed version. Saved C6/CV results were produced without it and stay
-  reproducible (`check_feedback` / `cross_validate` pass `min_window_coverage=0`).
-- Own videos (`check_feedback_own`): put Drive's `own_videos/cleaned/` and `labels.csv` in `./own_videos/`
-  (gitignored) or pass `--own-dir`. A8 labels only the stroke family, so the reference is the class of that
-  family with the highest Part B probability (`results/b6/predictions/streams.csv`, frozen B6 run; volleys and
-  smash need no choice). A "demo" column set repeats the run with B's top-1 class and confidence, as the demo
-  would. Nothing is tuned on these clips. Fill in `results/c6_own_spotcheck.csv` after watching the videos.
-- `check_feedback` defaults to the original method; `--spread single` writes `*_single` files; `--deployed` runs the
-  final version (single spread, low-evidence strokes withheld) and writes `*_final` files; it never overwrites
-  existing results without `--overwrite`.
+To build the landmarks from the THETIS videos yourself instead (slow: about 1,980 videos),
+download the MediaPipe pose model, then download, extract and clean:
+
+```bash
+curl -L -o "$TENNIS_DATA_ROOT/models/pose_landmarker_lite.task" https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task
+python -m data_pipeline.download_thetis
+python -m data_pipeline.extract_landmarks
+python -m data_pipeline.clean
+```
+
+The external test clips are not distributed, because they come from social media.
+
+### Train
+
+```bash
+python -m models.train train --model cnn1d --streams joint bone motion --seed 42 --run-name cnn1d_jbm_s42
+```
+
+This trains on the training players, picks the best epoch on the validation players, and
+writes the run to `runs/b2/<run-name>/`. The final model was produced by
+`scripts/final/train_final.py`, which ran `models.train` six times (2 architectures × 3 seeds)
+with fixed epoch counts on all 47 training players. That script is kept as a record: it
+refuses to run once `runs/final/manifest.json` exists.
+
+## Limitations and future work
+
+The model works from pose alone, so it cannot use the racket or the ball. That partly explains
+why volleys and smashes are the hardest families on the external clips. Detecting strokes
+automatically in long, continuous videos (Part D) was started, but its accuracy was too low,
+so it is not part of the final contribution. Its code is kept in `detector/` and `demo/` for
+future work.
+
+## Team
+
+Abir Melhem (Part A: data preparation), Hala Fatfat (Part B: stroke classification),
+Maya Masri (Part C: expert analysis and feedback), Aya Abdallah (Part D: stroke detection).
+CMPS 364, AUB, Fall 2026.

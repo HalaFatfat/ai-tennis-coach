@@ -69,7 +69,7 @@ sources. There it reached 66.7% on beginners and 55.6% on experts. Details:
 
 ### Setup
 
-This repository is private; you need access to clone it and download the release files.
+This repository is private; you need access to clone it.
 
 You need conda. The environment uses Python 3.12. Run every command from the repository root.
 
@@ -79,8 +79,6 @@ cd ai-tennis-coach
 conda env create -f environment.yml
 conda activate tennis
 ```
-
-`pip install -r requirements.txt` also works, but its versions are not pinned.
 
 ### Classify a stroke
 
@@ -120,16 +118,11 @@ export TENNIS_DATA_ROOT=$HOME/AI-Tennis-Coach-Data
 mkdir -p "$TENNIS_DATA_ROOT/checkpoints" "$TENNIS_DATA_ROOT/models" cache
 ```
 
-Download the cleaned THETIS landmarks (needed for training) and the Random Forest (needed
-for `predict(..., model="rf")`) from the project's GitHub release:
+The prepared training data (cleaned_sequences.npz) and the Random Forest model are available from the team on request.
 
-```bash
-curl -L -o cache/cleaned_sequences.npz https://github.com/HalaFatfat/ai-tennis-coach/releases/download/data-v1/cleaned_sequences.npz
-curl -L -o "$TENNIS_DATA_ROOT/checkpoints/random_forest.joblib" https://github.com/HalaFatfat/ai-tennis-coach/releases/download/data-v1/random_forest.joblib
-```
-
-With those in place, `python examples/example_predict.py examples/sample_stroke.npz` compares
-all four models on the sample stroke.
+Put them at `cache/cleaned_sequences.npz` and `$TENNIS_DATA_ROOT/checkpoints/random_forest.joblib`.
+With the Random Forest in place, `python examples/example_predict.py examples/sample_stroke.npz`
+compares all four models on the sample stroke.
 
 To build the landmarks from the THETIS videos yourself instead (slow: about 1,980 videos),
 download the MediaPipe pose model, then download, extract and clean:

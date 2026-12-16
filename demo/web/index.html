@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tennis Coach · live demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="script">Machine learning x Tennis</div>
+  <h1>AI Tennis Coach</h1>
+  <div class="sub">Swing once. See your stroke. Get a tip from the experts.</div>
+</header>
+
+<main class="court">
+
+  <!-- 1. RECORD -->
+  <section id="screen-record" class="screen active">
+    <div class="rec-grid">
+      <div class="stage" id="stage">
+        <div class="mirror">
+          <video id="cam" autoplay playsinline muted></video>
+          <canvas id="cam-overlay"></canvas>
+        </div>
+        <div class="frame-box"></div>
+        <div class="pill" id="body-pill"><span class="dot"></span><span id="body-hint">Starting camera…</span></div>
+        <div class="countdown" id="countdown"></div>
+        <div class="rec-bar" id="rec-bar"><i></i></div>
+        <div class="cam-error" id="cam-error" hidden></div>
+      </div>
+      <aside class="rec-side">
+        <div class="card">
+          <h2>How it works</h2>
+          <ol class="howto">
+            <li>Step back until the dot turns <b class="ok">green</b>: head to feet in view.</li>
+            <li>Press <b>Record</b> or the <kbd>Space</kbd> bar.</li>
+            <li>3 · 2 · 1, then do <b>one</b> swing, side-on to the camera.</li>
+          </ol>
+        </div>
+        <button class="btn big" id="btn-record">Record my swing</button>
+        <div class="card chips-card">
+          <div class="muted small">It recognises</div>
+          <div class="chips">
+            <span>Forehand</span><span>Backhand</span><span>Serve</span>
+            <span>FH volley</span><span>BH volley</span><span>Smash</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. PROCESS -->
+  <section id="screen-process" class="screen">
+    <div class="pipeline" id="pipeline">
+      <div class="step" data-step="video"><b>Video</b><span data-sub>one stroke</span></div>
+      <div class="arrow">→</div>
+      <div class="step" data-step="pose"><b>Pose</b><span data-sub>MediaPipe: 23 joints</span></div>
+      <div class="arrow">→</div>
+      <div class="step" data-step="norm"><b>Normalize</b><span data-sub>center, scale, 64 frames</span></div>
+      <div class="arrow">→</div>
+      <div class="step" data-step="ens"><b>Ensemble</b><span data-sub>1D CNN + ST-GCN, 3 seeds</span></div>
+      <div class="arrow">→</div>
+      <div class="step" data-step="stroke"><b>Stroke</b><span data-sub>12 classes → 6 families</span></div>
+      <div class="arrow">→</div>
+      <div class="step tip" data-step="tip"><b>Tip</b><span data-sub>your swing vs. experts</span></div>
+    </div>
+    <div class="process-body">
+      <div class="stage small-stage"><canvas id="proc-canvas"></canvas></div>
+      <div class="proc-side">
+        <div class="card" id="proc-status"><h2 id="proc-title">Reading your swing…</h2><p id="proc-text" class="muted">Finding your joints in every frame.</p></div>
+        <div class="card ask" id="ask-card" hidden>
+          <h2>Not sure about this one</h2>
+          <p class="muted" id="ask-text">Which stroke was that?</p>
+          <div class="family-buttons" id="ask-buttons"></div>
+        </div>
+        <div class="card error" id="err-card" hidden>
+          <h2>Let's try that again</h2>
+          <p id="err-text"></p>
+          <button class="btn" id="btn-retry">Try again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RESULTS -->
+  <section id="screen-results" class="screen">
+    <div class="res-grid">
+      <div class="res-main">
+        <div class="card replay">
+          <div class="card-head">
+            <h2>You vs the experts</h2>
+            <button class="btn ghost tiny" id="btn-view">Skeleton only</button>
+          </div>
+          <div class="panels">
+            <figure><canvas id="cv-you"></canvas><figcaption>You</figcaption></figure>
+            <figure><canvas id="cv-exp"></canvas><figcaption id="exp-caption">Expert average</figcaption></figure>
+          </div>
+          <div class="controls">
+            <button class="btn icon" id="btn-play" aria-label="Play">▶</button>
+            <div class="scrub">
+              <input type="range" id="scrub" min="0" max="1" step="1" value="0">
+              <div class="marks" id="marks"></div>
+            </div>
+            <span class="phase muted small" id="phase-label"></span>
+            <button class="btn ghost tiny" id="btn-contact">Contact</button>
+            <button class="btn ghost tiny" id="btn-speed">½×</button>
+          </div>
+        </div>
+        <div class="card gauges-card">
+          <div class="card-head">
+            <h2>Your swing vs the expert range</h2>
+            <div class="legend small"><span class="lg band"></span>experts (±2σ) <span class="lg beg"></span>beginners <span class="lg you"></span>you</div>
+          </div>
+          <div class="gauges" id="gauges"></div>
+          <div class="muted small" id="gauge-note"></div>
+        </div>
+      </div>
+
+      <div class="res-side">
+        <div class="card stroke-card">
+          <div class="muted small">We think this was a</div>
+          <div class="stroke-name" id="stroke-name">–</div>
+          <div id="fam-bars" class="fam-bars"></div>
+          <div class="muted small" id="class-line"></div>
+          <div class="wrong">
+            <span class="muted small">Wrong stroke? Pick it:</span>
+            <div class="family-buttons mini" id="wrong-buttons"></div>
+          </div>
+        </div>
+        <div class="card tips-card">
+          <h2>Your tips</h2>
+          <div id="tips"></div>
+        </div>
+        <button class="btn big" id="btn-next">Next player <kbd class="k">Enter</kbd></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="names">AYA ABDALLAH · ABIR MELHEM · HALA FATFAT · MAYA MASRI</footer>
+
+<input type="file" id="file-in" accept="video/*" hidden>
+<script src="app.js"></script>
+</body>
+</html>

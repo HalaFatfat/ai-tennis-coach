@@ -59,7 +59,7 @@ sources. There it reached 66.7% on beginners and 55.6% on experts. Details:
     analysis/       expert comparison, DTW and technique feedback (Part C)
     references/     expert reference strokes used by the feedback
     detector/       continuous stroke detection (Part D, experimental)
-    demo/           end-to-end video demo (experimental)
+    demo/           live webcam demo (demo/web/, coach_server.py) and an experimental video demo
     examples/       a sample stroke and short usage examples
     tests/          pytest tests
     results/        saved results and figures
@@ -108,6 +108,46 @@ design notes are in [docs/part_c_design.md](docs/part_c_design.md).
 `demo/run_demo.py` runs the whole pipeline on a video, but it is experimental because it
 depends on the Part D stroke detector.
 
+### Live demo
+
+An interactive demo for one laptop: a visitor does one swing in front of the webcam and sees
+the predicted stroke, up to 3 technique tips, and their swing replayed next to the expert
+average. It runs offline; the weights, the pose model and the expert references are all in
+the repository.
+
+```bash
+python -m demo.coach_server        # wait for "AI Tennis Coach demo ready: http://localhost:8000"
+```
+
+Open http://localhost:8000 in Chrome and allow the camera. Then:
+
+1. Stand 3–4 m away, side-on, until the dot turns green (head to feet in view).
+2. Press **Record my swing** or **Space**; after 3 · 2 · 1, do one swing (a shadow swing works).
+3. The pipeline strip (Video → Pose → Normalize → Ensemble → Stroke → Tip) lights up, then the
+   results show the 6 family probabilities, up to 3 tips (click one to jump to that moment),
+   the DTW-synced replay against the expert average, and gauges against the expert range.
+   Below 50% confidence the visitor is asked which stroke it was; "Wrong stroke? Pick it"
+   re-runs the tips for another family.
+4. **Enter** goes to the next player.
+
+Other keys: Esc starts over, ← / → step the replay. **To test without a camera**, press **U**
+(or drag an `.mp4`/`.mov` onto the page) and pick a short clip with one stroke and the whole
+body visible; the first 10 s are used. Options: `--port 8000`, `--device cpu|mps`.
+
+MediaPipe prints `I0000`/`W0000` start-up lines; they are harmless. To hide them, start with
+`GLOG_minloglevel=2 TF_CPP_MIN_LOG_LEVEL=3 python -m demo.coach_server`.
+
+| Problem | Fix |
+| --- | --- |
+| `No module named 'cv2'` | Activate the `tennis` environment. Without conda: `uv venv --python 3.12 .venv-tennis && source .venv-tennis/bin/activate && uv pip install -r requirements-lock.txt` (the macOS system Python 3.9 is too old). |
+| Camera not available | Allow the camera for `localhost` in Chrome's site settings and reload; close other apps using it. |
+| Dot stays orange / "couldn't see a whole player" | Step back so head and feet fit, with even front lighting. |
+| "Can't reach the demo server" | Restart `python -m demo.coach_server`. |
+
+The page is `demo/web/`; `demo/coach_server.py` serves it on `127.0.0.1` only and
+`demo/coach_engine.py` runs the pipeline (MediaPipe pose → A3 cleaning → frozen ensemble →
+Part C feedback). Recordings stay in memory (last 30) and are never written to disk.
+
 ### Data
 
 Some files are too large for the repository. Choose a data folder and point
@@ -153,8 +193,8 @@ refuses to run once `runs/final/manifest.json` exists.
 The model works from pose alone, so it cannot use the racket or the ball. That partly explains
 why volleys and smashes are the hardest families on the external clips. Detecting strokes
 automatically in long, continuous videos (Part D) was started, but its accuracy was too low,
-so it is not part of the final contribution. Its code is kept in `detector/` and `demo/` for
-future work.
+so it is not part of the final contribution. Its code is kept in `detector/` and
+`demo/run_demo.py` for future work.
 
 ## Team
 
